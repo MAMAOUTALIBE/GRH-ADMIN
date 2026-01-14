@@ -26,3 +26,7 @@ This repository now holds a single-page React experience in `frontend/` and a ne
 - Decide how to proxy API calls from Vite to Django in development (e.g., Vite proxy + Django CORS).
 - Expand Django apps with serializers/views as you blend them with the React UI.
 - Localisation : React utilise désormais `I18nProvider` (`src/core/i18n/index.ts`) avec un dictionnaire français. Ajoute d’autres clés puis remplace les textes statiques par `t("chemin.cle")` pour traduire d’autres pages.
+
+## Scripts utiles
+- **Backend (Django)** : `backend/scripts/start.sh` active le virtuel `backend/.venv`, se place dans `backend/` et lance `python manage.py runserver`. Tu peux le lancer depuis la racine du dépôt avec `bash backend/scripts/start.sh`.
+- **Frontend (React/Vite)** : `frontend/react/template/scripts/dev.sh` installe `node_modules` si nécessaire et déclenche `npm run dev` depuis `frontend/react/template/`. Sers-t’en pour démarrer le serveur Vite (`bash frontend/react/template/scripts/dev.sh`).

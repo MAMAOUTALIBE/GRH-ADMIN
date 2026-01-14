@@ -1,5 +1,8 @@
-from django.db import models
 from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
+from django.db import models
+from django.utils import timezone
 
 
 class Site(models.Model):
@@ -30,8 +33,20 @@ class Parameter(models.Model):
         ordering = ("order", "name")
 
     def save(self, *args, **kwargs):
+        # Génère un code unique si absent ou en collision
         if not self.code:
-            self.code = slugify(self.name).upper().replace("-", "_")
+            base_code = slugify(self.name).upper().replace("-", "_") or "CODE"
+        else:
+            base_code = self.code
+
+        candidate = base_code
+        suffix = 1
+        # Boucle jusqu'à obtenir un code libre (en excluant l'instance courante)
+        while self.__class__.objects.exclude(pk=self.pk).filter(code=candidate).exists():
+            suffix += 1
+            candidate = f"{base_code}_{suffix}"
+
+        self.code = candidate
         super().save(*args, **kwargs)
 
     def __str__(self) -> str:
@@ -139,7 +154,9 @@ class ContractType(models.Model):
     duration_months = models.PositiveSmallIntegerField(
         null=True, blank=True, verbose_name="Durée (mois)"
     )
-    description = models.TextField(blank=True, verbose_name="Description")
+    description = models.TextField(
+        blank=True, verbose_name="Description", db_column="comment"
+    )
 
     class Meta:
         verbose_name = "Type de contrat"
@@ -157,6 +174,13 @@ class Employee(models.Model):
         ("O", "Autre"),
     )
 
+    STATUS_CHOICES = (
+        ("actif", "Actif"),
+        ("en_conge", "En congé"),
+        ("quittant", "Quitte l'organisation"),
+        ("inactif", "Inactif"),
+    )
+
     # Identité
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -168,12 +192,6 @@ class Employee(models.Model):
     )
     first_name = models.CharField(max_length=150, verbose_name="Prénom")
     last_name = models.CharField(max_length=150, verbose_name="Nom de famille")
-    STATUS_CHOICES = (
-        ("active", "Actif"),
-        ("on_leave", "En congé"),
-        ("terminated", "Terminé"),
-        ("inactive", "Inactif"),
-    )
 
     # État civil
     photo = models.ImageField(
@@ -203,7 +221,8 @@ class Employee(models.Model):
         on_delete=models.PROTECT,
         related_name="employees",
         verbose_name="Fonction",
-        null=True,  # Temporarily nullable to avoid migration issues if data exists
+        null=True,
+        blank=True,
     )
     contract_type = models.ForeignKey(
         ContractType,
@@ -211,6 +230,15 @@ class Employee(models.Model):
         related_name="employees",
         verbose_name="Type de contrat",
         null=True,
+        blank=True,
+    )
+    employment_type = models.ForeignKey(
+        EmploymentType,
+        on_delete=models.SET_NULL,
+        related_name="employees",
+        verbose_name="Type d'emploi",
+        null=True,
+        blank=True,
     )
     hire_date = models.DateField(
         null=True, blank=True, verbose_name="Date d'embauche"
@@ -219,7 +247,7 @@ class Employee(models.Model):
         blank=True, null=True, verbose_name="Date de fin de contrat"
     )
     status = models.CharField(
-        max_length=20, choices=STATUS_CHOICES, default="active", verbose_name="Statut RH"
+        max_length=20, choices=STATUS_CHOICES, default="actif", verbose_name="Statut RH"
     )
     
     # Hiérarchie & Organisation
@@ -230,6 +258,14 @@ class Employee(models.Model):
         blank=True,
         related_name="subordinates",
         verbose_name="Manager (N+1)",
+    )
+    line_manager = models.ForeignKey(
+        LineManager,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="employees",
+        verbose_name="Responsable hiérarchique",
     )
     team = models.ForeignKey(
         Team,
@@ -267,6 +303,31 @@ class Employee(models.Model):
         verbose_name="Service",
     )
 
+    # Paie
+    salary_currency = models.ForeignKey(
+        Currency,
+        on_delete=models.SET_NULL,
+        related_name="employee_salaries",
+        null=True,
+        blank=True,
+        verbose_name="Devise de salaire",
+    )
+    salary_amount = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        verbose_name="Montant de salaire",
+    )
+    salary_frequency = models.ForeignKey(
+        SalaryFrequency,
+        on_delete=models.SET_NULL,
+        related_name="employee_salaries",
+        null=True,
+        blank=True,
+        verbose_name="Fréquence salariale",
+    )
+
     # Paramètres
     working_days = models.CharField(
         max_length=200, 
@@ -278,7 +339,7 @@ class Employee(models.Model):
         default=True, verbose_name="Visible dans l'annuaire"
     )
 
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Créé le")
+    created_at = models.DateField(auto_now_add=True, verbose_name="Créé le")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Mis à jour le")
 
     class Meta:
@@ -294,33 +355,166 @@ class Employee(models.Model):
         return f"{self.first_name} {self.last_name}"
 
 
-class EmployeeDocument(models.Model):
+def document_upload_path(instance: "DocumentRH", filename: str) -> str:
+    doc_type = (instance.type_document or "autre").lower().replace(" ", "_")
+    date = instance.date_document or timezone.now().date()
+    return f"rh_documents/{doc_type}/{date.year}/{date.month}/{filename}"
+
+
+class DocumentRHQuerySet(models.QuerySet):
+    def active(self):
+        return self.filter(is_deleted=False, is_active=True)
+
+
+class DocumentRHManager(models.Manager):
+    def get_queryset(self):
+        return DocumentRHQuerySet(self.model, using=self._db).filter(is_deleted=False)
+
+
+class DocumentRH(models.Model):
+    class DocumentType(models.TextChoices):
+        CONTRACT = "CONTRAT", "Contrat de travail"
+        IDENTITY = "PIECE_IDENTITE", "Pièce d'identité"
+        DIPLOMA = "DIPLOME", "Diplôme"
+        CERTIFICATION = "CERTIFICATION", "Certification"
+        PAYSLIP = "FICHE_PAIE", "Fiche de paie"
+        LEAVE = "CONGE", "Document de congé"
+        TRAINING = "FORMATION", "Document de formation"
+        REVIEW = "EVALUATION", "Compte rendu d'évaluation"
+        GLOBAL = "ENTREPRISE", "Document entreprise"
+        OTHER = "AUTRE", "Autre"
+
+    class Source(models.TextChoices):
+        UPLOAD_ADMIN = "UPLOAD_ADMIN", "Téléversement RH"
+        AUTO_SYSTEM = "AUTO_SYSTEM", "Généré automatiquement"
+
     employee = models.ForeignKey(
-        Employee, on_delete=models.CASCADE, related_name="documents", verbose_name="Employé"
+        Employee,
+        on_delete=models.CASCADE,
+        related_name="documents",
+        verbose_name="Employé",
+        null=True,
+        blank=True,
     )
-    title = models.CharField(max_length=120, verbose_name="Titre du document")
-    document_type = models.CharField(
+    leave = models.ForeignKey(
+        "leaves.LeaveRequest",
+        on_delete=models.CASCADE,
+        related_name="documents",
+        verbose_name="Congé associé",
+        null=True,
+        blank=True,
+    )
+    training = models.ForeignKey(
+        "trainings.Training",
+        on_delete=models.CASCADE,
+        related_name="documents",
+        verbose_name="Formation associée",
+        null=True,
+        blank=True,
+    )
+    review = models.ForeignKey(
+        "reviews.Review",
+        on_delete=models.CASCADE,
+        related_name="documents",
+        verbose_name="Évaluation associée",
+        null=True,
+        blank=True,
+    )
+    type_document = models.CharField(
         max_length=50,
-        choices=[
-            ("contract", "Contrat"),
-            ("id", "Pièce d'identité"),
-            ("diploma", "Diplôme"),
-            ("certification", "Certification"),
-            ("other", "Autre"),
-        ],
-        default="other",
+        choices=DocumentType.choices,
+        default=DocumentType.OTHER,
         verbose_name="Type de document",
+        db_column="document_type",
     )
-    file = models.FileField(upload_to="employees/documents/", verbose_name="Fichier")
-    added_at = models.DateField(auto_now_add=True, verbose_name="Ajouté le")
-    comment = models.TextField(blank=True, verbose_name="Commentaire")
+    source = models.CharField(
+        max_length=25,
+        choices=Source.choices,
+        default=Source.UPLOAD_ADMIN,
+        verbose_name="Origine",
+    )
+    title = models.CharField(max_length=200, verbose_name="Titre du document")
+    description = models.TextField(
+        blank=True, verbose_name="Description", db_column="comment"
+    )
+    file = models.FileField(
+        upload_to=document_upload_path,
+        verbose_name="Fichier",
+        validators=[
+            FileExtensionValidator(allowed_extensions=["pdf", "jpg", "jpeg", "png"])
+        ],
+        help_text="PDF, JPG ou PNG",
+    )
+    date_document = models.DateField(
+        default=timezone.now, verbose_name="Date du document"
+    )
+    is_global_document = models.BooleanField(
+        default=False, verbose_name="Document global entreprise"
+    )
+    is_active = models.BooleanField(default=True, verbose_name="Actif")
+    is_deleted = models.BooleanField(default=False, verbose_name="Supprimé")
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="created_documents",
+        verbose_name="Créé par",
+    )
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Créé le")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Mis à jour le")
+
+    objects = DocumentRHManager()
+    all_objects = models.Manager()
 
     class Meta:
-        verbose_name = "Document Employé"
-        verbose_name_plural = "Documents Employé"
+        verbose_name = "Document RH"
+        verbose_name_plural = "Documents RH"
+        ordering = ("-created_at",)
+        db_table = "employees_employeedocument"
 
     def __str__(self):
-        return f"{self.title} ({self.employee})"
+        return f"{self.title} ({self.get_type_document_display()})"
+
+    def clean(self):
+        super().clean()
+        if not self.is_global_document and not any(
+            [self.employee, self.leave, self.training, self.review]
+        ):
+            raise ValidationError(
+                "Un document RH doit être lié à un employé, un congé, une formation, "
+                "une évaluation ou marqué comme document global."
+            )
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+    def soft_delete(self):
+        self.is_deleted = True
+        self.is_active = False
+        self.save(update_fields=["is_deleted", "is_active", "updated_at"])
+
+    def hard_delete(self):
+        super().delete()
+
+    def delete(self, *args, **kwargs):
+        self.soft_delete()
+
+    @property
+    def type_document_label(self):
+        return self.get_type_document_display()
+
+    @property
+    def source_label(self):
+        return self.get_source_display()
+
+
+class EmployeeDocument(DocumentRH):
+    class Meta:
+        proxy = True
+        verbose_name = "Document Employé"
+        verbose_name_plural = "Documents Employé"
 
 
 class EmployeePayroll(models.Model):

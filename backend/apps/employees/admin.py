@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.urls import reverse
 from django.utils.html import format_html
@@ -9,8 +10,8 @@ from .models import (
     Country,
     Currency,
     Direction,
+    DocumentRH,
     Employee,
-    EmployeeDocument,
     EmployeePayroll,
     EmployeeReview,
     EmploymentType,
@@ -24,12 +25,23 @@ from .models import (
 )
 
 
-class EmployeeDocumentInline(admin.TabularInline):
-    model = EmployeeDocument
+class DocumentRHInline(admin.TabularInline):
+    model = DocumentRH
     extra = 1
     classes = ("collapse",)
     verbose_name = "Document"
     verbose_name_plural = "Documents"
+    fields = (
+        "title",
+        "type_document",
+        "date_document",
+        "description",
+        "file",
+        "source",
+        "is_active",
+        "is_deleted",
+    )
+    readonly_fields = ("source", "is_deleted")
 
 
 class EmployeePayrollInline(admin.StackedInline):
@@ -80,30 +92,34 @@ class EmployeeAdmin(admin.ModelAdmin):
         "team",
         "contract_type",
         "gender",
+        "employment_type",
+        "office",
+        "salary_frequency",
     )
     search_fields = ("matricule", "first_name", "last_name", "email")
     
     inlines = [
-        EmployeeDocumentInline,
+        DocumentRHInline,
         EmployeePayrollInline, 
         EmployeeLeaveLegacyInline,
         EmployeeReviewInline
     ]
 
     fieldsets = (
-        (_("1️⃣ EMPLOYMENT (Emploi)"), {
+        (_("1️⃣ EMPLOI"), {
             "fields": (
                 ("job_title", "function"),
-                ("contract_type", "status"),
+                ("contract_type", "employment_type"),
+                ("status", "line_manager"),
                 ("hire_date", "contract_end_date"),
                 ("manager", "team"),
                 ("office", "site"),
                 ("direction", "service"),
                 "working_days",
             ),
-            "description": "Informations sur le poste, le contrat et la hiérarchie."
+            "description": "Poste, contrat, rattachements et hiérarchie."
         }),
-        (_("2️⃣ DETAIL (Infos Personnelles)"), {
+        (_("2️⃣ COORDONNÉES"), {
             "fields": (
                 ("first_name", "last_name"),
                 ("matricule", "gender"),
@@ -114,7 +130,15 @@ class EmployeeAdmin(admin.ModelAdmin):
             ),
             "description": "Identité et coordonnées de l'employé."
         }),
-        (_("7️⃣ SETTINGS (Paramètres)"), {
+        (_("3️⃣ PAIE"), {
+            "fields": (
+                ("salary_amount", "salary_currency"),
+                "salary_frequency",
+            ),
+            "description": "Montant, devise et fréquence de paie.",
+            "classes": ("collapse",),
+        }),
+        (_("7️⃣ PARAMÈTRES"), {
             "fields": (
                 "is_visible",
                 ("created_at", "updated_at"),
@@ -128,6 +152,123 @@ class EmployeeAdmin(admin.ModelAdmin):
         return super().get_queryset(request).select_related(
             "function", "team", "manager", "contract_type"
         )
+
+    def save_model(self, request, obj, form, change):
+        if not obj.created_at:
+            obj.created_at = timezone.now().date()
+        super().save_model(request, obj, form, change)
+
+
+@admin.register(DocumentRH)
+class DocumentRHAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "type_document",
+        "employee",
+        "leave",
+        "training",
+        "review",
+        "date_document",
+        "source",
+        "is_active",
+        "is_deleted",
+        "created_at",
+    )
+    list_filter = (
+        "type_document",
+        "source",
+        "is_active",
+        "is_deleted",
+        ("created_at", admin.DateFieldListFilter),
+        "employee__team",
+        "employee__office",
+    )
+    search_fields = (
+        "title",
+        "employee__first_name",
+        "employee__last_name",
+        "employee__matricule",
+    )
+    readonly_fields = (
+        "source",
+        "is_deleted",
+        "created_by",
+        "created_at",
+        "updated_at",
+    )
+    fieldsets = (
+        (
+            "Informations générales",
+            {
+                "fields": (
+                    "title",
+                    "type_document",
+                    "description",
+                    "date_document",
+                    "file",
+                ),
+                "description": "Décrivez le document et ajoutez le fichier.",
+            },
+        ),
+        (
+            "Relations RH",
+            {
+                "fields": (
+                    "employee",
+                    "leave",
+                    "training",
+                    "review",
+                    "is_global_document",
+                ),
+                "classes": ("collapse",),
+            },
+        ),
+        (
+            "Suivi système",
+            {
+                "fields": (
+                    "source",
+                    "is_active",
+                    "is_deleted",
+                    "created_by",
+                    "created_at",
+                    "updated_at",
+                ),
+                "classes": ("collapse",),
+            },
+        ),
+    )
+    ordering = ("-created_at",)
+    actions = ["mark_as_archived", "restore_documents", "hard_delete_documents"]
+
+    def get_queryset(self, request):
+        return DocumentRH.all_objects.select_related(
+            "employee", "leave", "training", "review", "created_by"
+        )
+
+    def mark_as_archived(self, request, queryset):
+        updated = queryset.update(is_active=False, updated_at=timezone.now())
+        self.message_user(request, f"{updated} document(s) archivés.")
+
+    mark_as_archived.short_description = "Marquer comme archivé"
+
+    def restore_documents(self, request, queryset):
+        updated = queryset.update(
+            is_active=True, is_deleted=False, updated_at=timezone.now()
+        )
+        self.message_user(request, f"{updated} document(s) restaurés.")
+
+    restore_documents.short_description = "Restaurer les documents"
+
+    def hard_delete_documents(self, request, queryset):
+        count = 0
+        for doc in queryset:
+            doc.hard_delete()
+            count += 1
+        self.message_user(request, f"{count} document(s) supprimés définitivement.")
+
+    hard_delete_documents.short_description = "Supprimer définitivement"
+
 
 
 @admin.register(Function)
