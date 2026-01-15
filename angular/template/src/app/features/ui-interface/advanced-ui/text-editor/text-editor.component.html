@@ -1,0 +1,31 @@
+<!-- Page Header -->
+<div class="d-flex align-items-sm-center flex-sm-row flex-column gap-2 pb-3">
+                    <div class="flex-grow-1">
+                        <h5 class="fw-bold mb-0">Text Editor</h5>
+                    </div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb breadcrumb-divide p-0 mb-0">
+                            <li class="breadcrumb-item d-flex align-items-center"><a [routerLink]="routes.index"><i class="ti ti-home me-1"></i>Home</a></li>
+                            <li class="breadcrumb-item d-flex align-items-center"><a href="javascript:void(0);">Advanced Ui</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Text Editor</li>
+                        </ol>
+                    </nav>
+				</div>
+<!-- /Page Header -->
+<div class="row">
+  <!-- Editor -->
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title">Editor</h5>
+      </div>
+      <div class="card-body editors">
+        <ngx-editor [editor]="editor">
+          <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
+          </ngx-editor-menu>
+      </ngx-editor>
+      </div>
+    </div>
+  </div>
+  <!-- /Editor -->
+</div>

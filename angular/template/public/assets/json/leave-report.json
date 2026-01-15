@@ -1,0 +1,105 @@
+{
+    "data": [
+        {
+            "Name": "John Carter",
+            "Status": "Active",
+            "Email": "john@example.com",
+            "Image": "employee-01.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "2",
+            "WorkFromHome": "0",
+            "DaysRemaining": "10"
+        },
+        {
+            "Name": "Sophia White",
+            "Status": "Active",
+            "Email": "sophia@example.com",
+            "Image": "employee-02.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "3",
+            "WorkFromHome": "0",
+            "DaysRemaining": "9,"
+        },
+        {
+            "Name": "Michael Johnson",
+            "Status": "Active",
+            "Email": "michael@example.com",
+            "Image": "employee-03.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "1",
+            "WorkFromHome": "1",
+            "DaysRemaining": "11"
+        },
+        {
+            "Name": "Emily Clark",
+            "Status": "Active",
+            "Email": "emily@example.com",
+            "Image": "employee-04.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "4",
+            "WorkFromHome": "0",
+            "DaysRemaining": "8,"
+        },
+        {
+            "Name": "David Anderson",
+            "Status": "Active",
+            "Email": "david@example.com",
+            "Image": "employee-05.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "2",
+            "WorkFromHome": "2",
+            "DaysRemaining": "10"
+        },
+        {
+            "Name": "Olivia Haris",
+            "Status": "Active",
+            "Email": "olivia@example.com",
+            "Image": "employee-06.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "4",
+            "WorkFromHome": "0",
+            "DaysRemaining": "8,"
+        },
+        {
+            "Name": "Robert Thomas",
+            "Status": "Active",
+            "Email": "robert@example.com",
+            "Image": "employee-07.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "1",
+            "WorkFromHome": "1",
+            "DaysRemaining": "11"
+        },
+        {
+            "Name": "Emma Lewis",
+            "Status": "Active",
+            "Email": "emma@example.com",
+            "Image": "employee-08.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "2",
+            "WorkFromHome": "0",
+            "DaysRemaining": "10"
+        },
+        {
+            "Name": "Daniel Martinz",
+            "Status": "Active",
+            "Email": "daniel@example.com",
+            "Image": "employee-09.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "3",
+            "WorkFromHome": "0",
+            "DaysRemaining": "9,"
+        },
+        {
+            "Name": "Amelia Curr",
+            "Status": "Active",
+            "Email": "amelia@example.com",
+            "Image": "employee-10.jpg",
+            "DaysAllowed": "12",
+            "DaysApproved": "2",
+            "WorkFromHome": "0",
+            "DaysRemaining": "10"
+        }
+    ],
+    "totalData": 10
+}

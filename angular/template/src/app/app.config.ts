@@ -1,0 +1,20 @@
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideHttpClient } from '@angular/common/http';
+import { provideNgxMask } from 'ngx-mask';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    BsDatepickerModule.forRoot().providers!,
+    provideAnimations(),
+    provideHttpClient(),
+    provideNgxMask({
+          showMaskTyped: false,
+      })
+  ],
+
+};

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Training, TrainingType, TrainingParticipant
+from .models import Training, TrainingType, TrainingParticipant, TrainingCertificate
 from apps.employees.serializers import EmployeeSerializer
 from apps.employees.models import Employee
 
@@ -18,6 +18,31 @@ class TrainingParticipantSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 
+class TrainingCertificateSerializer(serializers.ModelSerializer):
+    file_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = TrainingCertificate
+        fields = [
+            "id",
+            "training",
+            "employee",
+            "file_url",
+            "generated_at",
+            "generated_by",
+        ]
+        read_only_fields = ["id", "file_url", "generated_at", "generated_by"]
+
+    def get_file_url(self, obj):
+        if not obj.file:
+            return None
+        request = self.context.get("request")
+        url = obj.file.url
+        if request:
+            return request.build_absolute_uri(url)
+        return url
+
+
 class TrainingSerializer(serializers.ModelSerializer):
     training_type_details = TrainingTypeSerializer(source="training_type", read_only=True)
     
@@ -25,17 +50,39 @@ class TrainingSerializer(serializers.ModelSerializer):
     employees = serializers.PrimaryKeyRelatedField(
         queryset=Employee.objects.all(), 
         many=True, 
-        write_only=True,
         required=False
     )
     
     # Read: Detailed list
     employees_details = EmployeeSerializer(source="employees", many=True, read_only=True)
     participants_details = TrainingParticipantSerializer(source="trainingparticipant_set", many=True, read_only=True)
+    training_certificates = TrainingCertificateSerializer(
+        source="trainingcertificate_set", many=True, read_only=True
+    )
 
     class Meta:
         model = Training
-        fields = "__all__"
+        fields = [
+            "id",
+            "title",
+            "training_type",
+            "training_type_details",
+            "trainer",
+            "provider",
+            "employees",
+            "employees_details",
+            "participants_details",
+            "start_date",
+            "end_date",
+            "duration",
+            "mode",
+            "description",
+            "cost",
+            "currency",
+            "status",
+            "created_at",
+            "training_certificates",
+        ]
 
     def create(self, validated_data):
         employees = validated_data.pop('employees', [])

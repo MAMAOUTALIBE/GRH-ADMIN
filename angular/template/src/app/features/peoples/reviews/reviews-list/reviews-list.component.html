@@ -1,0 +1,220 @@
+<!-- Start Content -->
+<div class="content">
+
+    <!-- Page Header -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3">
+        <div class="flex-grow-1">
+            <h5 class="fw-bold">Reviews</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-divide p-0 mb-0">
+                    <li class="breadcrumb-item d-flex align-items-center"><a [routerLink]="routes.index"><i
+                                class="ti ti-home me-1"></i>Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Reviews</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <a [routerLink]="routes.addReview" class="btn btn-primary"><i class="ti ti-circle-plus me-1"></i>New Review</a>
+        </div>
+    </div>
+    <!-- End Page Header -->
+
+    <div class="d-flex align-items-center mb-3">
+        <a [routerLink]="routes.reviewsList" class="btn btn-sm btn-dark fs-14 me-2">Overview</a>
+        <a [routerLink]="routes.reviewType" class="btn btn-sm btn-light border fs-14">Review Types</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-nowrap border">
+            <thead class="thead-ight">
+                <tr>
+                    <th>Reviewers</th>
+                    <th>Review Type</th>
+                    <th>Begin On</th>
+                    <th>Due By</th>
+                    <th>Status</th>
+                    <th class="no-sort">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                <img src="assets/img/employees/employee-01.jpg" alt="img">
+                            </a>
+                            <div class="ms-2">
+                                <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">John Carter</a></h6>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Appraisal Review</td>
+                    <td>14 Apr 2025</td>
+                    <td>17 Apr 2025</td>
+                    <td>
+                        <div>
+                            <mat-select class="custom-mat-select select" placeholder="Inprogress">
+                                <mat-option value="1" selected>Inprogress</mat-option>
+                                <mat-option value="1">Completed</mat-option>
+                            </mat-select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-inline-flex align-items-center">
+                            <a [routerLink]="routes.editReview" class="btn btn-icon btn-sm btn-outline-white border-0"><i
+                                    class="ti ti-edit"></i></a>
+                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-outline-white border-0" data-bs-toggle="modal"
+                                data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                <img src="assets/img/employees/employee-03.jpg" alt="img">
+                            </a>
+                            <div class="ms-2">
+                                <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Michael Johnson</a></h6>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Employee Review</td>
+                    <td>06 Apr 2025</td>
+                    <td>09 Apr 2025</td>
+                    <td>
+                        <div>
+                            <mat-select class="custom-mat-select select" placeholder="Completed">
+                                <mat-option value="1">Inprogress</mat-option>
+                                <mat-option value="1" selected>Completed</mat-option>
+                            </mat-select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-inline-flex align-items-center">
+                            <a [routerLink]="routes.editReview" class="btn btn-icon btn-sm btn-outline-white border-0"><i
+                                    class="ti ti-edit"></i></a>
+                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-outline-white border-0" data-bs-toggle="modal"
+                                data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                <img src="assets/img/employees/employee-05.jpg" alt="img">
+                            </a>
+                            <div class="ms-2">
+                                <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">David Anderson</a></h6>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Monthly Review</td>
+                    <td>27 Mar 2025</td>
+                    <td>30 Mar 2025</td>
+                    <td>
+                        <div>
+                            <mat-select class="custom-mat-select select" placeholder="Completed">
+                                <mat-option value="1">Inprogress</mat-option>
+                                <mat-option value="1" selected>Completed</mat-option>
+                            </mat-select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-inline-flex align-items-center">
+                            <a [routerLink]="routes.editReview" class="btn btn-icon btn-sm btn-outline-white border-0"><i
+                                    class="ti ti-edit"></i></a>
+                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-outline-white border-0" data-bs-toggle="modal"
+                                data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                <img src="assets/img/employees/employee-07.jpg" alt="img">
+                            </a>
+                            <div class="ms-2">
+                                <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Robert Thomas</a></h6>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Employee Review</td>
+                    <td>20 Mar 2025</td>
+                    <td>23 Mar 2025</td>
+                    <td>
+                        <div>
+                            <mat-select class="custom-mat-select select" placeholder="Completed">
+                                <mat-option value="1">Inprogress</mat-option>
+                                <mat-option value="1" selected>Completed</mat-option>
+                            </mat-select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-inline-flex align-items-center">
+                            <a [routerLink]="routes.editReview" class="btn btn-icon btn-sm btn-outline-white border-0"><i
+                                    class="ti ti-edit"></i></a>
+                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-outline-white border-0" data-bs-toggle="modal"
+                                data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                <img src="assets/img/employees/employee-09.jpg" alt="img">
+                            </a>
+                            <div class="ms-2">
+                                <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Daniel Martinz</a></h6>
+                            </div>
+                        </div>
+                    </td>
+                    <td>Monthly Review</td>
+                    <td>16 Mar 2025</td>
+                    <td>19 Mar 2025</td>
+                    <td>
+                        <div>
+                            <mat-select class="custom-mat-select select" placeholder="Completed">
+                                <mat-option value="1">Inprogress</mat-option>
+                                <mat-option value="1" selected>Completed</mat-option>
+                            </mat-select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-inline-flex align-items-center">
+                            <a [routerLink]="routes.editReview" class="btn btn-icon btn-sm btn-outline-white border-0"><i
+                                    class="ti ti-edit"></i></a>
+                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-outline-white border-0" data-bs-toggle="modal"
+                                data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+<!-- End Content -->
+<!-- Start Modal  -->
+<div class="modal fade" id="delete_modal">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="mb-3">
+                    <span class="avatar bg-danger"><i class="ti ti-trash fs-24"></i></span>
+                </div>
+                <h6 class="mb-1">Delete Confirmation</h6>
+                <p class="mb-3">Are you sure want to delete review?</p>
+                <div class="d-flex justify-content-center">
+                    <a href="javascript:void(0);" class="btn btn-outline-white w-100 me-2"
+                        data-bs-dismiss="modal">Cancel</a>
+                    <a href="javascript:void(0);" class="btn btn-danger w-100" data-bs-dismiss="modal">Yes, Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Modal  -->

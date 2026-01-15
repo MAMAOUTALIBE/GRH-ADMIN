@@ -1,5 +1,10 @@
 from django.contrib import admin
-from .models import Training, TrainingType, TrainingParticipant
+from .models import (
+    Training,
+    TrainingType,
+    TrainingParticipant,
+    TrainingCertificate,
+)
 
 
 @admin.register(TrainingType)
@@ -47,3 +52,11 @@ class TrainingAdmin(admin.ModelAdmin):
             "fields": ("status",)
         }),
     )
+
+
+@admin.register(TrainingCertificate)
+class TrainingCertificateAdmin(admin.ModelAdmin):
+    list_display = ("training", "employee", "generated_at", "generated_by")
+    list_filter = ("generated_at", "training__status")
+    search_fields = ("training__title", "employee__first_name", "employee__last_name")
+    readonly_fields = ("generated_at",)

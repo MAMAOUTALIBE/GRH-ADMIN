@@ -1,0 +1,568 @@
+<!-- Start Content -->
+            <div class="content pb-0">
+
+                <!-- start row -->
+                <div class="row">
+                    <div class="col-lg-8 col-xl-9">
+
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-2">
+                                    <nav aria-label="breadcrumb">
+                                        <ol class="breadcrumb breadcrumb-divide p-0 mb-0">
+                                            <li class="breadcrumb-item d-flex align-items-center"><a [routerLink]="routes.index">Home</a></li>
+                                            <li class="breadcrumb-item fw-medium active" aria-current="page">Dashboard</li>
+                                        </ol>
+                                    </nav>
+                                    <h5 class="fw-bold mb-0">Employee Dashboard</h5>
+                                </div>
+                            </div><!-- end card body -->
+                        </div><!-- end card -->
+
+                        <!-- start row -->
+                        <div class="row">
+                            <div class="col-md-6 col-xl-3 d-flex">
+                                <div class="card flex-fill">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <div class="avatar avtar-lg bg-teal mb-2"><img src="assets/img/icons/dashboard-card-icon-01.svg" class="w-auto h-auto" alt="Icon"></div>
+                                                <h6 class="fs-14 fw-semibold mb-0">Employees</h6>
+                                            </div>
+                                            <div id="circle_chart_1">
+                                                <apx-chart [series]="circleChart.series" 
+                       [chart]="circleChart.chart"
+                       [dataLabels]="circleChart.dataLabels"
+                       [plotOptions]="circleChart.plotOptions"
+                       [yaxis]="circleChart.yaxis" 
+                       [legend]="circleChart.legend" 
+                       [labels]="circleChart.labels" 
+                       [fill]="circleChart.fill"
+                       [stroke]="circleChart.stroke" 
+                       [xaxis]="circleChart.xaxis"
+                       [colors]="circleChart.colors"
+                       [fill]="circleChart.fill"
+                       [tooltip]="circleChart.tooltip"></apx-chart>
+                                            </div>
+                                        </div>
+                                    </div><!-- end card body -->
+                                </div><!-- end card -->
+                            </div><!-- end col -->
+                            <div class="col-md-6 col-xl-3 d-flex">
+                                <div class="card flex-fill">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <div class="avatar avtar-lg bg-warning mb-2"><img src="assets/img/icons/dashboard-card-icon-01.svg" class="w-auto h-auto" alt="Icon"></div>
+                                                <h6 class="fs-14 fw-semibold mb-0">Companies</h6>
+                                            </div>
+                                            <div id="circle_chart_2">
+                                                <apx-chart [series]="circleChart2.series" 
+                       [chart]="circleChart2.chart"
+                       [dataLabels]="circleChart2.dataLabels"
+                       [plotOptions]="circleChart2.plotOptions"
+                       [yaxis]="circleChart2.yaxis" 
+                       [legend]="circleChart2.legend" 
+                       [labels]="circleChart2.labels" 
+                       [fill]="circleChart2.fill"
+                       [stroke]="circleChart2.stroke" 
+                       [xaxis]="circleChart2.xaxis"
+                       [colors]="circleChart2.colors"
+                       [fill]="circleChart2.fill"
+                       [tooltip]="circleChart2.tooltip"></apx-chart>
+                                            </div>
+                                        </div>
+                                    </div><!-- end card body -->
+                                </div><!-- end card -->
+                            </div><!-- end col -->
+                            <div class="col-md-6 col-xl-3 d-flex">
+                                <div class="card flex-fill">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <div class="avatar avtar-lg bg-orange mb-2"><img src="assets/img/icons/dashboard-card-icon-01.svg" class="w-auto h-auto" alt="Icon"></div>
+                                                <h6 class="fs-14 fw-semibold mb-0">Leaves</h6>
+                                            </div>
+                                            <div id="circle_chart_3">
+                                                <apx-chart [series]="circleChart3.series" 
+                       [chart]="circleChart3.chart"
+                       [dataLabels]="circleChart3.dataLabels"
+                       [plotOptions]="circleChart3.plotOptions"
+                       [yaxis]="circleChart3.yaxis" 
+                       [legend]="circleChart3.legend" 
+                       [labels]="circleChart3.labels" 
+                       [fill]="circleChart3.fill"
+                       [stroke]="circleChart3.stroke" 
+                       [xaxis]="circleChart3.xaxis"
+                       [colors]="circleChart3.colors"
+                       [fill]="circleChart3.fill"
+                       [tooltip]="circleChart3.tooltip"></apx-chart>
+                                            </div>
+                                        </div>
+                                    </div><!-- end card body -->
+                                </div><!-- end card -->
+                            </div><!-- end col -->
+                            <div class="col-md-6 col-xl-3 d-flex">
+                                <div class="card flex-fill">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <div class="avatar avtar-lg bg-teal mb-2"><img src="assets/img/icons/dashboard-card-icon-01.svg" class="w-auto h-auto" alt="Icon"></div>
+                                                <h6 class="fs-14 fw-semibold mb-0">Salary</h6>
+                                            </div>
+                                            <div id="circle_chart_7">
+                                                <apx-chart [series]="circleChart4.series" 
+                       [chart]="circleChart4.chart"
+                       [dataLabels]="circleChart4.dataLabels"
+                       [plotOptions]="circleChart4.plotOptions"
+                       [yaxis]="circleChart4.yaxis" 
+                       [legend]="circleChart4.legend" 
+                       [labels]="circleChart4.labels" 
+                       [fill]="circleChart4.fill"
+                       [stroke]="circleChart4.stroke" 
+                       [xaxis]="circleChart4.xaxis"
+                       [colors]="circleChart4.colors"
+                       [fill]="circleChart4.fill"
+                       [tooltip]="circleChart4.tooltip"></apx-chart>
+                                            </div>
+                                        </div>
+                                    </div><!-- end card body -->
+                                </div><!-- end card -->
+                            </div><!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <!-- start row -->
+                        <div class="row">
+                            <div class="col-xl-6 d-flex">
+                                <div class="card flex-fill">
+                                    <div class="card-header">
+                                        <h5 class="fw-bold mb-0">Total Employees</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-center">
+                                            <div id="polarchart">
+                                                <apx-chart [series]="polarChart.series" 
+                       [chart]="polarChart.chart"
+                       [dataLabels]="polarChart.dataLabels"
+                       [plotOptions]="polarChart.plotOptions"
+                       [yaxis]="polarChart.yaxis" 
+                       [legend]="polarChart.legend" 
+                       [labels]="polarChart.labels" 
+                       [fill]="polarChart.fill"
+                       [stroke]="polarChart.stroke" 
+                       [xaxis]="polarChart.xaxis"
+                       [colors]="polarChart.colors"
+                       [fill]="polarChart.fill"
+                       [tooltip]="polarChart.tooltip"></apx-chart>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <h6 class="fs-14 mb-3"><i class="ti ti-square-filled text-indigo me-1"></i>Design</h6>
+                                                <h6 class="fs-14 mb-0"><i class="ti ti-square-filled text-warning me-1"></i>Development</h6>
+                                            </div>
+                                            <div class="col-6">
+                                                <h6 class="fs-14 mb-3"><i class="ti ti-square-filled text-success me-1"></i>Business</h6>
+                                                <h6 class="fs-14 mb-0"><i class="ti ti-square-filled text-orange me-1"></i>Testing</h6>
+                                            </div>
+                                        </div>
+                                        
+                                    </div><!-- end card body -->
+                                </div><!-- end card -->
+                            </div><!-- end col -->
+                            <div class="col-xl-6 d-flex">
+                                <div class="card flex-fill">
+                                    <div class="card-header">
+                                        <h5 class="fw-bold mb-0">Total Applications</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-2">
+                                            <div id="applications_chart">
+                                                <apx-chart [series]="applicationChart.series" 
+                       [chart]="applicationChart.chart"
+                       [dataLabels]="applicationChart.dataLabels"
+                       [plotOptions]="applicationChart.plotOptions"
+                       [yaxis]="applicationChart.yaxis" 
+                       [legend]="applicationChart.legend" 
+                       [labels]="applicationChart.labels" 
+                       [fill]="applicationChart.fill"
+                       [stroke]="applicationChart.stroke" 
+                       [xaxis]="applicationChart.xaxis"
+                       [colors]="applicationChart.colors"
+                       [fill]="applicationChart.fill"
+                       [tooltip]="applicationChart.tooltip"></apx-chart>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                                    <h6 class="fs-14 mb-0"><i class="ti ti-square-filled text-indigo me-1"></i>Total</h6>
+                                                    <div class="d-flex">
+                                                        <span class="span-divider me-3">5358</span>
+                                                        <span>44%</span>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex align-items-center justify-content-between">
+                                                    <h6 class="fs-14 mb-0"><i class="ti ti-square-filled text-warning me-1"></i>Shortlisted</h6>
+                                                    <div class="d-flex">
+                                                        <span class="span-divider me-3">857</span>
+                                                        <span>16%</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                                    <h6 class="fs-14 mb-0"><i class="ti ti-square-filled text-success me-1"></i>Selected </h6>
+                                                    <div class="d-flex">
+                                                        <span class="span-divider me-3">1714</span>
+                                                        <span>32%</span>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex align-items-center justify-content-between">
+                                                    <h6 class="fs-14 mb-0"><i class="ti ti-square-filled text-orange me-1"></i>Rejected</h6>
+                                                    <div class="d-flex">
+                                                        <span class="span-divider me-3">428</span>
+                                                        <span>08%</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div><!-- end card body -->
+                                </div><!-- end card -->
+                            </div><!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                        <!-- start row -->
+                        <div class="row">
+                            <div class="col-xl-6 d-flex">
+                                <div class="card shadow flex-fill">
+                                    <div class="card-header d-flex align-items-center justify-content-between">
+                                        <h6 class="fw-bold mb-0">Upcoming Leaves</h6>
+                                        <a [routerLink]="routes.leavesList" class="btn btn-sm btn-outline-white">Manage Leave</a>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-nowrap border">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Employee</th>
+                                                        <th>Date</th>
+                                                        <th>Type</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                                                    <img src="assets/img/employees/employee-09.jpg" alt="img">
+                                                                </a>
+                                                                <div class="ms-2">
+                                                                    <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Daniel Martinz</a></h6>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>17 Apr 2025</td>
+                                                        <td><span class="badge badge-md badge-soft-teal">Sick Leave</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                                                    <img src="assets/img/employees/employee-04.jpg" alt="img">
+                                                                </a>
+                                                                <div class="ms-2">
+                                                                    <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Emily Clark</a></h6>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>20 Apr 2025</td>
+                                                        <td><span class="badge badge-md badge-soft-primary">Casual Leave</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                                                    <img src="assets/img/managers/manager-03.jpg" alt="img">
+                                                                </a>
+                                                                <div class="ms-2">
+                                                                    <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Daniel Patrick</a></h6>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>22 Apr 2025</td>
+                                                        <td><span class="badge badge-md badge-soft-orange">Annual Leave</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <a href="javascript:void(0);" class="avatar avatar-sm avatar-rounded">
+                                                                    <img src="assets/img/employees/employee-02.jpg" alt="img">
+                                                                </a>
+                                                                <div class="ms-2">
+                                                                    <h6 class="fs-14 mb-0"><a href="javascript:void(0);">Sophia White</a></h6>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>28 Apr 2025</td>
+                                                        <td><span class="badge badge-md badge-soft-teal">Sick Leave</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                                                    <img src="assets/img/managers/manager-09.jpg" alt="img">
+                                                                </a>
+                                                                <div class="ms-2">
+                                                                    <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Madison Andrew</a></h6>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>30 Apr 2025</td>
+                                                        <td><span class="badge badge-md badge-soft-primary">Casual Leave</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div> <!-- end card body -->
+                                </div> <!-- end card -->
+                            </div><!-- end col -->
+                            <div class="col-xl-6 d-flex">
+                                <div class="card shadow flex-fill">
+                                    <div class="card-header d-flex align-items-center justify-content-between">
+                                        <h6 class="mb-0 fw-bold">Today</h6>
+                                        <a href="javascript:void(0);" class="btn btn-sm btn-icon btn-outline-white border-0"><i class="ti ti-refresh"></i></a>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <span class="avatar avatar-sm bg-soft-primary rounded-circle text-primary flex-shrink-0 me-2">
+                                                    <i class="ti ti-cake fs-16"></i>
+                                                </span>
+                                                <p class="mb-0">Daniel Martinz’s  Birthday</p>
+                                            </div>
+                                            <span class="avatar avatar-sm avatar-rounded"><img src="assets/img/employees/employee-10.jpg" alt=""></span>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <span class="avatar avatar-sm bg-soft-primary rounded-circle text-primary flex-shrink-0 me-2">
+                                                    <i class="ti ti-cake fs-16"></i>
+                                                </span>
+                                                <p class="mb-0">Amelia Curr’s  Birthday</p>
+                                            </div>
+                                            <span class="avatar avatar-sm avatar-rounded"><img src="assets/img/employees/employee-09.jpg" alt=""></span>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <span class="avatar avatar-sm bg-soft-primary rounded-circle text-primary flex-shrink-0 me-2">
+                                                    <i class="ti ti-cake fs-16"></i>
+                                                </span>
+                                                <p class="mb-0">Emma Lewis’s  Birthday</p>
+                                            </div>
+                                            <span class="avatar avatar-sm avatar-rounded"><img src="assets/img/employees/employee-08.jpg" alt=""></span>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <span class="avatar avatar-sm bg-soft-secondary rounded-circle text-secondary flex-shrink-0 me-2">
+                                                    <i class="ti ti-calendar-star fs-16"></i>
+                                                </span>
+                                                <p class="mb-0">Madison Andrew is off sick today</p>
+                                            </div>
+                                            <span class="avatar avatar-sm avatar-rounded"><img src="assets/img/managers/manager-09.jpg" alt=""></span>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <span class="avatar avatar-sm bg-soft-secondary rounded-circle text-secondary flex-shrink-0 me-2">
+                                                    <i class="ti ti-calendar-star fs-16"></i>
+                                                </span>
+                                                <p class="mb-0">Victoria Celestie is off sick today</p>
+                                            </div>
+                                            <span class="avatar avatar-sm avatar-rounded"><img src="assets/img/managers/manager-10.jpg" alt=""></span>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <span class="avatar avatar-sm bg-soft-secondary rounded-circle text-secondary flex-shrink-0 me-2">
+                                                    <i class="ti ti-calendar-star fs-16"></i>
+                                                </span>
+                                                <p class="mb-0">Daniel Patrick is off sick today</p>
+                                            </div>
+                                            <span class="avatar avatar-sm avatar-rounded"><img src="assets/img/managers/manager-03.jpg" alt=""></span>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="d-flex align-items-center">
+                                                <span class="avatar avatar-sm bg-soft-secondary rounded-circle text-secondary flex-shrink-0 me-2">
+                                                    <i class="ti ti-calendar-star fs-16"></i>
+                                                </span>
+                                                <p class="mb-0">Jessica Renee is off sick today</p>
+                                            </div>
+                                            <span class="avatar avatar-sm avatar-rounded"><img src="assets/img/managers/manager-06.jpg" alt=""></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+                    </div><!-- end col -->
+
+                    <div class="col-lg-4 col-xl-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="index-profile text-center">
+                                    <img src="assets/img/users/user-05.jpg" alt="img" class="avatar avatar-xxl rounded-circle shadow">
+                                    <div class="text-center mb-0">
+                                        <h5 class="fw-bold mb-1">Welcome Adrian</h5>
+                                        <p class="mb-0">17 Apr 2025</p>
+                                    </div>
+                                </div>
+                                <div class="index-profile-links">
+                                    <a [routerLink]="routes.index" class="dashboard-toggle">Admin Dashboard</a>
+                                    <a [routerLink]="routes.employeeDashboard" class="dashboard-toggle active">Employee Dashboard</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-2">
+                                <h6 class="mb-0 fw-bold">Team Leads</h6>
+                                <a [routerLink]="routes.manageTeamLead" class="btn btn-sm btn-outline-white">Manage Team</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-nowrap border">
+                                        <thead>
+                                            <tr>
+                                                <th>Team Lead</th>
+                                                <th>Team</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm">
+                                                            <img src="assets/img/managers/manager-01.jpg" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Braun Kelton</a></h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-soft-secondary">Design</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm">
+                                                            <img src="assets/img/managers/manager-02.jpg" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Sarah Michelle</a></h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-soft-primary">IOS</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm">
+                                                            <img src="assets/img/managers/manager-03.jpg" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Daniel Patrick</a></h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-soft-success">Android</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm">
+                                                            <img src="assets/img/managers/manager-04.jpg" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Emily Lauren</a></h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-soft-danger">Testing</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm">
+                                                            <img src="assets/img/managers/manager-06.jpg" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Jessica Renee</a></h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-soft-info">PHP</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm">
+                                                            <img src="assets/img/managers/manager-07.jpg" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Michael Johnson</a></h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-soft-success">UI/UX</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm">
+                                                            <img src="assets/img/managers/manager-08.jpg" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Abigail Harper</a></h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-soft-orange">HTML</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm">
+                                                            <img src="assets/img/managers/manager-09.jpg" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Madison Andrew</a></h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-soft-success">UI/UX</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm">
+                                                            <img src="assets/img/managers/manager-10.jpg" alt="img">
+                                                        </a>
+                                                        <div class="ms-2">
+                                                            <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">Victoria Celestie</a></h6>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge badge-soft-orange">HTML</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- end col -->
+                </div>
+                <!-- end row -->
+                                
+            </div>
+            <!-- End Content -->

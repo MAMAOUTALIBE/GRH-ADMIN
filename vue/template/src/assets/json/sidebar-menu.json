@@ -1,0 +1,809 @@
+[
+    {
+      "tittle": "Main Menu",
+      "showAsTab": false,
+      "separateRoute": false,
+      "menu": [
+            {
+                "menuValue": "Dashboard",
+                "active_link" : "dashboard",
+                "hasSubRoute": true,
+                "showSubRoute": false,
+                "Icon": "ti ti-layout-dashboard",
+                "subMenus": [
+                    {
+                        "menuValue": "Dashboard 1",
+                        "route": "/dashboard/admin-dashboard",
+                        "active_link": "/dashboard/admin-dashboard",
+                        "active_link1": "/dashboard/employee-dashboard",
+                        "separateRoute": true
+                    },
+                    {
+                        "menuValue": "Dashboard 2",
+                        "route": "/dashboard/admin-dashboard-2",
+                        "active_link": "/dashboard/admin-dashboard-2",
+                        "active_link1": "/dashboard/employee-dashboard-2",
+                        "separateRoute": true
+                    },
+                    {
+                        "menuValue": "Dashboard 3",
+                        "route": "/dashboard/admin-dashboard-3",
+                        "active_link": "/dashboard/admin-dashboard-3",
+                        "separateRoute": true
+                    },
+                    {
+                        "menuValue": "Dashboard 4",
+                        "route": "/dashboard/admin-dashboard-4",
+                        "active_link": "/dashboard/admin-dashboard-4",
+                        "separateRoute": true
+                    }
+                ]
+            },            
+            {
+                "menuValue": "Applications",
+                "Icon": "ti ti-apps",
+                "active_link": "applications",
+                "active_link1": "calls",
+                "hasSubRouteTwo": true,
+                "showSubRoute": false,
+                "subMenus": [
+                    {
+                        "menuValue": "Chat",
+                        "route": "/applications/chat",
+                        "active_link": "/applications/chat",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },
+                    {
+                        "menuValue": "Calls",
+                        "customSubmenuTwo": true,
+                        "active_link": "calls",
+                        "hasSubRoute": true,
+                        "showSubRoute": false,
+                        "subMenusTwo": [
+                            {
+                                "menuValue": "Voice Call",                        
+                                "route": "/calls/voice-call",
+                                "active_link": "/calls/voice-call",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Video Call",                        
+                                "route": "/calls/video-call",
+                                "active_link": "/calls/video-call",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Outgoing Call",                        
+                                "route": "/calls/outgoing-call",
+                                "active_link": "/calls/outgoing-call",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Incoming Call",                        
+                                "route": "/calls/incoming-call",
+                                "active_link": "/calls/incoming-call",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Call History",                        
+                                "route": "/calls/call-history",
+                                "active_link": "/calls/call-history",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            }
+                        ]
+                    },
+                    {
+                        "menuValue": "Calendar",
+                        "route": "/applications/calendar",
+                        "active_link": "/applications/calendar",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },
+                    {
+                        "menuValue": "Contacts",
+                        "route": "/applications/contacts",
+                        "active_link": "/applications/contacts",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },
+                    {
+                        "menuValue": "Email",
+                        "route": "/applications/email",
+                        "active_link": "/applications/email",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },
+                    {
+                        "menuValue": "Invoice",
+                        "customSubmenuTwo": true,
+                        "active_link": "invoice",
+                        "hasSubRoute": true,
+                        "showSubRoute": false,
+                        "subMenusTwo": [
+                            {
+                                "menuValue": "Invoice",                        
+                                "route": "/invoice/invoice-list",
+                                "active_link": "/invoice/invoice-list",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Invoice Details",                        
+                                "route": "/invoice/invoice-details",
+                                "active_link": "/invoice/invoice-details",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            }
+                        ]
+                    },
+                    {
+                        "menuValue": "To Do",
+                        "route": "/applications/todo",
+                        "active_link": "/applications/todo",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },
+                    {
+                        "menuValue": "Notes",
+                        "route": "/applications/notes",
+                        "active_link": "/applications/notes",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },
+                    {
+                        "menuValue": "Kanban Board",
+                        "route": "/applications/kanban-view",
+                        "active_link": "/applications/kanban-view",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },
+                    {
+                        "menuValue": "File Manager",
+                        "route": "/applications/file-manager",
+                        "active_link": "/applications/file-manager",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },                    
+                    {
+                        "menuValue": "Social Feed",
+                        "route": "/applications/social-feed",
+                        "active_link": "/applications/social-feed",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },
+                    {
+                        "menuValue": "Search Result",
+                        "route": "/applications/search-list",
+                        "active_link": "/applications/search-list",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    }
+                ]
+            }
+        ]
+    },
+    {
+      "tittle": "Peoples & Teams",
+      "showAsTab": true,
+      "separateRoute": false,
+      "menu": [
+        {
+            "menuValue": "Companies",
+            "Icon": "ti ti-building-community",
+            "active_link" : "/company/companies",
+            "active_link1" : "/company/add-company",
+            "active_link2" : "/company/edit-company",
+            "active_link3" : "/company/company-details",
+            "route": "/company/companies",
+            "hasSubRoute": false,
+            "showSubRoute": false
+        },
+        {
+            "menuValue": "Employee",
+            "Icon": "ti ti-users-group",
+            "active_link" : "/employees/employees-list",
+            "active_link1" : "/employees/add-employee",
+            "active_link2" : "/employees/edit-employee",
+            "active_link3" : "/employees/employee-team",
+            "active_link4" : "/employees/employee-office",
+            "active_link5" : "/employees/employee-details",
+            "active_link6" : "/employees/employees-grid",
+            "route": "/employees/employees-list",
+            "hasSubRoute": false,
+            "showSubRoute": false
+        },
+        {
+            "menuValue": "Leaves",
+            "Icon": "ti ti-calendar-star",
+            "active_link" : "/leaves/leaves-list",
+            "active_link1" : "/leaves/leave-types",
+            "route": "/leaves/leaves-list",
+            "hasSubRoute": false,
+            "showSubRoute": false
+        },
+        {
+            "menuValue": "Reviews",
+            "Icon": "ti ti-user-bolt",
+            "active_link" : "/reviews/reviews-list",
+            "active_link1" : "/reviews/review-types",
+            "route": "/reviews/reviews-list",
+            "hasSubRoute": false,
+            "showSubRoute": false
+        }
+      ]
+    },
+    {
+        "tittle": "Utilities & Reports",
+        "showAsTab": true,
+        "separateRoute": false,
+        "menu": [
+            {
+                "menuValue": "Calendar",
+                "Icon": "ti ti-calendar-event",
+                "active_link" : "/report-calendar",
+                "route": "/report-calendar",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            },
+            {
+                "menuValue": "Reports",
+                "Icon": "ti ti-report",
+                "active_link" : "/team-report",
+                "route": "/team-report",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            },
+            {
+                "menuValue": "Manage",
+                "Icon": "ti ti-settings-2",
+                "active_link" : "/manage",
+                "route": "/manage",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            }
+        ]
+    },
+    {
+        "tittle": "Settings",
+        "showAsTab": true,
+        "separateRoute": false,
+        "menu": [
+            {
+                "menuValue": "Settings",
+                "Icon": "ti ti-settings",
+                "active_link" : "/settings",
+                "route": "/settings",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            }
+        ]
+    },
+    {
+        "tittle": "Authentication",
+        "showAsTab": true,
+        "separateRoute": false,
+        "menu": [
+            {
+                "menuValue": "Login",
+                "Icon": "ti ti-login",
+                "route": "/",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            },
+            {
+                "menuValue": "Register",
+                "Icon": "ti ti-report",
+                "route": "/register",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            },
+            {
+                "menuValue": "Forgot Password",
+                "Icon": "ti ti-lock-exclamation",
+                "route": "/forgot-password",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            },
+            {
+                "menuValue": "Reset Password",
+                "Icon": "ti ti-restore",
+                "route": "/reset-password",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            },
+            {
+                "menuValue": "Email Verification",
+                "Icon": "ti ti-mail-check",
+                "route": "/email-verification",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            },
+            {
+                "menuValue": "2 Step Verification",
+                "Icon": "ti ti-discount-check",
+                "route": "/two-step-verification",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            },
+            {
+                "menuValue": "Lock Screen",
+                "Icon": "ti ti-lock-square-rounded",
+                "route": "/lock-screen",
+                "hasSubRoute": false,
+                "showSubRoute": false
+            },
+            {
+                "menuValue": "Error Pages",
+                "hasSubRoute": true,
+                "showSubRoute": false,
+                "Icon": "ti ti-exclamation-mark-off",
+                "subMenus": [
+                    {
+                        "menuValue": "404 Error",
+                        "route": "/error-404"
+                    },
+                    {
+                        "menuValue": "500 Error",
+                        "route": "/error-500"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "tittle": "UI Interface",
+        "showAsTab": true,
+        "separateRoute": false,
+        "menu": [
+            {
+                "menuValue": "Base UI",
+                "hasSubRoute": true,
+                "showSubRoute": false,
+                "active_link" : "base-ui",
+                "Icon": "ti ti-chart-pie",
+                "subMenus": [
+                    {
+                        "menuValue": "Accordion",
+                        "route": "/base-ui/ui-accordion",
+                        "active_link": "/base-ui/ui-accordion"
+                    },
+                    {
+                        "menuValue": "Alerts",
+                        "route": "/base-ui/ui-alerts",
+                        "active_link": "/base-ui/ui-alerts"
+                    },
+                    {
+                        "menuValue": "Avatar",
+                        "route": "/base-ui/ui-avatar",
+                        "active_link": "/base-ui/ui-avatar"
+                    },
+                    {
+                        "menuValue": "Badges",
+                        "route": "/base-ui/ui-badges",
+                        "active_link": "/base-ui/ui-badges"
+                    },
+                    {
+                        "menuValue": "Breadcrumb",
+                        "route": "/base-ui/ui-breadcrumb",
+                        "active_link": "/base-ui/ui-breadcrumb"
+                    },
+                    {
+                        "menuValue": "Buttons",
+                        "route": "/base-ui/ui-buttons",
+                        "active_link": "/base-ui/ui-buttons"
+                    },
+                    {
+                        "menuValue": "Button Group",
+                        "route": "/base-ui/ui-buttons-group",
+                        "active_link": "/base-ui/ui-buttons-group"
+                    },
+                    {
+                        "menuValue": "Card",
+                        "route": "/base-ui/ui-cards",
+                        "active_link": "/base-ui/ui-cards"
+                    },
+                    {
+                        "menuValue": "Carousel",
+                        "route": "/base-ui/ui-carousel",
+                        "active_link": "/base-ui/ui-carousel"
+                    },
+                    {
+                        "menuValue": "Colors",
+                        "route": "/base-ui/ui-colors",
+                        "active_link": "/base-ui/ui-colors"
+                    },
+                    {
+                        "menuValue": "Collapse",
+                        "route": "/base-ui/ui-collapse",
+                        "active_link": "/base-ui/ui-collapse"
+                    },
+                    {
+                        "menuValue": "Dropdowns",
+                        "route": "/base-ui/ui-dropdowns",
+                        "active_link": "/base-ui/ui-dropdowns"
+                    },
+                    {
+                        "menuValue": "Ratio",
+                        "route": "/base-ui/ui-ratio",
+                        "active_link": "/base-ui/ui-ratio"
+                    },
+                    {
+                        "menuValue": "Grid",
+                        "route": "/base-ui/ui-grid",
+                        "active_link": "/base-ui/ui-grid"
+                    },
+                    {
+                        "menuValue": "Images",
+                        "route": "/base-ui/ui-images",
+                        "active_link": "/base-ui/ui-images"
+                    },
+                    {
+                        "menuValue": "Links",
+                        "route": "/base-ui/ui-links",
+                        "active_link": "/base-ui/ui-links"
+                    },
+                    {
+                        "menuValue": "List Group",
+                        "route": "/base-ui/ui-list-group",
+                        "active_link": "/base-ui/ui-list-group"
+                    },
+                    {
+                        "menuValue": "Modals",
+                        "route": "/base-ui/ui-modals",
+                        "active_link": "/base-ui/ui-modals"
+                    },
+                    {
+                        "menuValue": "Offcanvas",
+                        "route": "/base-ui/ui-offcanvas",
+                        "active_link": "/base-ui/ui-offcanvas"
+                    },
+                    {
+                        "menuValue": "Pagination",
+                        "route": "/base-ui/ui-pagination",
+                        "active_link": "/base-ui/ui-pagination"
+                    },
+                    {
+                        "menuValue": "Placeholders",
+                        "route": "/base-ui/ui-placeholders",
+                        "active_link": "/base-ui/ui-placeholders"
+                    },
+                    {
+                        "menuValue": "Popovers",
+                        "route": "/base-ui/ui-popovers",
+                        "active_link": "/base-ui/ui-popovers"
+                    },
+                    {
+                        "menuValue": "Progress",
+                        "route": "/base-ui/ui-progress",
+                        "active_link": "/base-ui/ui-progress"
+                    },
+                    {
+                        "menuValue": "Scrollspy",
+                        "route": "/base-ui/ui-scrollspy",
+                        "active_link": "/base-ui/ui-scrollspy"
+                    },
+                    {
+                        "menuValue": "Spinner",
+                        "route": "/base-ui/ui-spinner",
+                        "active_link": "/base-ui/ui-spinner"
+                    },
+                    {
+                        "menuValue": "Tabs",
+                        "route": "/base-ui/ui-nav-tabs",
+                        "active_link": "/base-ui/ui-nav-tabs"
+                    },
+                    {
+                        "menuValue": "Notifications",
+                        "route": "/base-ui/ui-notifications",
+                        "active_link": "/base-ui/ui-notifications"
+                    },
+                    {
+                        "menuValue": "Toasts",
+                        "route": "/base-ui/ui-toasts",
+                        "active_link": "/base-ui/ui-toasts"
+                    },
+                    {
+                        "menuValue": "Tooltips",
+                        "route": "/base-ui/ui-tooltips",
+                        "active_link": "/base-ui/ui-tooltips"
+                    },
+                    {
+                        "menuValue": "Typography",
+                        "route": "/base-ui/ui-typography",
+                        "active_link": "/base-ui/ui-typography"
+                    },
+                    {
+                        "menuValue": "Utilities",
+                        "route": "/base-ui/ui-utilities",
+                        "active_link": "/base-ui/ui-utilities"
+                    }
+                ]
+            },
+            {
+                "menuValue": "Advanced UI",
+                "hasSubRoute": true,
+                "showSubRoute": false,
+                "active_link" : "advance-ui",
+                "Icon": "ti ti-radar",
+                "subMenus": [
+                    {
+                        "menuValue": "Dragula",
+                        "route": "/advance-ui/extended-dragula",
+                        "active_link": "/advance-ui/extended-dragula"
+                    },
+                    {
+                        "menuValue": "Clipboard",
+                        "route": "/advance-ui/ui-clipboard",
+                        "active_link": "/advance-ui/ui-clipboard"
+                    },
+                    {
+                        "menuValue": "Range Slider",
+                        "route": "/advance-ui/ui-rangeslider",
+                        "active_link": "/advance-ui/ui-rangeslider"
+                    },
+                    {
+                        "menuValue": "Lightbox",
+                        "route": "/advance-ui/ui-lightbox",
+                        "active_link": "/advance-ui/ui-lightbox"
+                    },
+                    {
+                        "menuValue": "Rating",
+                        "route": "/advance-ui/ui-rating",
+                        "active_link": "/advance-ui/ui-rating"
+                    },
+                    {
+                        "menuValue": "Scrollbar",
+                        "route": "/advance-ui/ui-scrollbar",
+                        "active_link": "/advance-ui/ui-scrollbar"
+                    }
+                ]
+            },
+            {
+                "menuValue": "Forms",
+                "Icon": "ti ti-forms",
+                "active_link": "forms",
+                "active_link1": "form-elements",
+                "active_link2": "form-layouts",
+                "hasSubRouteTwo": true,
+                "showSubRoute": false,
+                "subMenus": [
+                    {
+                        "menuValue": "Form Elements",
+                        "active_link": "form-elements",
+                        "customSubmenuTwo": true,
+                        "hasSubRoute": true,
+                        "showSubRoute": false,
+                        "subMenusTwo": [
+                            {
+                                "menuValue": "Basic Inputs",                        
+                                "route": "/form-elements/form-basic-inputs",
+                                "active_link": "/form-elements/form-basic-inputs",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Checkbox & Radios",                        
+                                "route": "/form-elements/form-checkbox-radios",
+                                "active_link": "/form-elements/form-checkbox-radios",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Input Groups",                        
+                                "route": "/form-elements/form-input-groups",
+                                "active_link": "/form-elements/form-input-groups",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Grid & Gutters",                        
+                                "route": "/form-elements/form-grid-gutters",
+                                "active_link": "/form-elements/form-grid-gutters",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Input Masks",                        
+                                "route": "/form-elements/form-mask",
+                                "active_link": "/form-elements/form-mask",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "File Uploads",                        
+                                "route": "/form-elements/form-fileupload",
+                                "active_link": "/form-elements/form-fileupload",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            }
+                        ]
+                    },
+                    {
+                        "menuValue": "Layouts",
+                        "customSubmenuTwo": true,
+                        "active_link": "form-layouts",
+                        "hasSubRoute": true,
+                        "showSubRoute": false,
+                        "subMenusTwo": [
+                            {
+                                "menuValue": "Horizontal Form",                        
+                                "route": "/form-layouts/form-horizontal",
+                                "active_link": "/form-layouts/form-horizontal",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Vertical Form",                        
+                                "route": "/form-layouts/form-vertical",
+                                "active_link": "/form-layouts/form-vertical",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            },
+                            {
+                                "menuValue": "Floating Labels",                        
+                                "route": "/form-layouts/form-floating-labels",
+                                "active_link": "/form-layouts/form-floating-labels",
+                                "hasSubRoute": false,
+                                "showSubRoute": false
+                            }
+                        ]
+                    },
+                    {
+                        "menuValue": "Form Validation",
+                        "route": "/forms/form-validation",
+                        "active_link": "/forms/form-validation",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    },
+                    {
+                        "menuValue": "Select2",
+                        "route": "/forms/form-select2",
+                        "active_link": "/forms/form-select2",
+                        "hasSubRoute": false,
+                        "showSubRoute": false,
+                        "customSubmenuTwo": false
+                    }
+                ]
+            },
+            {
+                "menuValue": "Tables",
+                "hasSubRoute": true,
+                "showSubRoute": false,
+                "active_link" : "tables",
+                "Icon": "ti ti-table-row",
+                "subMenus": [
+                    {
+                        "menuValue": "Basic Tables",
+                        "route": "/tables/tables-basic",
+                        "active_link": "/tables/tables-basic"
+                    },
+                    {
+                        "menuValue": "Data Table",
+                        "route": "/tables/data-tables",
+                        "active_link": "/tables/data-tables"
+                    }
+                ]
+            },
+            {
+                "menuValue": "Charts",
+                "hasSubRoute": true,
+                "showSubRoute": false,
+                "active_link" : "charts",
+                "Icon": "ti ti-chart-donut",
+                "subMenus": [
+                    {
+                        "menuValue": "Apex Charts",
+                        "route": "/charts/chart-apex",
+                        "active_link": "/charts/chart-apex"
+                    },
+                    {
+                        "menuValue": "Chart C3",
+                        "route": "/charts/chart-c3",
+                        "active_link": "/charts/chart-c3"
+                    },
+                    {
+                        "menuValue": "Chart Js",
+                        "route": "/charts/chart-js",
+                        "active_link": "/charts/chart-js"
+                    },
+                    {
+                        "menuValue": "Morris Charts",
+                        "route": "/charts/chart-morris",
+                        "active_link": "/charts/chart-morris"
+                    },
+                    {
+                        "menuValue": "Flot Charts",
+                        "route": "/charts/chart-flot",
+                        "active_link": "/charts/chart-flot"
+                    }
+                ]
+            },
+            {
+                "menuValue": "Icons",
+                "hasSubRoute": true,
+                "showSubRoute": false,
+                "active_link" : "icons",
+                "Icon": "ti ti-icons",
+                "subMenus": [
+                    {
+                        "menuValue": "Fontawesome Icons",
+                        "route": "/icons/icon-fontawesome",
+                        "active_link": "/icons/icon-fontawesome"
+                    },
+                    {
+                        "menuValue": "Tabler Icons",
+                        "route": "/icons/icon-tabler",
+                        "active_link": "/icons/icon-tabler"
+                    },
+                    {
+                        "menuValue": "Bootstrap Icons",
+                        "route": "/icons/icon-bootstrap",
+                        "active_link": "/icons/icon-bootstrap"
+                    },
+                    {
+                        "menuValue": "Remix Icons",
+                        "route": "/icons/icon-remix",
+                        "active_link": "/icons/icon-remix"
+                    },
+                    {
+                        "menuValue": "Feather Icons",
+                        "route": "/icons/icon-feather",
+                        "active_link": "/icons/icon-feather"
+                    },
+                    {
+                        "menuValue": "Ionic Icons",
+                        "route": "/icons/icon-ionic",
+                        "active_link": "/icons/icon-ionic"
+                    },
+                    {
+                        "menuValue": "Material Icons",
+                        "route": "/icons/icon-material",
+                        "active_link": "/icons/icon-material"
+                    },
+                    {
+                        "menuValue": "Pe7 Icons",
+                        "route": "/icons/icon-pe7",
+                        "active_link": "/icons/icon-pe7"
+                    },
+                    {
+                        "menuValue": "Simpleline Icons",
+                        "route": "/icons/icon-simpleline",
+                        "active_link": "/icons/icon-simpleline"
+                    },
+                    {
+                        "menuValue": "Weather Icons",
+                        "route": "/icons/icon-weather",
+                        "active_link": "/icons/icon-weather"
+                    },
+                    {
+                        "menuValue": "Typicon Icons",
+                        "route": "/icons/icon-typicon",
+                        "active_link": "/icons/icon-typicon"
+                    },
+                    {
+                        "menuValue": "Flag Icons",
+                        "route": "/icons/icon-flag",
+                        "active_link": "/icons/icon-flag"
+                    }
+                ]
+            }
+        ]
+    }
+]

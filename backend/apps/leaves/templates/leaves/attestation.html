@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Attestation de congé</title>
+    <style>
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        padding: 30px;
+        color: #0e1c2a;
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 20px;
+      }
+      h2 {
+        font-size: 16px;
+        margin-bottom: 5px;
+      }
+      .meta {
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #3f4b59;
+      }
+      .section {
+        margin-bottom: 15px;
+      }
+      .label {
+        font-weight: 600;
+        margin-right: 5px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        background: #e0f0f5;
+        color: #0a4d6c;
+        font-size: 13px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 0;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #dfe3ea;
+        margin: 30px 0;
+      }
+      footer {
+        margin-top: 30px;
+        font-size: 12px;
+        color: #7a8490;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Attestation de congé</h1>
+    <div class="meta">
+      <div>Généré le {{ generated_at|date:"d F Y" }}</div>
+      <div>Demande ID : {{ leave.id }}</div>
+    </div>
+
+    <div class="section">
+      <h2>Employé(e)</h2>
+      <p>
+        <span class="label">Nom complet :</span>
+        {{ employee.full_name }}
+      </p>
+      <p>
+        <span class="label">Matricule :</span>
+        {{ employee.matricule|default:"N/A" }}
+      </p>
+      <p>
+        <span class="label">Email :</span>
+        {{ employee.email|default:"-" }}
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Congé</h2>
+      <table>
+        <tr>
+          <th>Type</th>
+          <td>{{ leave.leave_type.name|default:"—" }}</td>
+        </tr>
+        <tr>
+          <th>Période</th>
+          <td>{{ leave.start_date }} → {{ leave.end_date }}</td>
+        </tr>
+        <tr>
+          <th>Durée</th>
+          <td>{{ leave.duration }} jour{{ leave.duration|pluralize }}</td>
+        </tr>
+        <tr>
+          <th>Motif</th>
+          <td>{{ leave.reason|default:"—" }}</td>
+        </tr>
+        <tr>
+          <th>Statut</th>
+          <td><span class="badge">Validé</span></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Observations</h2>
+      <p>
+        Cette attestation confirme que le congé mentionné ci-dessus a été
+        validé par les services RH de l'entreprise et qu'elle couvre la période
+        indiquée.
+      </p>
+    </div>
+
+    <hr />
+    <footer>Document généré automatiquement par le service GRH-ADMIN.</footer>
+  </body>
+</html>

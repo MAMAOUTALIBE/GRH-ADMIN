@@ -1,0 +1,302 @@
+<!-- Start Content -->
+<div class="content">
+
+    <!-- Page Header -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3">
+        <div class="flex-grow-1">
+            <h5 class="fw-bold">Employees</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-divide p-0 mb-0">
+                    <li class="breadcrumb-item d-flex align-items-center"><a [routerLink]="routes.index"><i
+                                class="ti ti-home me-1"></i>Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Employees</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <a href="javascript:void(0);" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add_modal"><i
+                    class="ti ti-circle-plus me-1"></i>New Office</a>
+        </div>
+    </div>
+    <!-- End Page Header -->
+
+    <div class="d-flex align-items-center mb-3">
+        <a [routerLink]="routes.employeeList" class="btn btn-sm btn-light border fs-14 me-2">All Employees</a>
+        <a [routerLink]="routes.employeeTeam" class="btn btn-sm btn-light border fs-14 me-2">Team</a>
+        <a [routerLink]="routes.employeeOffice" class="btn btn-sm btn-dark fs-14">Offices</a>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3">
+        <div class="datatable-search">
+            <a href="javascript:void(0);" class="input-text"><i class="ti ti-search"></i></a>
+            <div id="DataTables_Table_0_filter" class="dataTables_filter">
+                <label> 
+                <input type="search" [(ngModel)]="searchDataValue" [ngModelOptions]="{ standalone: true }" type="search" (ngModelChange)="searchData(searchDataValue)" class="form-control form-control-sm" placeholder="Search" aria-controls="DataTables_Table_0">
+                </label>
+            </div>
+        </div>
+        <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center border rounded table-grid me-2">
+                <a [routerLink]="routes.employeeOffice" class="btn p-1 btn-primary"><i class="ti ti-list"></i></a>
+                <a [routerLink]="routes.employeeGrid" class="btn p-1"><i class="ti ti-layout-grid"></i></a>
+            </div>
+            <div class="dropdown me-2">
+                <a href="javascript:void(0);" class="btn fs-14 py-1 btn-outline-white d-inline-flex align-items-center"
+                    data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                    <i class="ti ti-filter me-1"></i>Filter
+                </a>
+                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0 border-0" id="filter-dropdown">
+                    <div class="card mb-0">
+                        <div class="card-header">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h6 class="fw-bold mb-0">Filter</h6>
+                                <div class="d-flex align-items-center">
+                                    <a href="javascript:void(0);" class="link-danger text-decoration-underline">Clear
+                                        All</a>
+                                </div>
+                            </div>
+                        </div>
+                        <form action="#">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <label class="form-label">Office Name</label>
+                                        <a href="javascript:void(0);" class="link-primary mb-1">Reset</a>
+                                    </div>
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0);"
+                                            class="dropdown-toggle justify-content-between btn bg-light justify-content-start border w-100"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="true">
+                                            Select
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu w-100">
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Focus Technologies
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Prime Wave Solutions
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Nextivity Solutions
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Micronest Technologies
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Skylogic Solutions
+                                                </label>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <label class="form-label">Status</label>
+                                        <a href="javascript:void(0);" class="link-primary mb-1">Reset</a>
+                                    </div>
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0);"
+                                            class="dropdown-toggle justify-content-between btn bg-light justify-content-start border w-100"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="true">
+                                            Select
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu w-100">
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Active
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Inactive
+                                                </label>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex align-items-center justify-content-end">
+                                <button type="button" class="btn btn-outline-white me-2"
+                                    id="close-filter">Close</button>
+                                <button type="submit" class="btn btn-primary">Filter</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="javascript:void(0);"
+                    class="dropdown-toggle btn fs-14 py-1 btn-outline-white d-inline-flex align-items-center"
+                    data-bs-toggle="dropdown">
+                    <i class="ti ti-sort-descending-2 text-dark me-1"></i>Sort By : Newest
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end p-1">
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Newest</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Oldest</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Desending</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Last Month</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Last 7 Days</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table matSort (matSortChange)="sortData($event)" class="table table-nowrap dataTable datatable">
+            <thead class="thead-ight">
+                <tr>
+                    <th>Office Name</th>
+                    <th>Total Teams</th>
+                    <th>Total Employees</th>
+                    <th>Status</th>
+                    <th class="no-sort">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(data of tableData;track data){
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <a href="javascript:void(0);" class="avatar avatar-sm rounded-circle bg-light border">
+                                <img src="assets/img/office/{{data.Image}}" class="w-auto h-auto" alt="img">
+                            </a>
+                            <div class="ms-2">
+                                <h6 class="fs-14 mb-0"><a href="javascript:void(0);">{{data.Office_Name}}</a></h6>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{data.Total_Teams}}</td>
+                    <td>{{data.Total_Employees}}</td>
+                    <td>
+                        <div>
+                            <mat-select class="select" placeholder="{{data.Status}}">
+                                <mat-option value="1">Active</mat-option>
+                                <mat-option value="1">Inactive</mat-option>
+                                <mat-option value="1">Invited</mat-option>
+                            </mat-select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-inline-flex align-items-center">
+                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-outline-white border-0"
+                                data-bs-toggle="modal" data-bs-target="#edit_modal"><i class="ti ti-edit"></i></a>
+                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-outline-white border-0" data-bs-toggle="modal"
+                                data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                }
+                @if(tableData.length===0){
+                <tr class="odd">
+                    <td valign="top" colspan="8" class="dataTables_empty text-center">No matching records found</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <app-custom-pagination *ngIf="row"></app-custom-pagination>
+</div>
+<!-- End Content -->
+
+<div class="modal fade" id="add_modal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="page-title">
+                    <h6 class="fw-bold mb-0">Add New Office</h6>
+                </div>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class="ti ti-x"></i></button>
+            </div>
+            <form>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Office Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div>
+                        <label class="form-label">Company Name <span class="text-danger">*</span></label>
+                        <mat-select class="custom-mat-select select" placeholder="Select">
+                            <mat-option value="1">Select</mat-option>
+                            <mat-option value="1">Nexa Core Solutions</mat-option>
+                            <mat-option value="1">Byte Forge Technologies</mat-option>
+                            <mat-option value="1">Code Pulse Innovations</mat-option>
+                            <mat-option value="1">Quantum Stack Solutions</mat-option>
+                        </mat-select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="d-flex align-items-center justify-content-end">
+                        <button type="button" class="btn me-2 btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Office</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div> <!-- end modal -->
+
+<div class="modal fade" id="edit_modal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="page-title">
+                    <h6 class="fw-bold mb-0">Edit Office</h6>
+                </div>
+                <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class="ti ti-x"></i></button>
+            </div>
+            <form>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Office Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" value="Focus Technologies">
+                    </div>
+                    <div>
+                        <label class="form-label">Company Name <span class="text-danger">*</span></label>
+                        <mat-select class="custom-mat-select select" placeholder="Nexa Core Solutions">
+                            <mat-option value="1">Select</mat-option>
+                            <mat-option value="1">Nexa Core Solutions</mat-option>
+                            <mat-option value="1">Byte Forge Technologies</mat-option>
+                            <mat-option value="1">Code Pulse Innovations</mat-option>
+                            <mat-option value="1">Quantum Stack Solutions</mat-option>
+                        </mat-select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="d-flex align-items-center justify-content-end">
+                        <button type="button" class="btn me-2 btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div> <!-- end modal -->
+

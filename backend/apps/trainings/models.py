@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -95,3 +96,39 @@ class TrainingParticipant(models.Model):
 
     def __str__(self):
         return f"{self.employee} - {self.training}"
+
+
+class TrainingCertificate(models.Model):
+    training = models.ForeignKey(
+        Training,
+        on_delete=models.CASCADE,
+        related_name="training_certificates",
+        verbose_name="Formation",
+    )
+    employee = models.ForeignKey(
+        "employees.Employee",
+        on_delete=models.CASCADE,
+        related_name="training_certificates",
+        verbose_name="Employé",
+    )
+    file = models.FileField(
+        upload_to="training/certificates/",
+        verbose_name="Fichier attestation",
+    )
+    generated_at = models.DateTimeField(auto_now_add=True, verbose_name="Date de génération")
+    generated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name="Généré par",
+    )
+
+    class Meta:
+        verbose_name = "Attestation de formation"
+        verbose_name_plural = "Attestations de formation"
+        unique_together = ("training", "employee")
+        ordering = ("-generated_at",)
+
+    def __str__(self) -> str:
+        return f"Attestation {self.training.title} pour {self.employee}"

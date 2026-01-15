@@ -538,7 +538,15 @@ class EmployeePayroll(models.Model):
     )
     start_date = models.DateField(verbose_name="Date de début")
     bank_info = models.TextField(blank=True, verbose_name="Informations bancaires")
+    document = models.FileField(
+        upload_to="payroll/",
+        verbose_name="Document de paie",
+        blank=True,
+        null=True,
+    )
     is_active = models.BooleanField(default=True, verbose_name="Actif")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Créé le")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Mis à jour le")
 
     class Meta:
         verbose_name = "Information de Paie"

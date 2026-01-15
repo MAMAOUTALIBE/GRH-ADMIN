@@ -9,4 +9,5 @@ urlpatterns = [
 ]
 
 if settings.DEBUG:
+    # Fournir les médias uploadés pendant le développement
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

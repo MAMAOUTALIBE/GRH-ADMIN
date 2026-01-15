@@ -1,0 +1,76 @@
+{
+     "data" : [
+  {
+    "name": "Nexa Core Solutions",
+    "image": "company-01.svg",
+    "email": "contact@nexacore.com",
+    "phone": "+1 56598 98956",
+    "status": "Inactive"
+  },
+  {
+    "name": "Byte Forge Technologies",
+    "image": "company-02.svg",
+    "email": "info@byteforge.com",
+    "phone": "+1 25669 88985",
+    "status": "Inactive"
+  },
+  {
+    "name": "Code Pulse Innovations",
+    "image": "company-03.svg",
+    "email": "support@codepulse.com",
+    "phone": "+1 54698 55468",
+    "status": "Active"
+  },
+  {
+    "name": "Quantum Stack Solutions",
+    "image": "company-04.svg",
+    "email": "hello@quantumstack.com",
+    "phone": "+1 32569 15458",
+    "status": "Inactive"
+  },
+  {
+    "name": "Cognitix Technologies",
+    "image": "company-05.svg",
+    "email": "info@cognitix.com",
+    "phone": "+1 65895 47878",
+    "status": "Inactive"
+  },
+  {
+    "name": "Data Spire Technologies",
+    "image": "company-06.svg",
+    "email": "support@dataspire.com",
+    "phone": "+1 14782 14578",
+    "status": "Active"
+  },
+  {
+    "name": "Nebula Technologies",
+    "image": "company-07.svg",
+    "email": "contact@nebula.com",
+    "phone": "+1 12488 14457",
+    "status": "Active"
+  },
+  {
+    "name": "Cloud Morph Technologies",
+    "image": "company-08.svg",
+    "email": "info@cloudmorph.com",
+    "phone": "+1 12781 02567",
+    "status": "Inactive"
+  },
+  {
+    "name": "Dock Sphere Solutions",
+    "image": "company-09.svg",
+    "email": "hello@docksphere.com",
+    "phone": "+1 24558 56599",
+    "status": "Active"
+  },
+  {
+    "name": "Hexora Technologies",
+    "image": "company-10.svg",
+    "email": "support@hexora.com",
+    "phone": "+1 12124 14255",
+    "status": "Active"
+  }
+]
+,
+"totalData":10
+}

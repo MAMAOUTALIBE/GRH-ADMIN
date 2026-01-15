@@ -132,4 +132,3 @@ if sys.version_info >= (3, 14):
 
     _dj_context.BaseContext.__copy__ = _basecontext_copy
     _dj_context.Context.__copy__ = _context_copy
-

@@ -1,3 +1,6 @@
+import os
+
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, permissions, viewsets
 
@@ -122,18 +125,26 @@ class LineManagerViewSet(viewsets.ModelViewSet):
 class EmployeeViewSet(viewsets.ModelViewSet):
     """CRUD des employés avec leurs rattachements RH."""
 
-    queryset = Employee.objects.select_related(
-        "site",
-        "direction",
-        "service",
-        "function",
-        "contract_type",
-        "employment_type",
-        "line_manager",
-        "office",
-        "salary_currency",
-        "salary_frequency",
-    ).all()
+    queryset = (
+        Employee.objects.select_related(
+            "site",
+            "direction",
+            "service",
+            "function",
+            "contract_type",
+            "employment_type",
+            "line_manager",
+            "office",
+            "salary_currency",
+            "salary_frequency",
+        )
+        .prefetch_related(
+            "payroll_info",
+            "payroll_info__currency",
+            "payroll_info__frequency",
+        )
+        .all()
+    )
     serializer_class = EmployeeSerializer
 
 
@@ -203,3 +214,26 @@ class ReviewDocumentListView(generics.ListAPIView):
     def get_queryset(self):
         review_id = self.kwargs["review_id"]
         return DocumentRH.objects.filter(review_id=review_id).order_by("-created_at")
+
+
+class DocumentDownloadView(generics.GenericAPIView):
+    """Retourne un fichier document en stream avec authentification."""
+
+    queryset = DocumentRH.objects.select_related("employee")
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request, pk, *args, **kwargs):
+        document = self.get_object()
+        if not document.file:
+            raise Http404("Le fichier du document est introuvable.")
+
+        file_handle = document.file.open("rb")
+        filename = os.path.basename(document.file.name)
+        response = FileResponse(
+            file_handle,
+            content_type="application/octet-stream",
+            as_attachment=False,
+        )
+        response["Content-Length"] = document.file.size
+        response["Content-Disposition"] = f'inline; filename="{filename}"'
+        return response

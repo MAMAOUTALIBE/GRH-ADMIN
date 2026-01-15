@@ -66,15 +66,61 @@ class DocumentRHSerializer(serializers.ModelSerializer):
         )
 
     def get_file_url(self, obj):
-        if obj.file:
-            return obj.file.url
-        return None
+        if not obj.file:
+            return None
+        url = obj.file.url
+        request = self.context.get("request")
+        if request:
+            return request.build_absolute_uri(url)
+        return url
 
 
 class EmployeePayrollSerializer(serializers.ModelSerializer):
+    amount = serializers.DecimalField(
+        source="salary", max_digits=12, decimal_places=2, read_only=True
+    )
+    currency_label = serializers.CharField(
+        source="currency.name", read_only=True, default=""
+    )
+    frequency_label = serializers.CharField(
+        source="frequency.name", read_only=True, default=""
+    )
+    document_url = serializers.SerializerMethodField()
+
     class Meta:
         model = EmployeePayroll
-        fields = "__all__"
+        fields = [
+            "id",
+            "salary",
+            "amount",
+            "currency",
+            "currency_label",
+            "frequency",
+            "frequency_label",
+            "start_date",
+            "bank_info",
+            "document_url",
+            "is_active",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = (
+            "amount",
+            "currency_label",
+            "frequency_label",
+            "document_url",
+            "created_at",
+            "updated_at",
+        )
+
+    def get_document_url(self, obj):
+        if not obj.document:
+            return None
+        request = self.context.get("request")
+        url = obj.document.url
+        if request:
+            return request.build_absolute_uri(url)
+        return url
 
 
 class EmployeeReviewSerializer(serializers.ModelSerializer):

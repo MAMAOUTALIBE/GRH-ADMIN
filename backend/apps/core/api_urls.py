@@ -5,6 +5,11 @@ from . import views
 
 router = DefaultRouter()
 router.register(r"calendar", views.CalendarEventViewSet, basename="calendar")
+router.register(
+    r"calendar/categories",
+    views.EventCategoryViewSet,
+    basename="calendar-category",
+)
 router.register(r"reports", views.ReportViewSet, basename="reports")
 
 urlpatterns = [

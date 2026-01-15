@@ -1,0 +1,479 @@
+<template>
+  <layouts-header></layouts-header>
+  <layouts-sidebar></layouts-sidebar>
+  <!-- ========================
+			Start Page Content
+		========================= -->
+
+  <div class="page-wrapper">
+    <!-- Start Content -->
+    <div class="content">
+      <!-- Page Header -->
+      <div
+        class="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3"
+      >
+        <div class="flex-grow-1">
+          <h5 class="fw-bold">Settings</h5>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-divide p-0 mb-0">
+              <li class="breadcrumb-item d-flex align-items-center">
+                <router-link to="/dashboard/admin-dashboard"
+                  ><i class="ti ti-home me-1"></i>Home</router-link
+                >
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">Settings</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <!-- End Page Header -->
+
+      <div
+        class="d-flex align-items-center flex-wrap nav-tab-dark row-gap-2 mb-3"
+        role="tablist"
+      >
+        <a
+          href="#nav_tab_1"
+          class="btn btn-sm btn-light border active fs-14 me-2"
+          data-bs-toggle="tab"
+          role="tab"
+          >Profile Settings</a
+        >
+        <a
+          href="#nav_tab_2"
+          class="btn btn-sm btn-light border fs-14 me-2"
+          data-bs-toggle="tab"
+          role="tab"
+          >Company Settings</a
+        >
+        <a
+          href="#nav_tab_3"
+          class="btn btn-sm btn-light border fs-14 me-2"
+          data-bs-toggle="tab"
+          role="tab"
+          >Time Off</a
+        >
+      </div>
+
+      <div class="tab-content">
+        <div class="tab-pane show active" id="nav_tab_1" role="tabpanel">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="card rounded-0 mb-0">
+                <div class="card-header">
+                  <h6 class="fw-bold mb-0">Basic Information</h6>
+                </div>
+                <form>
+                  <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                      <div
+                        class="avatar avatar-xxl border border-dashed position-relative me-3 flex-shrink-0 p-2"
+                      >
+                        <div class="d-felx align-items-center">
+                          <img
+                            src="@/assets/img/users/avatar-2.jpg"
+                            class="img-fluid"
+                            alt="User Img"
+                          />
+                        </div>
+                        <div class="position-absolute top-0 end-0 m-1">
+                          <a
+                            href="javascript:void(0);"
+                            class="btn btn-soft-danger rounded-pill avatar-badge border-0 fs-12"
+                            ><i class="ti ti-trash"></i
+                          ></a>
+                        </div>
+                      </div>
+                      <div class="d-inline-flex flex-column align-items-start">
+                        <div
+                          class="drag-upload-btn btn btn-sm btn-primary position-relative mb-2"
+                        >
+                          <i class="ti ti-photo me-1"></i>Change Image
+                          <input type="file" class="form-control image-sign" multiple />
+                        </div>
+                        <span class="text-dark fs-12"
+                          >JPG or PNG format, not exceeding 5MB.</span
+                        >
+                      </div>
+                    </div>
+                    <!-- start row -->
+                    <div class="row row-gap-3">
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label"
+                            >First Name<span class="text-danger ms-1">*</span></label
+                          >
+                          <input type="text" class="form-control" />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label"
+                            >Last Name<span class="text-danger ms-1">*</span></label
+                          >
+                          <input type="text" class="form-control" />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label"
+                            >Email Address<span class="text-danger ms-1">*</span></label
+                          >
+                          <input type="text" class="form-control" />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label"
+                            >Phone Number<span class="text-danger ms-1">*</span></label
+                          >
+                          <input type="text" class="form-control" />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <hr />
+                    <h6 class="mb-3">Address Information</h6>
+                    <!-- start row -->
+                    <div class="row row-gap-3">
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label"
+                            >Address Line 1<span class="text-danger ms-1">*</span></label
+                          >
+                          <input type="text" class="form-control" />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label">Address Line 2</label>
+                          <input type="text" class="form-control" />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label"
+                            >Country<span class="text-danger ms-1">*</span></label
+                          >
+                          <vue3-select
+                            v-model="selected"
+                            :options="CoutSele"
+                            placeholder="Select"
+                          />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label"
+                            >State<span class="text-danger ms-1">*</span></label
+                          >
+                          <vue3-select
+                            v-model="selectedOne"
+                            :options="CoutStat"
+                            placeholder="Select"
+                          />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label"
+                            >City<span class="text-danger ms-1">*</span></label
+                          >
+                          <vue3-select
+                            v-model="selectedTwo"
+                            :options="CoutCity"
+                            placeholder="Select"
+                          />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                      <div class="col-lg-6">
+                        <div class="mb-0">
+                          <label class="form-label"
+                            >Pin Code<span class="text-danger ms-1">*</span></label
+                          >
+                          <input type="text" class="form-control" />
+                        </div>
+                      </div>
+                      <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                  </div>
+                  <div class="card-footer">
+                    <div class="d-flex align-items-center justify-content-end">
+                      <button type="button" class="btn btn-outline-white me-2">
+                        Cancel
+                      </button>
+                      <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane" id="nav_tab_2" role="tabpanel">
+          <div class="card rounded-0 mb-0">
+            <div class="card-header">
+              <h6 class="fw-bold mb-0">Company Info</h6>
+            </div>
+            <form>
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <div
+                    class="avatar avatar-xxl border border-dashed position-relative me-3 flex-shrink-0 p-2"
+                  >
+                    <div class="d-felx align-items-center">
+                      <img
+                        src="@/assets/img/icons/company-logo.svg"
+                        class="img-fluid"
+                        alt="User Img"
+                      />
+                    </div>
+                    <div class="position-absolute top-0 end-0 m-1">
+                      <a
+                        href="javascript:void(0);"
+                        class="btn btn-soft-danger rounded-pill avatar-badge border-0 fs-12"
+                        ><i class="ti ti-trash"></i
+                      ></a>
+                    </div>
+                  </div>
+                  <div class="d-inline-flex flex-column align-items-start">
+                    <div
+                      class="drag-upload-btn btn btn-sm btn-primary position-relative mb-2"
+                    >
+                      <i class="ti ti-photo me-1"></i>Change Image
+                      <input type="file" class="form-control image-sign" multiple />
+                    </div>
+                    <span class="text-dark fs-12"
+                      >JPG or PNG format, not exceeding 5MB.</span
+                    >
+                  </div>
+                </div>
+                <!-- start row -->
+                <div class="row row-gap-3">
+                  <div class="col-lg-6">
+                    <div class="mb-0">
+                      <label class="form-label">Company Name</label>
+                      <input type="text" class="form-control" />
+                    </div>
+                  </div>
+                  <!-- end col -->
+                  <div class="col-lg-6">
+                    <div class="mb-0">
+                      <label class="form-label">Company Url</label>
+                      <input type="text" class="form-control" />
+                    </div>
+                  </div>
+                  <!-- end col -->
+                </div>
+                <!-- end row -->
+              </div>
+              <div class="card-footer">
+                <div class="d-flex align-items-center justify-content-end">
+                  <button type="button" class="btn btn-outline-white me-2">Cancel</button>
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="tab-pane" id="nav_tab_3" role="tabpanel">
+          <div class="row">
+            <div class="col-xl-5">
+              <div class="card rounded-0 mb-xl-0">
+                <div
+                  class="card-header d-flex align-items-center justify-content-between"
+                >
+                  <h6 class="fw-bold mb-0">Basic Information</h6>
+                  <a href="javascript:void(0);" class="btn p-1 border-0 btn-outline-white"
+                    ><i class="ti ti-edit"></i
+                  ></a>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <div class="bg-light p-2 border rounded mb-3">
+                        <h6 class="fw-semibold fs-14 mb-1">Allowance</h6>
+                        <p class="mb-0 fs-13">25 Days</p>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="bg-light p-2 border rounded mb-3">
+                        <h6 class="fw-semibold fs-14 mb-1">Year Start</h6>
+                        <p class="mb-0 fs-13">01 Jan 2025</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="bg-light border rounded d-flex align-items-center justify-content-between p-2 mb-3"
+                  >
+                    <div class="d-flex align-items-center">
+                      <span
+                        class="btn btn-icon btn-sm bg-white text-dark border flex-shrink-0 me-2"
+                        ><i class="ti ti-smart-home"></i
+                      ></span>
+                      <p class="mb-0 fs-13 text-dark">Working From Home</p>
+                    </div>
+                    <div class="form-check form-switch custom-form-switch">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        checked
+                      />
+                    </div>
+                  </div>
+                  <div class="bg-light border rounded p-2">
+                    <h6 class="fs-14 fw-semibold">Working Week</h6>
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                      <span class="badge badge-soft-success">Mon</span>
+                      <span class="badge badge-soft-success">Tue</span>
+                      <span class="badge badge-soft-success">Wed</span>
+                      <span class="badge badge-soft-success">Thu</span>
+                      <span class="badge badge-soft-success">Fri</span>
+                      <span class="badge badge-soft-danger">Sat</span>
+                      <span class="badge badge-soft-danger">Sun</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-7">
+              <div class="card">
+                <div class="card-body p-2">
+                  <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h6 class="mb-0 fw-bold">Working from Home</h6>
+                    <div class="form-check form-switch custom-form-switch">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        checked
+                      />
+                    </div>
+                  </div>
+                  <p class="mb-0">
+                    Reflect your company's working from home policy by editing the
+                    approval process or disabling the feature entirely.
+                  </p>
+                </div>
+              </div>
+              <div class="card mb-0">
+                <div class="card-header">
+                  <h6 class="mb-0 fw-bold">Focus Technologies</h6>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table table-nowrap border">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Team Member</th>
+                          <th>Allowance</th>
+                          <th>Day Used</th>
+                          <th>Approver</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <a
+                                href="javascript:void(0);"
+                                class="avatar avatar-sm avatar-rounded flex-shrink-0 me-2"
+                                ><img src="@/assets/img/employees/employee-01.jpg" alt=""
+                              /></a>
+                              <h6 class="fs-14 mb-0">
+                                <a href="javascript:void(0);">John Carter</a>
+                              </h6>
+                            </div>
+                          </td>
+                          <td>25</td>
+                          <td>20</td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <a
+                                href="javascript:void(0);"
+                                class="avatar avatar-sm avatar-rounded flex-shrink-0 me-2"
+                                ><img src="@/assets/img/managers/manager-01.jpg" alt=""
+                              /></a>
+                              <h6 class="fs-14 mb-0">
+                                <a href="javascript:void(0);">Braun Kelton</a>
+                              </h6>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Content -->
+
+    <!-- Footer Start -->
+    <div
+      class="footer d-flex align-items-center justify-content-between flex-column flex-sm-row row-gap-2 border-top py-2 px-3"
+    >
+      <p class="text-dark mb-0">
+        2025 &copy; <a href="javascript:void(0);" class="link-primary">Dleo HR</a>, All
+        Rights Reserved
+      </p>
+      <p class="text-dark mb-0">
+        Design & Developed by
+        <a href="https://dreamstechnologies.com/" target="_blank" class="link-primary"
+          >Dreams Technologies</a
+        >
+      </p>
+    </div>
+    <!-- Footer End -->
+  </div>
+
+  <!-- ========================
+			End Page Content
+		========================= -->
+</template>
+<script>
+export default {
+  data() {
+    return {
+      selected: null,
+      selectedOne: null,
+      selectedTwo: null,
+      CoutCity: [
+        { label: "Select", value: "Select" },
+        { label: "Los Angles", value: "Los Angles" },
+        { label: "San Diego", value: "San Diego" },
+        { label: "Fresno", value: "Fresno" },
+        { label: "San Francisco", value: "San Francisco" },
+      ],
+      CoutStat: [
+        { label: "Select", value: "Select" },
+        { label: "California", value: "California" },
+        { label: "New York", value: "New York" },
+        { label: "Texas", value: "Texas" },
+        { label: "Florida", value: "Florida" },
+      ],
+      CoutSele: [
+        { label: "Select", value: "Select" },
+        { label: "United States", value: "United States" },
+        { label: "Canada", value: "Canada" },
+        { label: "Germany", value: "Germany" },
+        { label: "France", value: "France" },
+      ],
+    };
+  },
+};
+</script>

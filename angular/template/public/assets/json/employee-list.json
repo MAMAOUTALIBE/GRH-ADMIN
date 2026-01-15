@@ -1,0 +1,105 @@
+{
+    "data": [
+        {
+            "Name": "John Carter",
+            "Image": "employee-01.jpg",
+            "Line_Manager": "Braun Kelton",
+            "Manager_Img": "manager-01.jpg",
+            "Office": "Focus Technologies",
+            "Position": "Team Lead",
+            "Team": "Design",
+            "Status": "Active"
+        },
+        {
+            "Name": "Sophia White",
+            "Image": "employee-02.jpg",
+            "Line_Manager": "Sarah Michelle",
+            "Manager_Img": "manager-02.jpg",
+            "Office": "Prime Wave Solutions",
+            "Position": "Team Lead",
+            "Team": "Android",
+            "Status": "Active"
+        },
+        {
+            "Name": "Michael Johnson",
+            "Image": "employee-03.jpg",
+            "Line_Manager": "Daniel Patrick",
+            "Manager_Img": "manager-03.jpg",
+            "Office": "Nextivity Solutions",
+            "Position": "Team Lead",
+            "Team": "Testing",
+            "Status": "Active"
+        },
+        {
+            "Name": "Emily Clark",
+            "Image": "employee-04.jpg",
+            "Line_Manager": "Emily Lauren",
+            "Manager_Img": "manager-04.jpg",
+            "Office": "Micronest Technologies",
+            "Position": "Team Lead",
+            "Team": "Business",
+            "Status": "Active"
+        },
+        {
+            "Name": "David Anderson",
+            "Image": "employee-05.jpg",
+            "Line_Manager": "Ryan Christopher",
+            "Manager_Img": "manager-05.jpg",
+            "Office": "Skylogic Solutions",
+            "Position": "Team Lead",
+            "Team": "IOS",
+            "Status": "Active"
+        },
+        {
+            "Name": "Olivia Haris",
+            "Image": "employee-06.jpg",
+            "Line_Manager": "Jessica Renee",
+            "Manager_Img": "manager-06.jpg",
+            "Office": "Mindora Technologies",
+            "Position": "Team Lead",
+            "Team": "PHP",
+            "Status": "Active"
+        },
+        {
+            "Name": "Robert Thomas",
+            "Image": "employee-07.jpg",
+            "Line_Manager": "Michael Johnson",
+            "Manager_Img": "manager-07.jpg",
+            "Office": "Trionix Technologies",
+            "Position": "Team Lead",
+            "Team": "HTML",
+            "Status": "Active"
+        },
+        {
+            "Name": "Emma Lewis",
+            "Image": "employee-08.jpg",
+            "Line_Manager": "Abigail Harper",
+            "Manager_Img": "manager-08.jpg",
+            "Office": "Maventech Technologies",
+            "Position": "Team Lead",
+            "Team": "React JS",
+            "Status": "Active"
+        },
+        {
+            "Name": "Daniel Martinz",
+            "Image": "employee-09.jpg",
+            "Line_Manager": "Madison Andrew",
+            "Manager_Img": "manager-09.jpg",
+            "Office": "Core Technologies",
+            "Position": "Team Lead",
+            "Team": "Design",
+            "Status": "Active"
+        },
+        {
+            "Name": "Amelia Curr",
+            "Image": "employee-10.jpg",
+            "Line_Manager": "Victoria Celestie",
+            "Manager_Img": "manager-10.jpg",
+            "Office": "Zenith Technologies",
+            "Position": "Super Admin",
+            "Team": "Node JS",
+            "Status": "Active"
+        }
+    ],
+    "totalData": 10
+}

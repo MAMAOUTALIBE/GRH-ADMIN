@@ -1,0 +1,266 @@
+<!-- Start Content -->
+<div class="content">
+
+    <!-- Page Header -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3">
+        <div class="flex-grow-1">
+            <h5 class="fw-bold">Reports</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-divide p-0 mb-0">
+                    <li class="breadcrumb-item d-flex align-items-center"><a [routerLink]="routes.index"><i
+                                class="ti ti-home me-1"></i>Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Reports</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="dropdown">
+            <a href="javascript:void(0);" class="btn btn-primary d-inline-flex align-items-center"
+                data-bs-toggle="dropdown">
+                <i class="ti ti-file-import me-1"></i>Export
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end p-1">
+                <li>
+                    <a href="javascript:void(0);" class="dropdown-item rounded-1">Download as PDF</a>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" class="dropdown-item rounded-1">Download as Excel</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- End Page Header -->
+
+    <div class="d-flex align-items-center flex-wrap row-gap-2 mb-3">
+        <a [routerLink]="routes.teamReport" class="btn btn-sm btn-light border fs-14 me-2">Team Report</a>
+        <a [routerLink]="routes.leaveReport" class="btn btn-sm btn-light border fs-14 me-2">Leave Report</a>
+        <a [routerLink]="routes.payrollReport" class="btn btn-sm btn-dark border fs-14 me-2">Payroll Report</a>
+        <a [routerLink]="routes.contactReport" class="btn btn-sm btn-light fs-14 me-2">Contact Report</a>
+        <a [routerLink]="routes.emailReport" class="btn btn-sm btn-light border fs-14 me-2">Email Report</a>
+        <a [routerLink]="routes.securityReport" class="btn btn-sm btn-light border fs-14 me-2">Security Report</a>
+        <a [routerLink]="routes.workFromHomeReport" class="btn btn-sm btn-light border fs-14">Work From Home Report</a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <form action="#">
+                <div class="row align-items-end gy-3 gx-2">
+                    <div class="col-md-9">
+                        <div class="row gy-3 gx-2">
+                            <div class="col-md-6">
+                                <div>
+                                    <label class="form-label">From</label>
+                                    <div class="input-group w-auto input-group-flat">
+                                        <input type="text" class="form-control" data-provider="flatpickr"
+                                            data-date-format="d M, Y" placeholder="dd/mm/yyyy" bsDatepicker
+                                            [bsConfig]="{dateInputFormat:'DD MMM, YYYY'}">
+                                        <span class="input-group-text">
+                                            <i class="ti ti-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div>
+                                    <label class="form-label">To</label>
+                                    <div class="input-group w-auto input-group-flat">
+                                        <input type="text" class="form-control" data-provider="flatpickr"
+                                            data-date-format="d M, Y" placeholder="dd/mm/yyyy" bsDatepicker
+                                            [bsConfig]="{dateInputFormat:'DD MMM, YYYY'}">
+                                        <span class="input-group-text">
+                                            <i class="ti ti-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div>
+                            <button type="submit" class="btn btn-dark w-100 btn-lg rounded">Apply Filter</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3">
+        <div class="datatable-search">
+            <a href="javascript:void(0);" class="input-text"><i class="ti ti-search"></i></a>
+            <div id="DataTables_Table_0_filter" class="dataTables_filter">
+                <label> 
+                <input type="search" [(ngModel)]="searchDataValue" [ngModelOptions]="{ standalone: true }" type="search" (ngModelChange)="searchData(searchDataValue)" class="form-control form-control-sm" placeholder="Search" aria-controls="DataTables_Table_0">
+                </label>
+            </div>
+        </div>
+        <div class="d-flex align-items-center">
+            <div class="dropdown me-2">
+                <a href="javascript:void(0);" class="btn fs-14 py-1 btn-outline-white d-inline-flex align-items-center"
+                    data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                    <i class="ti ti-filter me-1"></i>Filter
+                </a>
+                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0 border-0" id="filter-dropdown">
+                    <div class="card mb-0">
+                        <div class="card-header">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h6 class="fw-bold mb-0">Filter</h6>
+                                <div class="d-flex align-items-center">
+                                    <a href="javascript:void(0);" class="link-danger text-decoration-underline">Clear
+                                        All</a>
+                                </div>
+                            </div>
+                        </div>
+                        <form action="#">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <label class="form-label">Name</label>
+                                        <a href="javascript:void(0);" class="link-primary mb-1">Reset</a>
+                                    </div>
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0);"
+                                            class="dropdown-toggle justify-content-between btn bg-light justify-content-start border w-100"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="true">
+                                            Select
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu w-100">
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    John Carter
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Sophia White
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Michael Johnson
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Emily Clark
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    David Anderson
+                                                </label>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <label class="form-label">Status</label>
+                                        <a href="javascript:void(0);" class="link-primary mb-1">Reset</a>
+                                    </div>
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0);"
+                                            class="dropdown-toggle justify-content-between btn bg-light justify-content-start border w-100"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="true">
+                                            Select
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu w-100">
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Active
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="dropdown-item px-2 d-flex align-items-center rounded-1">
+                                                    <input class="form-check-input m-0 me-2" type="checkbox">
+                                                    Inactive
+                                                </label>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex align-items-center justify-content-end">
+                                <button type="button" class="btn btn-outline-white me-2"
+                                    id="close-filter">Close</button>
+                                <button type="submit" class="btn btn-primary">Filter</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="javascript:void(0);"
+                    class="dropdown-toggle btn fs-14 py-1 btn-outline-white d-inline-flex align-items-center"
+                    data-bs-toggle="dropdown">
+                    <i class="ti ti-sort-descending-2 text-dark me-1"></i>Sort By : Newest
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end p-1">
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Newest</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Oldest</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Desending</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Last Month</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Last 7 Days</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table matSort (matSortChange)="sortData($event)" class="table table-nowrap dataTable datatable">
+            <thead class="thead-ight">
+                <tr>
+                    <th mat-sort-header="name">Name</th>
+                    <th mat-sort-header="status">Status</th>
+                    <th mat-sort-header="email">Email</th>
+                    <th mat-sort-header="salary">Salary</th>
+                    <th mat-sort-header="bank">Bank Name</th>
+                    <th mat-sort-header="account">Account Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(data of tableData;track data){
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <a [routerLink]="routes.employeeDetails" class="avatar avatar-sm avatar-rounded">
+                                <img src="assets/img/employees/{{data.Image}}" alt="img">
+                            </a>
+                            <div class="ms-2">
+                                <h6 class="fs-14 mb-0"><a [routerLink]="routes.employeeDetails">{{data.Name}}</a></h6>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="badge badge-soft-success">{{data.Status}}</span></td>
+                    <td>{{data.Email}}</td>
+                    <td>{{data.Salary}}</td>
+                    <td>{{data.BankName}}</td>
+                    <td>{{data.AccountNumber}}</td>
+                </tr>
+                }
+                @if(tableData.length===0){
+                <tr class="odd">
+                    <td valign="top" colspan="8" class="dataTables_empty text-center">No matching records found</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+<app-custom-pagination *ngIf="row"></app-custom-pagination>
+</div>
+<!-- End Content -->

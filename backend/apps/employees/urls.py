@@ -20,6 +20,7 @@ from .views import (
     TrainingDocumentListView,
     ContractTypeViewSet,
     LineManagerViewSet,
+    DocumentDownloadView,
 )
 
 router = DefaultRouter()
@@ -62,5 +63,10 @@ urlpatterns += [
         "reviews/<int:review_id>/documents/",
         ReviewDocumentListView.as_view(),
         name="review-documents",
+    ),
+    path(
+        "documents/<int:pk>/download/",
+        DocumentDownloadView.as_view(),
+        name="document-download",
     ),
 ]

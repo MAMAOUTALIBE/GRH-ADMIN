@@ -5,6 +5,7 @@ from apps.leaves.models import LeaveRequest
 from apps.reviews.models import Review
 from apps.trainings.models import Training
 
+from apps.leaves.utils.attestation import generate_leave_attestation_pdf
 from .utils.document_generation import (
     generate_leave_validation_document,
     generate_review_document,
@@ -28,6 +29,7 @@ def cache_leave_approval(sender, instance, **kwargs):
 def create_leave_document(sender, instance, created, **kwargs):
     if instance.approved and not getattr(instance, "_previous_approved", False):
         generate_leave_validation_document(instance)
+        generate_leave_attestation_pdf(instance)
 
 
 @receiver(pre_save, sender=Training)

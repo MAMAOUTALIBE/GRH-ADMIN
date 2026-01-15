@@ -1,0 +1,98 @@
+
+.chat-wrapper{
+    .slimscroll{
+       overflow-x: auto;
+    }
+}
+.chat-wrapper .chat.chat-messages .slimscroll {
+    height: calc(-220px + 100vh) !important;
+}
+
+.stickysidebar {
+    position: sticky;
+    top: 0;
+}
+
+.office-slider .swiper-wrapper .carousel .carousel__prev{
+    top: -45px;
+    left: 92%;
+    font-size: 12px;
+}
+
+.office-slider .swiper-wrapper .carousel .carousel__next{
+    top: -45px;
+    font-size: 12px;
+}
+.ant-picker-dropdown{
+    z-index: 1056;
+}
+.indicators-container .clear-button{
+    display: none;
+}
+
+.vue-select .control{
+    border: 1px solid #e8e8e9;
+    background-color: #f8f9fa;
+}
+[data-bs-theme="dark"] .vue-select .control{
+    border: 1px solid #10122c ;
+    background-color: #06081f;
+}
+[data-bs-theme="dark"] .vue-select .control .single-value{
+   color: #d9dcff;
+}
+[data-bs-theme="dark"] .input-container .search-input{
+    color: #d9dcff;
+}
+[data-bs-theme="dark"] .vue-select.open .menu{
+    background-color: #06081f;
+    border: #10122c;
+}
+[data-bs-theme="dark"] .vue-select.open .menu .menu-option{
+    color: #828997;
+}
+[data-bs-theme="dark"] .vue-select.open .menu .menu-option:hover{
+    background-color: #3e007c;
+}
+[data-bs-theme="dark"] .vue-select.open .menu .menu-option.focused{
+    background-color: #06081f !important;
+}
+[data-bs-theme="dark"] .indicators-container .dropdown-icon svg{
+    color: #828997;
+}
+
+.active.router-link-exact-active.btn.btn-primary{
+    background-color: var(--pr-primary) !important;
+    border-color: var(--pr-primary) !important;
+}
+
+.quill-editor{
+    height: 60px !important;
+    color: #fff;
+}
+
+.mini-sidebar .sidebar-footer{
+  display: none;
+}
+.mini-sidebar.expand-menu .sidebar-footer{
+  display: block;
+}
+.mini-sidebar.expand-menu .sidebar-menu{
+  width: auto;
+}
+.ql-toolbar.ql-snow {
+    border: 1px solid #e8e8e9 !important;
+}
+.ql-container.ql-snow {
+    border: 1px solid #e8e8e9 !important;
+}
+[data-bs-theme="dark"] .ql-toolbar.ql-snow {
+    border: 1px solid #10122c !important;
+}
+[data-bs-theme="dark"] .ql-container.ql-snow {
+    border: 1px solid #10122c !important;
+}
+.vue-select .control.focused {
+    box-shadow: none;
+    border-color: #f8f9fa;
+}
