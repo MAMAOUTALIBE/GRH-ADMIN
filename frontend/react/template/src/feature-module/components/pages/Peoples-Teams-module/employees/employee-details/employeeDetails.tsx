@@ -331,97 +331,146 @@ import { getEmployee } from "../../../../../../core/services/employees.service";
                       )}
 
                       {activeTab === "detail" && (
-                        <div className="row">
-                          <div className="col-md-6 col-xl-6">
-                            <div className="card shadow card-sm card-accent accent-purple mb-0">
-                               <div className="card-header-mini">
-                                   <h6><i className="ti ti-id" /> Identité</h6>
-                               </div>
-                              <div className="card-body">
-                                <div className="d-flex align-items-center mb-3">
-                                  <span className="avatar avatar-lg flex-shrink-0">
-                                    <ImageWithBasePath
-                                      src={employee.photo || "assets/img/profiles/avatar-35.jpg"}
-                                      alt="profil"
-                                    />
-                                  </span>
-                                  <div className="ms-2">
-                                    <p className="fs-12 fw-medium text-gray mb-1">
-                                      ID <span className="text-dark fw-bold">#{employee.matricule || "—"}</span>
-                                    </p>
-                                    <h6 className="fw-semibold fs-16">{employee.full_name || "—"}</h6>
-                                    <p className="fs-12 fw-medium text-gray mb-0">
-                                      {employee.email || "—"}
-                                    </p>
+                        (() => {
+                          const getAccentColor = () => {
+                            if (employee?.team_details?.name) {
+                              const team = employee.team_details.name;
+                              if (team.includes("Design")) return "#6f42c1"; // violet
+                              if (team.includes("Android")) return "#28c76f"; // vert
+                              if (team.includes("Testing")) return "#ea5455"; // rouge
+                              if (team.includes("Business")) return "#00cfe8"; // bleu
+                              if (team.includes("IOS")) return "#ff9f43"; // jaune
+                              if (team.includes("PHP")) return "#a1aab2"; // gris
+                              return "#6f42c1"; // default team color
+                            }
+                            // Fallback status
+                            if (employee?.status === "Active") return "#28c76f";
+                            if (employee?.status === "Inactive") return "#82868b";
+                            if (employee?.status === "Suspended") return "#ff9f43";
+                            return "#6f42c1"; // default purple
+                          };
+
+                          const accentColor = getAccentColor();
+
+                          // Data rows configuration
+                          const proDetails = [
+                            { label: "Direction", value: employee.direction },
+                            { label: "Service", value: employee.service },
+                            { label: "Site", value: employee.site },
+                          ];
+
+                          const personalDetails = [
+                            { label: "Date de naissance", value: employee.date_naissance ? dayjs(employee.date_naissance).format("DD MMM YYYY") : null },
+                            { label: "Genre", value: employee.sexe },
+                            { label: "Nationalité", value: employee.nationality },
+                            { label: "Adresse", value: employee.address },
+                            { label: "Téléphone", value: employee.phone },
+                            { label: "Pays d'emploi", value: employee.country_of_employment },
+                          ];
+
+                          return (
+                            <div className="row justify-content-center">
+                              <div className="col-xl-10 col-lg-12">
+                                <div 
+                                  className="card shadow-sm accent-card mb-4" 
+                                  style={{ "--accent-color": accentColor } as React.CSSProperties}
+                                >
+                                  {/* Header Premium */}
+                                  <div className="card-header-lite">
+                                     <div className="header-bg-tint"></div>
+                                     <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+                                        <div className="d-flex align-items-center text-center text-md-start flex-column flex-md-row">
+                                            <span className="avatar avatar-xl rounded-circle border border-2 border-white shadow-sm mb-2 mb-md-0">
+                                               <ImageWithBasePath 
+                                                  src={employee.photo || "assets/img/profiles/avatar-02.jpg"} 
+                                                  alt="Profil" 
+                                                  className="img-fluid rounded-circle"
+                                               />
+                                            </span>
+                                            <div className="ms-md-4">
+                                                <h4 className="fw-bold mb-1 text-dark">{employee.full_name || "Employé"}</h4>
+                                                <div className="d-flex align-items-center justify-content-center justify-content-md-start gap-2 flex-wrap">
+                                                     <span className="badge bg-white text-dark border fw-medium px-2 shadow-sm rounded-pill">
+                                                       ID: {employee.matricule || "—"}
+                                                     </span>
+                                                     <span className="text-muted fs-13 d-flex align-items-center">
+                                                       <i className="ti ti-mail fs-15 align-middle me-1"></i>
+                                                       {employee.email || "—"}
+                                                     </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {employee.team_details?.name && (
+                                            <div className="text-end">
+                                                <span 
+                                                  className="badge rounded-pill px-3 py-2 fs-12 shadow-sm" 
+                                                  style={{ backgroundColor: accentColor, color: '#fff', border: '1px solid rgba(255,255,255,0.2)' }}
+                                                >
+                                                    {employee.team_details.name}
+                                                </span>
+                                            </div>
+                                        )}
+                                     </div>
                                   </div>
-                                </div>
-                                <div className="d-flex align-items-center justify-content-between">
-                                  <div>
-                                    <p className="fs-12 fw-medium text-gray mb-1">Direction</p>
-                                    <h6 className="fw-semibold fs-14">{employee.direction || "—"}</h6>
-                                  </div>
-                                  <div>
-                                    <p className="fs-12 fw-medium text-gray mb-1">Service</p>
-                                    <h6 className="fw-semibold fs-14">{employee.service || "—"}</h6>
-                                  </div>
-                                  <div>
-                                    <p className="fs-12 fw-medium text-gray mb-1">Site</p>
-                                    <h6 className="fw-semibold fs-14">{employee.site || "—"}</h6>
+
+                                  {/* Body: Tables Fiche */}
+                                  <div className="card-body p-0">
+                                     <div className="row g-0">
+                                        
+                                        {/* Professionnel Column */}
+                                        <div className="col-md-12">
+                                            <div className="p-4">
+                                                <div className="row">
+                                                  <div className="col-lg-6 mb-4 mb-lg-0">
+                                                      <h6 className="fw-bold text-uppercase text-muted fs-11 ls-1 mb-3 bg-light d-inline-block px-2 py-1 rounded">
+                                                        <i className="ti ti-briefcase me-1"></i> Informations Professionnelles
+                                                      </h6>
+                                                      <table className="table-custom-fiche">
+                                                          <tbody>
+                                                              {proDetails.map((item, idx) => (
+                                                                  <tr key={idx}>
+                                                                      <td width="40%">
+                                                                          <div className="detail-cell">
+                                                                              <span className="accent-bar"></span> {item.label}
+                                                                          </div>
+                                                                      </td>
+                                                                      <td><span className="value-cell">{item.value || "—"}</span></td>
+                                                                  </tr>
+                                                              ))}
+                                                          </tbody>
+                                                      </table>
+                                                  </div>
+
+                                                  <div className="col-lg-6">
+                                                      <h6 className="fw-bold text-uppercase text-muted fs-11 ls-1 mb-3 bg-light d-inline-block px-2 py-1 rounded">
+                                                        <i className="ti ti-user me-1"></i> Informations Personnelles
+                                                      </h6>
+                                                      <table className="table-custom-fiche">
+                                                          <tbody>
+                                                              {personalDetails.map((item, idx) => (
+                                                                  <tr key={idx}>
+                                                                      <td width="40%">
+                                                                          <div className="detail-cell">
+                                                                              <span className="accent-bar"></span> {item.label}
+                                                                          </div>
+                                                                      </td>
+                                                                      <td><span className="value-cell">{item.value || "—"}</span></td>
+                                                                  </tr>
+                                                              ))}
+                                                          </tbody>
+                                                      </table>
+                                                  </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                     </div>
                                   </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
-                          <div className="col-md-6 col-xl-6">
-                            <div className="card shadow card-sm card-accent accent-blue mb-0">
-                               <div className="card-header-mini">
-                                   <h6><i className="ti ti-info-circle" /> Informations Personnelles</h6>
-                               </div>
-                              <div className="card-body">
-                                <div className="row g-3 align-items-center">
-                                  <div className="col-sm-6">
-                                    <p className="fs-12 fw-medium text-gray mb-1">
-                                      Date de naissance
-                                    </p>
-                                    <h6 className="fw-semibold fs-14">
-                                      {employee.date_naissance
-                                        ? dayjs(employee.date_naissance).format("DD MMM YYYY")
-                                        : "—"}
-                                    </h6>
-                                  </div>
-                                  <div className="col-sm-6">
-                                    <p className="fs-12 fw-medium text-gray mb-1">Genre</p>
-                                    <h6 className="fw-semibold fs-14">{employee.sexe || "—"}</h6>
-                                  </div>
-                                  <div className="col-sm-6">
-                                    <p className="fs-12 fw-medium text-gray mb-1">
-                                      Nationalité
-                                    </p>
-                                    <h6 className="fw-semibold fs-14">{employee.nationality || "—"}</h6>
-                                  </div>
-                                  <div className="col-sm-6">
-                                    <p className="fs-12 fw-medium text-gray mb-1">Adresse</p>
-                                    <h6 className="fw-semibold fs-14 text-truncate" title={employee.address || ""}>{employee.address || "—"}</h6>
-                                  </div>
-                                  <div className="col-sm-6">
-                                    <p className="fs-12 fw-medium text-gray mb-1">
-                                      Téléphone
-                                    </p>
-                                    <h6 className="fw-semibold fs-14">{employee.phone || "—"}</h6>
-                                  </div>
-                                  <div className="col-sm-6">
-                                    <p className="fs-12 fw-medium text-gray mb-1">
-                                      Pays d'emploi
-                                    </p>
-                                    <h6 className="fw-semibold fs-14">
-                                      {employee.country_of_employment || "—"}
-                                    </h6>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                          );
+                        })()
                       )}
 
                       {activeTab === "document" && (

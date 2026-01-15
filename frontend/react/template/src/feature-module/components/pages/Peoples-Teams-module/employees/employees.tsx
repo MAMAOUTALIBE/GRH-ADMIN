@@ -202,10 +202,9 @@ const Employees = () => {
       dataIndex: "Team",
       render: (text: any) => (
         <span
-          className={`badge ${text === "Node JS"
-            ? "badge-soft-teal"
-            : text === "Design"
-              ? "badge-soft-secondary"
+          className={`badge ${text === "Design" ? "badge-soft-orange" :
+            text === "Node JS"
+              ? "badge-soft-teal"
               : text === "IOS"
                 ? "badge-soft-warning"
                 : text === "Business"
