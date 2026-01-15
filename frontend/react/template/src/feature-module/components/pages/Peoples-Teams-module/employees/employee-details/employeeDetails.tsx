@@ -193,141 +193,181 @@ import { getEmployee } from "../../../../../../core/services/employees.service";
                       </div>
 
                       {activeTab === "employment" && (
-                        <div>
-                          <div className="card shadow card-sm card-accent accent-purple mb-3">
-                            <div className="card-body">
-                              <div className="row align-items-center gy-3">
-                                <div className="col-md-5">
-                                  <h6 className="fw-semibold fs-14 mb-0">Position</h6>
-                                </div>
-                                <div className="col-md-6">
-                                  <div className="d-flex align-items-center flex-wrap gap-2">
-                                    <span className="badge badge-soft-primary fs-13 d-inline-flex">
-                                      {employee.job_title || "—"}
-                                    </span>
-                                    {employee.employment_type_details?.name && (
-                                      <span className="badge badge-soft-dark border fs-13 d-inline-flex">
-                                        {employee.employment_type_details.name}
-                                      </span>
-                                    )}
-                                    {!employee.employment_type_details?.name &&
-                                      employee.contract_type_details?.name && (
-                                        <span className="badge badge-soft-dark border fs-13 d-inline-flex">
-                                          {employee.contract_type_details.name}
-                                        </span>
-                                      )}
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
+                        (() => {
+                           const getAccentColor = () => {
+                            if (employee?.team_details?.name) {
+                              const team = employee.team_details.name;
+                              if (team.includes("Design")) return "#6f42c1";
+                              if (team.includes("Android")) return "#28c76f";
+                              if (team.includes("Testing")) return "#ea5455";
+                              if (team.includes("Business")) return "#00cfe8";
+                              if (team.includes("IOS")) return "#ff9f43";
+                              if (team.includes("PHP")) return "#a1aab2";
+                              return "#6f42c1";
+                            }
+                            if (employee?.status === "Active") return "#28c76f";
+                            if (employee?.status === "Inactive") return "#82868b";
+                            if (employee?.status === "Suspended") return "#ff9f43";
+                            return "#6f42c1";
+                          };
+                          const accentColor = getAccentColor();
 
-                          <div className="card shadow card-sm card-accent accent-blue mb-3">
-                            <div className="card-body">
-                              <div className="row align-items-center gy-3">
-                                <div className="col-md-5">
-                                  <h6 className="fw-semibold fs-14 mb-0">Manager</h6>
-                                </div>
-                                <div className="col-md-6">
-                                  {employee.manager_details ? (
-                                    <div className="d-flex align-items-center">
-                                      <span className="avatar avatar-sm avatar-rounded flex-shrink-0 me-2">
-                                        <ImageWithBasePath
-                                          src={
-                                            employee.manager_details.photo ||
-                                            "assets/img/managers/manager-01.jpg"
-                                          }
-                                          alt="manager"
-                                        />
-                                      </span>
-                                      <p className="mb-0">{employee.manager_details.name}</p>
+                          return (
+                            <div className="row justify-content-center">
+                              <div className="col-xl-10 col-lg-12">
+                                <div 
+                                  className="card shadow-sm accent-card mb-4"
+                                  style={{ "--accent-color": accentColor } as React.CSSProperties}
+                                >
+                                  <div className="card-header-lite">
+                                       <div className="header-bg-tint"></div>
+                                       <h5 className="fw-bold mb-0 text-dark">
+                                          <i className="ti ti-briefcase me-2 text-primary" style={{color: accentColor + '!important'}}></i>
+                                          Informations professionnelles
+                                       </h5>
+                                  </div>
+                                  <div className="card-body p-0">
+                                    <div className="p-4">
+                                      <table className="table-custom-fiche">
+                                        <tbody>
+                                          {/* Position */}
+                                          <tr>
+                                            <td width="35%">
+                                              <div className="detail-cell">
+                                                <span className="accent-bar"></span> Position
+                                              </div>
+                                            </td>
+                                            <td>
+                                              <div className="d-flex align-items-center flex-wrap gap-2">
+                                                <span className="badge badge-soft-primary fs-13 d-inline-flex">
+                                                  {employee.job_title || "—"}
+                                                </span>
+                                                {employee.employment_type_details?.name && (
+                                                  <span className="badge badge-soft-dark border fs-13 d-inline-flex">
+                                                    {employee.employment_type_details.name}
+                                                  </span>
+                                                )}
+                                                {!employee.employment_type_details?.name &&
+                                                  employee.contract_type_details?.name && (
+                                                    <span className="badge badge-soft-dark border fs-13 d-inline-flex">
+                                                      {employee.contract_type_details.name}
+                                                    </span>
+                                                  )}
+                                              </div>
+                                            </td>
+                                          </tr>
+
+                                          {/* Manager */}
+                                          <tr>
+                                            <td>
+                                              <div className="detail-cell">
+                                                <span className="accent-bar"></span> Manager
+                                              </div>
+                                            </td>
+                                            <td>
+                                              {employee.manager_details ? (
+                                                <div className="d-flex align-items-center">
+                                                  <span className="avatar avatar-sm avatar-rounded flex-shrink-0 me-2">
+                                                    <ImageWithBasePath
+                                                      src={
+                                                        employee.manager_details.photo ||
+                                                        "assets/img/managers/manager-01.jpg"
+                                                      }
+                                                      alt="manager"
+                                                    />
+                                                  </span>
+                                                  <span className="value-cell">{employee.manager_details.name}</span>
+                                                </div>
+                                              ) : (
+                                                <span className="text-muted">Aucun manager défini</span>
+                                              )}
+                                            </td>
+                                          </tr>
+
+                                          {/* Rapporte à */}
+                                          <tr>
+                                            <td>
+                                              <div className="detail-cell">
+                                                <span className="accent-bar"></span> Rapporte à
+                                              </div>
+                                            </td>
+                                            <td>
+                                              {reportees.length ? (
+                                                <div className="avatar-list-stacked">
+                                                  {reportees.slice(0, 5).map((rep: any) => (
+                                                    <span className="avatar avatar-sm avatar-rounded" key={rep.id}>
+                                                      <ImageWithBasePath
+                                                        src={rep.photo || "assets/img/employees/employee-01.jpg"}
+                                                        alt={rep.full_name || rep.first_name}
+                                                      />
+                                                    </span>
+                                                  ))}
+                                                  {reportees.length > 5 && (
+                                                    <span className="avatar avatar-sm bg-info avatar-rounded">
+                                                      <div className="avatar-title">+{reportees.length - 5}</div>
+                                                    </span>
+                                                  )}
+                                                </div>
+                                              ) : (
+                                                <span className="text-muted">Aucun collaborateur rattaché</span>
+                                              )}
+                                            </td>
+                                          </tr>
+
+                                          {/* Bureau */}
+                                          <tr>
+                                              <td>
+                                                  <div className="detail-cell">
+                                                      <span className="accent-bar"></span> Bureau
+                                                  </div>
+                                              </td>
+                                              <td>
+                                                  <div className="d-flex align-items-center">
+                                                    <span className="avatar avatar-sm flex-shrink-0 me-2 p-1 bg-light rounded">
+                                                      <ImageWithBasePath
+                                                        src="assets/img/icons/company-icon-01.svg"
+                                                        alt="office"
+                                                      />
+                                                    </span>
+                                                    <span className="value-cell">{employee.office_details?.name || "—"}</span>
+                                                  </div>
+                                              </td>
+                                          </tr>
+
+                                          {/* Jours travaillés */}
+                                          <tr>
+                                              <td style={{borderBottom: 'none'}}>
+                                                  <div className="detail-cell">
+                                                      <span className="accent-bar"></span> Jours travaillés
+                                                  </div>
+                                              </td>
+                                              <td style={{borderBottom: 'none'}}>
+                                                  <div className="d-flex align-items-center flex-wrap gap-2">
+                                                    {workingDays.length ? (
+                                                      workingDays.map((day: string) => (
+                                                        <span
+                                                          key={day}
+                                                          className="badge badge-soft-success d-inline-flex align-items-center py-1"
+                                                        >
+                                                          {day}
+                                                        </span>
+                                                      ))
+                                                    ) : (
+                                                      <span className="text-muted">Non renseigné</span>
+                                                    )}
+                                                  </div>
+                                              </td>
+                                          </tr>
+
+                                        </tbody>
+                                      </table>
                                     </div>
-                                  ) : (
-                                    <p className="mb-0 text-muted">Aucun manager défini</p>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="card shadow card-sm card-accent accent-orange mb-3">
-                            <div className="card-body">
-                              <div className="row align-items-center gy-3">
-                                <div className="col-md-5">
-                                  <h6 className="fw-semibold fs-14 mb-0">Rapporte à</h6>
-                                </div>
-                                <div className="col-md-6">
-                                  {reportees.length ? (
-                                    <div className="avatar-list-stacked">
-                                      {reportees.slice(0, 5).map((rep: any) => (
-                                        <span className="avatar avatar-sm avatar-rounded" key={rep.id}>
-                                          <ImageWithBasePath
-                                            src={rep.photo || "assets/img/employees/employee-01.jpg"}
-                                            alt={rep.full_name || rep.first_name}
-                                          />
-                                        </span>
-                                      ))}
-                                      {reportees.length > 5 && (
-                                        <span className="avatar avatar-sm bg-info avatar-rounded">
-                                          <div className="avatar-title">+{reportees.length - 5}</div>
-                                        </span>
-                                      )}
-                                    </div>
-                                  ) : (
-                                    <p className="mb-0 text-muted">Aucun collaborateur rattaché</p>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="card shadow card-sm card-accent accent-green mb-3">
-                            <div className="card-body">
-                              <div className="row align-items-center gy-3">
-                                <div className="col-md-5">
-                                  <h6 className="fw-semibold fs-14 mb-0">Bureau</h6>
-                                </div>
-                                <div className="col-md-6">
-                                  <div className="d-flex align-items-center">
-                                    <span className="avatar avatar-sm flex-shrink-0 me-2">
-                                      <ImageWithBasePath
-                                        src="assets/img/icons/company-icon-01.svg"
-                                        alt="office"
-                                      />
-                                    </span>
-                                    <p className="mb-0">{employee.office_details?.name || "—"}</p>
                                   </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
-
-                          <div className="card shadow card-sm card-accent accent-cyan mb-0">
-                            <div className="card-body">
-                              <div className="row align-items-center gy-3">
-                                <div className="col-md-5">
-                                  <h6 className="fw-semibold fs-14 mb-0">Jours travaillés</h6>
-                                </div>
-                                <div className="col-md-6">
-                                  <div className="d-flex align-items-center flex-wrap gap-2">
-                                    {workingDays.length ? (
-                                      workingDays.map((day: string) => (
-                                        <span
-                                          key={day}
-                                          className="badge badge-soft-success d-inline-flex align-items-center py-1"
-                                        >
-                                          {day}
-                                        </span>
-                                      ))
-                                    ) : (
-                                      <span className="text-muted">Non renseigné</span>
-                                    )}
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                          ); 
+                        })()
                       )}
 
                       {activeTab === "detail" && (
