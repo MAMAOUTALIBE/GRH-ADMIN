@@ -125,6 +125,7 @@ class LineManagerViewSet(viewsets.ModelViewSet):
 class EmployeeViewSet(viewsets.ModelViewSet):
     """CRUD des employés avec leurs rattachements RH."""
 
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
     queryset = (
         Employee.objects.select_related(
             "site",
