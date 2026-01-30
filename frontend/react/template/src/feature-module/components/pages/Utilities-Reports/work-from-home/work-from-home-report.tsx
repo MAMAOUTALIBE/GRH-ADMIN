@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { all_routes } from "../../../../routes/all_routes";
 import ReportCommonFilter from "../report-common-filter/reportCommonFilter";
 import { workFromHomeReportData } from "../../../../../core/json/workFromHomeReportData";
@@ -339,7 +339,7 @@ const WorkFromHomeReport = () => {
           <p className="text-dark mb-0">
             2025 ©{" "}
             <Link to="#" className="link-primary">
-              Dleo HR
+              PRIMATURE
             </Link>
             , All Rights Reserved
           </p>
@@ -350,7 +350,7 @@ const WorkFromHomeReport = () => {
               target="_blank"
               className="link-primary"
             >
-              Dreams Technologies
+              PRIMATURE
             </Link>
           </p>
         </div>

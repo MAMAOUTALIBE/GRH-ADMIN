@@ -46,11 +46,12 @@ import EmployeeOffice from "../components/pages/Peoples-Teams-module/employee-of
 import EmployeeTeam from "../components/pages/Peoples-Teams-module/employee-team/employeeTeam";
 import AddEmployee from "../components/pages/Peoples-Teams-module/employees/add-employee/addEmployee";
 import EditEmployee from "../components/pages/Peoples-Teams-module/employees/edit-employee/editEmployee";
-import EmployeeDetailsClean from "../components/pages/Peoples-Teams-module/employees/employee-details/employeeDetailsClean";
+import EmployeeDetails from "../components/pages/Peoples-Teams-module/employees/employee-details/employeeDetails";
 import EmployeeGrid from "../components/pages/Peoples-Teams-module/employees/employeeGrid";
 import Employees from "../components/pages/Peoples-Teams-module/employees/employees";
 import LeaveTypes from "../components/pages/Peoples-Teams-module/leave-types/leaveTypes";
 import Leaves from "../components/pages/Peoples-Teams-module/leaves/leaves";
+import Missions from "../components/pages/Peoples-Teams-module/missions/missions";
 import AddReviewTypes from "../components/pages/Peoples-Teams-module/review-type/add-review-types/addReviewTypes";
 import EditReviewTypes from "../components/pages/Peoples-Teams-module/review-type/edit-review-types/editReviewTypes";
 import ReviewTypes from "../components/pages/Peoples-Teams-module/review-type/reviewTypes";
@@ -59,6 +60,19 @@ import EditReview from "../components/pages/Peoples-Teams-module/reviews/edit-re
 import Reviews from "../components/pages/Peoples-Teams-module/reviews/reviews";
 import Trainings from "../components/pages/Peoples-Teams-module/trainings/trainings";
 import TrainingTypes from "../components/pages/Peoples-Teams-module/training-type/trainingTypes";
+import FormationsOverview from "../components/pages/formations/overview";
+import CertificatesList from "../components/pages/formations/certificates/CertificatesList";
+import CertificateForm from "../components/pages/formations/certificates/CertificateForm";
+import TrainingsList from "../components/pages/formations/trainings/TrainingsList";
+import TrainingForm from "../components/pages/formations/trainings/TrainingForm";
+import EnrollmentsList from "../components/pages/formations/enrollments/EnrollmentsList";
+import EnrollmentForm from "../components/pages/formations/enrollments/EnrollmentForm";
+import ModulesList from "../components/pages/formations/modules/ModulesList";
+import ModuleForm from "../components/pages/formations/modules/ModuleForm";
+import ProvidersList from "../components/pages/formations/providers/ProvidersList";
+import ProviderForm from "../components/pages/formations/providers/ProviderForm";
+import TypesList from "../components/pages/formations/types/TypesList";
+import TypeForm from "../components/pages/formations/types/TypeForm";
 import Settings from "../components/pages/settings/settings";
 import UiAccordion from "../components/pages/ui-modules/ui-interface/base-ui/uiAccordion";
 import UiAlerts from "../components/pages/ui-modules/ui-interface/base-ui/uiAlerts";
@@ -143,7 +157,7 @@ import TeamPersonalReport from "../components/pages/Utilities-Reports/team-perso
 import TeamReport from "../components/pages/Utilities-Reports/team-report/teamReport";
 import WorkFromHomeReport from "../components/pages/Utilities-Reports/work-from-home/work-from-home-report";
 import { all_routes } from "./all_routes";
-import { Navigate, Route } from "react-router";
+import { Navigate, Route } from "react-router-dom";
 
 const routes = all_routes;
 
@@ -663,7 +677,7 @@ export const publicRoutes = [
   },
   {
     path: routes.employeeDetails,
-    element: <EmployeeDetailsClean />,
+    element: <EmployeeDetails />,
     meta_title: "Employees Details",
     route: Route,
   },
@@ -689,6 +703,12 @@ export const publicRoutes = [
     path: routes.leaves,
     element: <Leaves />,
     meta_title: "Leaves",
+    route: Route,
+  },
+  {
+    path: routes.missions,
+    element: <Missions />,
+    meta_title: "Missions",
     route: Route,
   },
   {
@@ -719,6 +739,120 @@ export const publicRoutes = [
     path: routes.reviewType,
     element: <ReviewTypes />,
     meta_title: "Reviews",
+    route: Route,
+  },
+  {
+    path: routes.formations,
+    element: <FormationsOverview />,
+    meta_title: "Formations",
+    route: Route,
+  },
+  {
+    path: routes.formationsCertificates,
+    element: <CertificatesList />,
+    meta_title: "Attestations",
+    route: Route,
+  },
+  {
+    path: routes.formationsCertificatesCreate,
+    element: <CertificateForm />,
+    meta_title: "Ajouter une attestation",
+    route: Route,
+  },
+  {
+    path: routes.formationsCertificatesEdit,
+    element: <CertificateForm />,
+    meta_title: "Modifier une attestation",
+    route: Route,
+  },
+  {
+    path: routes.formationsTrainings,
+    element: <TrainingsList />,
+    meta_title: "Formations",
+    route: Route,
+  },
+  {
+    path: routes.formationsTrainingsCreate,
+    element: <TrainingForm />,
+    meta_title: "Ajouter une formation",
+    route: Route,
+  },
+  {
+    path: routes.formationsTrainingsEdit,
+    element: <TrainingForm />,
+    meta_title: "Modifier une formation",
+    route: Route,
+  },
+  {
+    path: routes.formationsEnrollments,
+    element: <EnrollmentsList />,
+    meta_title: "Inscriptions",
+    route: Route,
+  },
+  {
+    path: routes.formationsEnrollmentsCreate,
+    element: <EnrollmentForm />,
+    meta_title: "Ajouter une inscription",
+    route: Route,
+  },
+  {
+    path: routes.formationsEnrollmentsEdit,
+    element: <EnrollmentForm />,
+    meta_title: "Modifier une inscription",
+    route: Route,
+  },
+  {
+    path: routes.formationsModules,
+    element: <ModulesList />,
+    meta_title: "Modules",
+    route: Route,
+  },
+  {
+    path: routes.formationsModulesCreate,
+    element: <ModuleForm />,
+    meta_title: "Ajouter un module",
+    route: Route,
+  },
+  {
+    path: routes.formationsModulesEdit,
+    element: <ModuleForm />,
+    meta_title: "Modifier un module",
+    route: Route,
+  },
+  {
+    path: routes.formationsProviders,
+    element: <ProvidersList />,
+    meta_title: "Organismes",
+    route: Route,
+  },
+  {
+    path: routes.formationsProvidersCreate,
+    element: <ProviderForm />,
+    meta_title: "Ajouter un organisme",
+    route: Route,
+  },
+  {
+    path: routes.formationsProvidersEdit,
+    element: <ProviderForm />,
+    meta_title: "Modifier un organisme",
+    route: Route,
+  },
+  {
+    path: routes.formationsTypes,
+    element: <TypesList />,
+    meta_title: "Types",
+    route: Route,
+  },
+  {
+    path: routes.formationsTypesCreate,
+    element: <TypeForm />,
+    meta_title: "Ajouter un type",
+    route: Route,
+  },
+  {
+    path: routes.formationsTypesEdit,
+    element: <TypeForm />,
+    meta_title: "Modifier un type",
     route: Route,
   },
   {

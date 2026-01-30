@@ -1,5 +1,5 @@
 
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { all_routes } from "../../../../routes/all_routes";
 import CommonSelect from "../../../../../core/common/common-select/commonSelect";
 import { Manage_Category } from "../../../../../core/common/selectOption";

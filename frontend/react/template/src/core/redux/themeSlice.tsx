@@ -13,12 +13,11 @@ const defaultThemeSettings = {
   "dir": "ltr",
 };
 
-
 const initialState = {
-  themeSettings: JSON.parse(
-    localStorage.getItem("themeSettings") ||
-      JSON.stringify(defaultThemeSettings)
-  ),
+  themeSettings: {
+    ...defaultThemeSettings,
+    ...(JSON.parse(localStorage.getItem("themeSettings") || "{}") || {}),
+  },
 };
 
 

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import ImageWithBasePath from "../../imageWithBasePath";
 import { all_routes } from "../../../feature-module/routes/all_routes";
 import { useDispatch, useSelector } from "react-redux";

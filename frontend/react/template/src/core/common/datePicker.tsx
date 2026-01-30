@@ -1,6 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DatePicker, Dropdown, Menu, Input } from 'antd';
 import dayjs from 'dayjs';
+import type { Dayjs } from 'dayjs';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -14,11 +15,20 @@ dayjs.extend(localeData);
 const { RangePicker } = DatePicker;
 const dateFormat = 'YYYY/MM/DD';
 
-const PredefinedDatePicker: React.FC = () => {
-  const [dates, setDates] = useState<[dayjs.Dayjs, dayjs.Dayjs]>([
-    dayjs().subtract(6, 'days'),
-    dayjs(),
-  ]);
+type DateRange = [Dayjs, Dayjs];
+
+interface PredefinedDatePickerProps {
+  value?: DateRange;
+  onChange?: (range: DateRange) => void;
+}
+
+const PredefinedDatePicker: React.FC<PredefinedDatePickerProps> = ({
+  value,
+  onChange,
+}) => {
+  const [dates, setDates] = useState<DateRange>(
+    value ?? [dayjs().subtract(6, 'days'), dayjs()]
+  );
   const [customVisible, setCustomVisible] = useState(false);
   const rangeRef = useRef<any>(null);
 
@@ -34,13 +44,21 @@ const PredefinedDatePicker: React.FC = () => {
     ],
   };
 
+  useEffect(() => {
+    if (value) {
+      setDates(value);
+    }
+  }, [value]);
+
   const handleMenuClick = ({ key }: { key: string }) => {
     if (key === 'Custom Range') {
       setCustomVisible(true);
       // Trigger calendar popup manually
       setTimeout(() => rangeRef.current?.focus(), 0);
     } else {
-      setDates(predefinedRanges[key]);
+      const nextRange = predefinedRanges[key];
+      setDates(nextRange);
+      onChange?.(nextRange);
       setCustomVisible(false);
     }
   };
@@ -49,6 +67,7 @@ const PredefinedDatePicker: React.FC = () => {
     if (value) {
       setDates(value);
       setCustomVisible(false);
+      onChange?.(value);
     }
   };
 

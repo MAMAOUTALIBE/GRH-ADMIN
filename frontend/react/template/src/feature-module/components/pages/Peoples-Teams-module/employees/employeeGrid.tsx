@@ -1,16 +1,38 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
+import { useState, useEffect, useMemo } from "react";
 import Footer from "../../../../../core/common/footer/footer";
 import { all_routes } from "../../../../routes/all_routes";
-import ImageWithBasePath from "../../../../../core/imageWithBasePath";
+import EmployeeAvatar from "../../../../../core/common/employee-avatar";
+import { listEmployees } from "../../../../../core/services/employees.service";
 
 const EmployeeGrid = () => {
+  const [employees, setEmployees] = useState<any[]>([]);
+  const [searchText, setSearchText] = useState<string>("");
+
+  useEffect(() => {
+    listEmployees()
+      .then((result) => {
+        setEmployees(result);
+      })
+      .catch((error) => {
+        console.error("Unable to fetch employees", error);
+      });
+  }, []);
+
+  const filteredEmployees = useMemo(() => {
+    const query = searchText.trim().toLowerCase();
+    return employees.filter((employee) => {
+      if (!query) return true;
+      return (
+        (employee.full_name || "").toLowerCase().includes(query) ||
+        (employee.matricule || "").toLowerCase().includes(query)
+      );
+    });
+  }, [employees, searchText]);
+
   return (
     <>
-      {/* ========================
-			Start Page Content
-		========================= */}
       <div className="page-wrapper">
-        {/* Start Content */}
         <div className="content">
           {/* Page Header */}
           <div className="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3">
@@ -38,6 +60,7 @@ const EmployeeGrid = () => {
             </div>
           </div>
           {/* End Page Header */}
+
           <div className="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3">
             <div className="input-group w-auto input-group-flat">
               <span className="input-group-text bg-white">
@@ -47,6 +70,8 @@ const EmployeeGrid = () => {
                 type="text"
                 className="form-control form-control-sm bg-white ps-1"
                 placeholder="Search"
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
               />
             </div>
             <div className="d-flex align-items-center">
@@ -100,261 +125,63 @@ const EmployeeGrid = () => {
               </div>
             </div>
           </div>
+
           <div className="row justify-content-center">
-            <div className="col-xl-4 col-sm-6">
-              <div className="card rounded-4 shadow">
-                <div className="card-body">
-                  <div className="bg-primary-geadient rounded-top-4 text-center mb-4">
-                    <div className="avatar avatar-rounded grid-img">
-                      <Link to={all_routes.employeeDetails}>
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-01.jpg"
-                          alt=""
-                        />
-                      </Link>
+            {filteredEmployees.map((employee, index) => (
+              <div className="col-xl-4 col-sm-6" key={employee.id || index}>
+                <div className="card rounded-4 shadow">
+                  <div className="card-body">
+                    <div className="bg-primary-geadient rounded-top-4 text-center mb-4">
+                      <div className="avatar avatar-rounded grid-img">
+                        <Link to={`${all_routes.employeeDetails}?id=${employee.id}`}>
+                          <EmployeeAvatar
+                            photoUrl={employee.photo}
+                            name={employee.full_name}
+                            width={80}
+                            height={80}
+                            className="avatar-rounded"
+                          />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                  <div className="text-center mb-3 pt-3">
-                    <h6 className="fw-bold mb-1">
-                      <Link to={all_routes.employeeDetails}>John Carter</Link>
-                    </h6>
-                    <p className="mb-0">
-                      <i className="ti ti-mail text-dark me-1" />
-                      john@example.com
-                    </p>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Team</h6>
-                      <span className="fs-13">Design</span>
+                    <div className="text-center mb-3 pt-3">
+                      <h6 className="fw-bold mb-1">
+                        <Link to={`${all_routes.employeeDetails}?id=${employee.id}`}>
+                          {employee.full_name || "—"}
+                        </Link>
+                      </h6>
+                      <p className="mb-0">
+                        <i className="ti ti-mail text-dark me-1" />
+                        {employee.email || "—"}
+                      </p>
                     </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Postion</h6>
-                      <span className="fs-13">Team Lead</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Phone</h6>
-                      <span className="fs-13">+1 56598 98956</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-xl-4 col-sm-6">
-              <div className="card rounded-4 shadow">
-                <div className="card-body">
-                  <div className="bg-primary-geadient rounded-top-4 text-center mb-4">
-                    <div className="avatar avatar-rounded grid-img">
-                      <Link to={all_routes.employeeDetails}>
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-02.jpg"
-                          alt=""
-                        />
-                      </Link>
-                    </div>
-                  </div>
-                  <div className="text-center mb-3 pt-3">
-                    <h6 className="fw-bold mb-1">
-                      <Link to={all_routes.employeeDetails}>Sophia White</Link>
-                    </h6>
-                    <p className="mb-0">
-                      <i className="ti ti-mail text-dark me-1" />
-                      sophia@example.com
-                    </p>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Team</h6>
-                      <span className="fs-13">Android</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Postion</h6>
-                      <span className="fs-13">Team Lead</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Phone</h6>
-                      <span className="fs-13">+1 63497 89136</span>
+                    <div className="d-flex align-items-center justify-content-between">
+                      <div>
+                        <h6 className="fw-semibold mb-1 fs-14">Team</h6>
+                        <span className="fs-13">{employee.team || "—"}</span>
+                      </div>
+                      <div>
+                        <h6 className="fw-semibold mb-1 fs-14">Position</h6>
+                        <span className="fs-13">{employee.job_title || "—"}</span>
+                      </div>
+                      <div>
+                        <h6 className="fw-semibold mb-1 fs-14">Phone</h6>
+                        <span className="fs-13">{employee.phone || "—"}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div className="col-xl-4 col-sm-6">
-              <div className="card rounded-4 shadow">
-                <div className="card-body">
-                  <div className="bg-primary-geadient rounded-top-4 text-center mb-4">
-                    <div className="avatar avatar-rounded grid-img">
-                      <Link to={all_routes.employeeDetails}>
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-03.jpg"
-                          alt=""
-                        />
-                      </Link>
-                    </div>
-                  </div>
-                  <div className="text-center mb-3 pt-3">
-                    <h6 className="fw-bold mb-1">
-                      <Link to={all_routes.employeeDetails}>
-                        Michael Johnson
-                      </Link>
-                    </h6>
-                    <p className="mb-0">
-                      <i className="ti ti-mail text-dark me-1" />
-                      michael@example.com
-                    </p>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Team</h6>
-                      <span className="fs-13">Testing</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Postion</h6>
-                      <span className="fs-13">Team Lead</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Phone</h6>
-                      <span className="fs-13">+1 80175 37982</span>
-                    </div>
-                  </div>
-                </div>
+            ))}
+            {filteredEmployees.length === 0 && (
+              <div className="col-12 text-center py-5">
+                <p className="text-muted">No employees found.</p>
               </div>
-            </div>
-            <div className="col-xl-4 col-sm-6">
-              <div className="card rounded-4 shadow">
-                <div className="card-body">
-                  <div className="bg-primary-geadient rounded-top-4 text-center mb-4">
-                    <div className="avatar avatar-rounded grid-img">
-                      <Link to={all_routes.employeeDetails}>
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-04.jpg"
-                          alt=""
-                        />
-                      </Link>
-                    </div>
-                  </div>
-                  <div className="text-center mb-3 pt-3">
-                    <h6 className="fw-bold mb-1">
-                      <Link to={all_routes.employeeDetails}>Emily Clark</Link>
-                    </h6>
-                    <p className="mb-0">
-                      <i className="ti ti-mail text-dark me-1" />
-                      emily@example.com
-                    </p>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Team</h6>
-                      <span className="fs-13">Business</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Postion</h6>
-                      <span className="fs-13">Team Lead</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Phone</h6>
-                      <span className="fs-13">+1 83785 42850</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-xl-4 col-sm-6">
-              <div className="card rounded-4 shadow">
-                <div className="card-body">
-                  <div className="bg-primary-geadient rounded-top-4 text-center mb-4">
-                    <div className="avatar avatar-rounded grid-img">
-                      <Link to={all_routes.employeeDetails}>
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-05.jpg"
-                          alt=""
-                        />
-                      </Link>
-                    </div>
-                  </div>
-                  <div className="text-center mb-3 pt-3">
-                    <h6 className="fw-bold mb-1">
-                      <Link to={all_routes.employeeDetails}>
-                        David Anderson
-                      </Link>
-                    </h6>
-                    <p className="mb-0">
-                      <i className="ti ti-mail text-dark me-1" />
-                      david@example.com
-                    </p>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Team</h6>
-                      <span className="fs-13">IOS</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Postion</h6>
-                      <span className="fs-13">Team Lead</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Phone</h6>
-                      <span className="fs-13">+1 49385 10796</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-xl-4 col-sm-6">
-              <div className="card rounded-4 shadow">
-                <div className="card-body">
-                  <div className="bg-primary-geadient rounded-top-4 text-center mb-4">
-                    <div className="avatar avatar-rounded grid-img">
-                      <Link to={all_routes.employeeDetails}>
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-06.jpg"
-                          alt=""
-                        />
-                      </Link>
-                    </div>
-                  </div>
-                  <div className="text-center mb-3 pt-3">
-                    <h6 className="fw-bold mb-1">
-                      <Link to={all_routes.employeeDetails}>Olivia Haris</Link>
-                    </h6>
-                    <p className="mb-0">
-                      <i className="ti ti-mail text-dark me-1" />
-                      olivia@example.com
-                    </p>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Team</h6>
-                      <span className="fs-13">PHP</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Postion</h6>
-                      <span className="fs-13">Team Lead</span>
-                    </div>
-                    <div>
-                      <h6 className="fw-semibold mb-1 fs-14">Phone</h6>
-                      <span className="fs-13">+1 79355 18648</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="text-center">
-            <Link to="#" className="btn btn-dark">
-              <i className="ti ti-loader-3 me-1" />
-              Load More
-            </Link>
+            )}
           </div>
         </div>
-        {/* End Content */}
-        {/* Footer Start */}
         <Footer />
-        {/* Footer End */}
       </div>
-      {/* ========================
-			End Page Content
-		========================= */}
     </>
   );
 };

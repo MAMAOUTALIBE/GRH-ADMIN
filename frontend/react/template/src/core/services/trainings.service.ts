@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "/api/v1/trainings";
+const API_URL = "/api/v1/training";
 
 export const trainingService = {
   // Trainings
@@ -48,6 +48,13 @@ export const trainingService = {
   deleteTrainingType: async (id: number) => {
     await axios.delete(`${API_URL}/types/${id}/`);
   },
+
+  // Training Providers
+  getTrainingProviders: async () => {
+    const response = await axios.get(`${API_URL}/providers/`);
+    return response.data;
+  },
+
   generateTrainingCertificate: async (trainingId: number, employeeId: number) => {
     const response = await axios.post(
       `${API_URL}/trainings/${trainingId}/certificate/generate/`,

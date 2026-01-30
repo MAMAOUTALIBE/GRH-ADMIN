@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 const UiRangeSlides = () => {
   const [sliderValue, setSliderValue] = useState(0);

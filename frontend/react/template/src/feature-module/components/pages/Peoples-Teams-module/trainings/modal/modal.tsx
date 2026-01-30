@@ -8,6 +8,7 @@ interface TrainingModalProps {
     trainingToDelete: any | null;
     allEmployees: any[];
     allTrainingTypes: any[];
+    allProviders: any[];
     onSave: (data: any) => Promise<void>;
     onDelete: () => Promise<void>;
 }
@@ -17,6 +18,7 @@ const Modal = ({
     // trainingToDelete,
     allEmployees,
     allTrainingTypes,
+    allProviders,
     onSave,
     onDelete,
 }: TrainingModalProps) => {
@@ -32,7 +34,7 @@ const Modal = ({
 
     // New Fields
     const [mode, setMode] = useState<any>(null);
-    const [provider, setProvider] = useState("");
+    const [provider, setProvider] = useState<any>(null);
 
     const [duration, setDuration] = useState("");
     const [currency, setCurrency] = useState("XOF");
@@ -47,17 +49,22 @@ const Modal = ({
         label: type.name,
     }));
 
+    const providerOptions = allProviders.map(p => ({
+        value: p.id,
+        label: p.name,
+    }));
+
     const statusOptions = [
-        { value: "Scheduled", label: "Planifié" },
-        { value: "Completed", label: "Terminé" },
-        { value: "Pending", label: "En attente" },
-        { value: "Cancelled", label: "Annulé" },
+        { value: "planned", label: "Planifiée" },
+        { value: "ongoing", label: "En cours" },
+        { value: "done", label: "Terminée" },
+        { value: "cancelled", label: "Annulée" },
     ];
 
     const modeOptions = [
-        { value: "In-person", label: "Présentiel" },
-        { value: "Remote", label: "Distanciel" },
-        { value: "Hybrid", label: "Hybride" },
+        { value: "presentiel", label: "Présentiel" },
+        { value: "distanciel", label: "Distanciel" },
+        { value: "hybride", label: "Hybride" },
     ];
 
     useEffect(() => {
@@ -76,7 +83,7 @@ const Modal = ({
 
             // New Fields Logic
             setMode(modeOptions.find(opt => opt.value === trainingToEdit.mode) || null);
-            setProvider(trainingToEdit.provider || "");
+            setProvider(providerOptions.find(opt => opt.value === trainingToEdit.provider) || null);
             setDuration(trainingToEdit.duration || "");
             setCurrency(trainingToEdit.currency || "XOF");
         } else {
@@ -91,11 +98,11 @@ const Modal = ({
 
             // New Fields Reset
             setMode(null);
-            setProvider("");
+            setProvider(null);
             setDuration("");
             setCurrency("XOF");
         }
-    }, [trainingToEdit, allEmployees, allTrainingTypes]);
+    }, [trainingToEdit, allEmployees, allTrainingTypes, allProviders]);
 
 
     const handleSubmit = async (e: React.FormEvent, isEdit: boolean) => {
@@ -112,7 +119,7 @@ const Modal = ({
             status: status?.value,
             // New Payload Fields
             mode: mode?.value,
-            provider,
+            provider: provider?.value,
             duration,
             currency
         };
@@ -149,12 +156,13 @@ const Modal = ({
 
             <div className="col-md-6">
                 <div className="mb-3">
-                    <label className="form-label">Formateur (Interne)</label>
+                    <label className="form-label">Formateur (Interne) <span className="text-danger">*</span></label>
                     <input
                         type="text"
                         className="form-control"
                         value={trainer}
                         onChange={(e) => setTrainer(e.target.value)}
+                        required
                     />
                 </div>
             </div>
@@ -162,11 +170,11 @@ const Modal = ({
             <div className="col-md-6">
                 <div className="mb-3">
                     <label className="form-label">Prestataire (Externe)</label>
-                    <input
-                        type="text"
-                        className="form-control"
-                        value={provider}
-                        onChange={(e) => setProvider(e.target.value)}
+                    <CommonSelect
+                        options={providerOptions}
+                        defaultValue={provider}
+                        onChange={setProvider}
+                        className="select"
                     />
                 </div>
             </div>
@@ -186,7 +194,7 @@ const Modal = ({
 
             <div className="col-md-4">
                 <div className="mb-3">
-                    <label className="form-label">Date de début</label>
+                    <label className="form-label">Date de début <span className="text-danger">*</span></label>
                     <div className="input-icon-end position-relative">
                         <DatePicker
                             className="form-control datetimepicker"
@@ -203,7 +211,7 @@ const Modal = ({
 
             <div className="col-md-4">
                 <div className="mb-3">
-                    <label className="form-label">Date de fin</label>
+                    <label className="form-label">Date de fin <span className="text-danger">*</span></label>
                     <div className="input-icon-end position-relative">
                         <DatePicker
                             className="form-control datetimepicker"

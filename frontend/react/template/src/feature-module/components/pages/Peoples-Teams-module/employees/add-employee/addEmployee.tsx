@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import type { Dayjs } from "dayjs";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import Footer from "../../../../../../core/common/footer/footer";
 import { all_routes } from "../../../../../routes/all_routes";
 import CommonSelect, {

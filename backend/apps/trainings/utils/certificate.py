@@ -7,8 +7,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import cm
 from reportlab.pdfgen import canvas
 
-from ..models import Training, TrainingCertificate, TrainingParticipant
-
+from ..models import TrainingCertificate, TrainingEnrollment
 
 PAGE_WIDTH, PAGE_HEIGHT = A4
 HEADER_Y = PAGE_HEIGHT - 4 * cm
@@ -21,11 +20,11 @@ def _format_date(value):
     return value.strftime("%d %B %Y")
 
 
-def _build_certificate_filename(training: Training, employee_id: int) -> str:
-    return f"training_certificate_{training.id}_{employee_id}_{uuid4().hex[:8]}.pdf"
+def _build_certificate_filename(enrollment: TrainingEnrollment) -> str:
+    return f"training_certificate_{enrollment.training_id}_{enrollment.employee_id}_{uuid4().hex[:8]}.pdf"
 
 
-def _render_training_certificate(training: Training, employee_name: str, presence: str) -> bytes:
+def _render_training_certificate(training, employee_name: str, status: str) -> bytes:
     buffer = BytesIO()
     pdf = canvas.Canvas(buffer, pagesize=A4)
     pdf.setTitle("Attestation de formation")
@@ -34,13 +33,21 @@ def _render_training_certificate(training: Training, employee_name: str, presenc
     pdf.drawCentredString(PAGE_WIDTH / 2, HEADER_Y, "ATTTESTATION DE FORMATION")
 
     pdf.setFont("Helvetica", 12)
-    pdf.drawCentredString(PAGE_WIDTH / 2, HEADER_Y - LINE_SPACING, "Cette attestation confirme la participation à la formation suivante :")
+    pdf.drawCentredString(
+        PAGE_WIDTH / 2,
+        HEADER_Y - LINE_SPACING,
+        "Cette attestation confirme la participation à la formation suivante :",
+    )
 
     pdf.setFont("Helvetica-Bold", 18)
     pdf.drawCentredString(PAGE_WIDTH / 2, HEADER_Y - 2 * LINE_SPACING, training.title or "—")
 
     pdf.setFont("Helvetica", 12)
-    pdf.drawCentredString(PAGE_WIDTH / 2, HEADER_Y - 3 * LINE_SPACING, f"Présenté par : {training.trainer or '—'}")
+    pdf.drawCentredString(
+        PAGE_WIDTH / 2,
+        HEADER_Y - 3 * LINE_SPACING,
+        f"Présenté par : {training.provider.name if training.provider else '—'}",
+    )
 
     pdf.drawCentredString(
         PAGE_WIDTH / 2,
@@ -57,7 +64,7 @@ def _render_training_certificate(training: Training, employee_name: str, presenc
     pdf.drawCentredString(
         PAGE_WIDTH / 2,
         HEADER_Y - 6 * LINE_SPACING,
-        f"Présence : {presence}",
+        f"Statut de l'inscription : {status}",
     )
 
     pdf.setFont("Helvetica-Oblique", 10)
@@ -74,41 +81,32 @@ def _render_training_certificate(training: Training, employee_name: str, presenc
 
 
 def generate_training_certificate_pdf(
-    training: Training,
-    employee,
     *,
+    enrollment: TrainingEnrollment,
     generated_by=None,
     force: bool = False,
 ) -> TrainingCertificate:
     certificate, _ = TrainingCertificate.objects.get_or_create(
-        training=training,
-        employee=employee,
+        enrollment=enrollment,
         defaults={"generated_by": generated_by},
     )
 
     if not force and certificate.file:
         return certificate
 
-    participant = TrainingParticipant.objects.filter(
-        training=training,
-        employee=employee,
-    ).first()
-    presence_label = (
-        participant.get_attendance_status_display() if participant else "—"
-    )
-
     pdf_content = _render_training_certificate(
-        training=training,
-        employee_name=employee.full_name if hasattr(employee, "full_name") else str(employee),
-        presence=presence_label,
+        enrollment.training,
+        employee_name=getattr(enrollment.employee, "full_name", str(enrollment.employee)),
+        status=enrollment.get_status_display(),
     )
 
-    filename = _build_certificate_filename(training, employee.id)
+    filename = _build_certificate_filename(enrollment)
     content = ContentFile(pdf_content, name=filename)
 
     certificate.file.save(filename, content, save=False)
-    certificate.generated_at = timezone.now()
+    certificate.issued_at = timezone.now()
+    certificate.status = TrainingCertificate.STATUS_VALID
     certificate.generated_by = generated_by
-    certificate.save(update_fields=["file", "generated_at", "generated_by"])
+    certificate.save(update_fields=["file", "issued_at", "status", "generated_by"])
 
     return certificate

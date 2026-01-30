@@ -1,5 +1,5 @@
 import CountUp from "react-countup";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 const UiCounter = () => {
   return (
     <div className="page-wrapper cardhead">

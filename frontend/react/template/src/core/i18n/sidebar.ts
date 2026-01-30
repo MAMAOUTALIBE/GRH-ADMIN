@@ -33,6 +33,7 @@ const sidebarTranslations: Record<string, string> = {
   Companies: "Entreprises",
   Employee: "Employé",
   Leaves: "Congés",
+  Missions: "Missions",
   Reviews: "Évaluations",
   Trainings: "Formation",
   Reports: "Rapports",

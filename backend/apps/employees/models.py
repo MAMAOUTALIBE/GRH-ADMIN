@@ -181,6 +181,21 @@ class Employee(models.Model):
         ("inactif", "Inactif"),
     )
 
+    MARITAL_STATUS_CHOICES = (
+        ("single", "Célibataire"),
+        ("married", "Marié(e)"),
+        ("divorced", "Divorcé(e)"),
+        ("widowed", "Veuf/Veuve"),
+    )
+
+    IDENTIFICATION_TYPE_CHOICES = (
+        ("CNI", "Carte Nationale d'Identité"),
+        ("PASSEPORT", "Passeport"),
+        ("CARTE_SEJOUR", "Carte de Séjour"),
+        ("PERMIS", "Permis de Conduire"),
+        ("AUTRE", "Autre"),
+    )
+
     # Identité
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -205,6 +220,15 @@ class Employee(models.Model):
         null=True, blank=True, verbose_name="Date de naissance"
     )
     nationality = models.CharField(max_length=80, blank=True, verbose_name="Nationalité")
+    marital_status = models.CharField(
+        max_length=20, choices=MARITAL_STATUS_CHOICES, default="single", verbose_name="Situation matrimoniale"
+    )
+    children_count = models.PositiveSmallIntegerField(default=0, verbose_name="Nombre d'enfants")
+    social_security_number = models.CharField(max_length=50, blank=True, verbose_name="N° Sécurité Sociale (CNSS)")
+    identification_type = models.CharField(
+        max_length=20, choices=IDENTIFICATION_TYPE_CHOICES, default="CNI", verbose_name="Type de pièce d'identité"
+    )
+    national_id = models.CharField(max_length=50, blank=True, verbose_name="N° Identité Nationale (CNI/Passeport)")
 
     # Coordonnées
     email = models.EmailField(unique=True, verbose_name="Email professionnel", null=True, blank=True)
@@ -213,6 +237,9 @@ class Employee(models.Model):
     country_of_employment = models.CharField(
         max_length=80, blank=True, verbose_name="Pays d’emploi"
     )
+    emergency_contact_name = models.CharField(max_length=150, blank=True, verbose_name="Contact d'urgence (Nom)")
+    emergency_contact_phone = models.CharField(max_length=30, blank=True, verbose_name="Contact d'urgence (Tél)")
+    emergency_contact_relation = models.CharField(max_length=50, blank=True, verbose_name="Contact d'urgence (Lien)")
 
     # Emploi
     job_title = models.CharField(max_length=120, blank=True, verbose_name="Intitulé de poste")
@@ -327,6 +354,9 @@ class Employee(models.Model):
         blank=True,
         verbose_name="Fréquence salariale",
     )
+    bank_name = models.CharField(max_length=100, blank=True, verbose_name="Nom de la banque")
+    bank_iban = models.CharField(max_length=50, blank=True, verbose_name="IBAN / RIB")
+    bank_bic = models.CharField(max_length=20, blank=True, verbose_name="Code BIC/SWIFT")
 
     # Paramètres
     working_days = models.CharField(
@@ -353,6 +383,54 @@ class Employee(models.Model):
     @property
     def full_name(self) -> str:
         return f"{self.first_name} {self.last_name}"
+
+
+class Contract(models.Model):
+    employee = models.ForeignKey(
+        Employee, 
+        on_delete=models.CASCADE, 
+        related_name="contracts",
+        verbose_name="Employé"
+    )
+    contract_type = models.ForeignKey(
+        ContractType,
+        on_delete=models.PROTECT,
+        verbose_name="Type de contrat"
+    )
+    start_date = models.DateField(verbose_name="Date de début")
+    end_date = models.DateField(null=True, blank=True, verbose_name="Date de fin")
+    is_current = models.BooleanField(default=False, verbose_name="Contrat actuel")
+    wage = models.DecimalField(
+        max_digits=12, 
+        decimal_places=2, 
+        null=True, 
+        blank=True, 
+        verbose_name="Salaire contractuel"
+    )
+    document = models.FileField(
+        upload_to="contracts/",
+        blank=True,
+        null=True,
+        verbose_name="Document (PDF)"
+    )
+    notes = models.TextField(blank=True, verbose_name="Notes")
+
+    created_at = models.DateField(auto_now_add=True, verbose_name="Créé le")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Mis à jour le")
+
+    class Meta:
+        verbose_name = "Contrat"
+        verbose_name_plural = "Contrats"
+        ordering = ("-start_date",)
+
+    def __str__(self):
+        return f"Contrat {self.contract_type} - {self.employee}"
+
+    def save(self, *args, **kwargs):
+        if self.is_current:
+            # Mark other contracts as not current
+            Contract.objects.filter(employee=self.employee).exclude(pk=self.pk).update(is_current=False)
+        super().save(*args, **kwargs)
 
 
 def document_upload_path(instance: "DocumentRH", filename: str) -> str:

@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "Nom employé",
+    "position": "Poste",
+    "employmentType": "Type d'emploi",
+    "manager": "Responsable hiérarchique",
+    "office": "Bureau",
+    "team": "Équipe",
+    "salary": "Salaire",
+    "status": "Actif"
+  },
+  {
+    "id": 2,
+    "name": "Nom employé",
+    "position": "Poste",
+    "employmentType": "Type d'emploi",
+    "manager": "Responsable hiérarchique",
+    "office": "Bureau",
+    "team": "Équipe",
+    "salary": "Salaire",
+    "status": "Actif"
+  },
+  {
+    "id": 3,
+    "name": "Nom employé",
+    "position": "Poste",
+    "employmentType": "Type d'emploi",
+    "manager": "Responsable hiérarchique",
+    "office": "Bureau",
+    "team": "Équipe",
+    "salary": "Salaire",
+    "status": "Actif"
+  },
+  {
+    "id": 4,
+    "name": "Nom employé",
+    "position": "Poste",
+    "employmentType": "Type d'emploi",
+    "manager": "Responsable hiérarchique",
+    "office": "Bureau",
+    "team": "Équipe",
+    "salary": "Salaire",
+    "status": "Actif"
+  },
+  {
+    "id": 5,
+    "name": "Nom employé",
+    "position": "Poste",
+    "employmentType": "Type d'emploi",
+    "manager": "Responsable hiérarchique",
+    "office": "Bureau",
+    "team": "Équipe",
+    "salary": "Salaire",
+    "status": "Actif"
+  },
+  {
+    "id": 6,
+    "name": "Nom employé",
+    "position": "Poste",
+    "employmentType": "Type d'emploi",
+    "manager": "Responsable hiérarchique",
+    "office": "Bureau",
+    "team": "Équipe",
+    "salary": "Salaire",
+    "status": "Actif"
+  }
+]

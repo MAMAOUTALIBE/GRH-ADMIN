@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import SearchInput from "../../../../../core/common/dataTable/dataTableSearch";
 import ImageWithBasePath from "../../../../../core/imageWithBasePath";
@@ -561,7 +561,7 @@ const Contacts = () => {
           <p className="text-dark mb-0">
             2025 ©{" "}
             <Link to="#" className="link-primary">
-              Dleo HR
+              PRIMATURE
             </Link>
             , All Rights Reserved
           </p>
@@ -572,7 +572,7 @@ const Contacts = () => {
               target="_blank"
               className="link-primary"
             >
-              Dreams Technologies
+              PRIMATURE
             </Link>
           </p>
         </div>

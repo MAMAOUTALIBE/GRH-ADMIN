@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import ImageWithBasePath from "../../../../core/imageWithBasePath";
 import { all_routes } from "../../../routes/all_routes";
 import StickyBox from "react-sticky-box";
@@ -915,7 +915,7 @@ const EmployeeDashboard3 = () => {
           <p className="text-dark mb-0">
             2025 ©{" "}
             <Link to="#" className="link-primary">
-              Dleo HR
+              PRIMATURE
             </Link>
             , All Rights Reserved
           </p>
@@ -926,7 +926,7 @@ const EmployeeDashboard3 = () => {
               target="_blank"
               className="link-primary"
             >
-              Dreams Technologies
+              PRIMATURE
             </Link>
           </p>
         </div>

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { OverlayTrigger, Popover } from "react-bootstrap";
 
 const UiPopovers = () => {

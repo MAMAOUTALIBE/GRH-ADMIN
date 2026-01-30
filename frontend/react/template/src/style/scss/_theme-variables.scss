@@ -65,6 +65,52 @@
     
 }
 
+
+:root {
+    --employee-table-header-bg: #dc2626;
+    --employee-table-header-text: #fff;
+}
+
+:root {
+    --ts-section-bg: var(--#{$prefix}menu-bg, var(--bs-white));
+    --ts-section-text: var(--#{$prefix}menu-item-heading, var(--bs-gray-700));
+    --ts-section-border: var(--#{$prefix}menu-item-border, var(--bs-border-color));
+    --ts-section-hover-bg: var(--#{$prefix}menu-item-hover-bg, var(--bs-light));
+}
+
+:root {
+    --employee-header-card-bg: var(--bs-white);
+    --employee-header-bar-bg: var(--bs-primary);
+    --employee-header-bar-text: var(--bs-white);
+    --employee-header-accent: var(--bs-teal);
+    --employee-header-tabs-bg: var(--bs-light);
+    --employee-header-tabs-active-bg: var(--bs-primary);
+    --employee-header-tabs-active-text: var(--bs-white);
+    --employee-header-tabs-text: var(--bs-dark);
+}
+
+:root {
+    --details-card-bg: var(--card-bg);
+    --details-card-border: var(--card-border);
+    --details-accent: var(--bs-primary);
+    --details-tabs-bg: var(--bs-tertiary-bg);
+    --details-tabs-active-bg: var(--bs-primary);
+    --details-tabs-active-text: var(--bs-white);
+    --details-tabs-text: var(--bs-dark);
+}
+
+:root {
+    --card-bg: var(--bs-white);
+    --card-border: var(--bs-border-color);
+}
+
+:root {
+    --panel-bg: var(--bs-body-bg);
+    --panel-header-bg: var(--bs-primary);
+    --panel-header-text: var(--bs-white);
+    --panel-border: var(--bs-border-color);
+}
+
 :root {
 
     // Background Light left-sidebar

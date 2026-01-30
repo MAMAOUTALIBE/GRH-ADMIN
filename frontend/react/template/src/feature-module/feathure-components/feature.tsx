@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { Outlet, useLocation } from "react-router";
+import { Outlet, useLocation } from "react-router-dom";
 import Header from "../../core/common/header/header";
 import ThemeSettings from "../../core/common/theme-settings";
 import Sidebar from "../../core/common/sidebar/sidebar";
@@ -30,24 +30,22 @@ const Feature = () => {
     <>
       <div
         className={`
-        ${
-          miniSidebar || dataLayout === "mini" || dataSize === "compact"
+        ${miniSidebar || dataLayout === "mini" || dataSize === "compact"
             ? "mini-sidebar"
             : ""
-        }
-        ${
-          (expandMenu && miniSidebar) || (expandMenu && dataLayout === "mini")
+          }
+        ${(expandMenu && miniSidebar) || (expandMenu && dataLayout === "mini")
             ? "expand-menu"
             : ""
-        }
+          }
         ${mobileSidebar ? "menu-opened slide-nav" : ""}
         ${dataWidth === "box" ? "layout-box-mode mini-sidebar" : ""}
         ${dir === "rtl" ? "layout-mode-rtl" : ""}
       ${location.pathname === "/index-3" ? "dashboard-vertical" : ""}`}
       >
         <div className="main-wrapper">
-          
-         {!(
+
+          {!(
             location.pathname === "/index-3" ||
             location.pathname === "/index-4" ||
             location.pathname === "/employee-dashboard-3" ||

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Footer from "../../../../../core/common/footer/footer";
 import { all_routes } from "../../../../routes/all_routes";
@@ -9,24 +9,32 @@ import Modal from "./modal/modal";
 import { trainingService } from "../../../../../core/services/trainings.service";
 import { listEmployees } from "../../../../../core/services/employees.service";
 
+import ImageWithBasePath from "../../../../../core/imageWithBasePath";
+// import EmployeeAvatar from "../../../../../core/common/employee-avatar";
+
 const Trainings = () => {
     const [trainings, setTrainings] = useState<any[]>([]);
     const [allEmployees, setAllEmployees] = useState<any[]>([]);
     const [allTrainingTypes, setAllTrainingTypes] = useState<any[]>([]);
+    const [allProviders, setAllProviders] = useState<any[]>([]);
     const [selectedTraining, setSelectedTraining] = useState<any | null>(null);
     const [trainingToDelete, setTrainingToDelete] = useState<any | null>(null);
     const [searchText, setSearchText] = useState<string>("");
+    const [statusFilter, setStatusFilter] = useState<string>("all");
+    const [typeFilter, setTypeFilter] = useState<string>("all");
 
     const fetchData = async () => {
         try {
-            const [trainingsData, employeesData, typesData] = await Promise.all([
+            const [trainingsData, employeesData, typesData, providersData] = await Promise.all([
                 trainingService.getTrainings(),
                 listEmployees(),
                 trainingService.getTrainingTypes(),
+                trainingService.getTrainingProviders(),
             ]);
             setTrainings(trainingsData);
             setAllEmployees(employeesData);
             setAllTrainingTypes(typesData);
+            setAllProviders(providersData);
         } catch (error) {
             console.error("Erreur lors de la récupération des données:", error);
         }
@@ -52,9 +60,18 @@ const Trainings = () => {
                 await trainingService.createTraining(data);
             }
             await fetchData();
-        } catch (error) {
+        } catch (error: any) {
             console.error("Erreur lors de l'enregistrement:", error);
-            alert("Erreur lors de l'enregistrement");
+            if (error.response && error.response.data) {
+                const errorData = error.response.data;
+                // Format error message from object
+                const errorMessage = Object.keys(errorData)
+                    .map(key => `${key}: ${Array.isArray(errorData[key]) ? errorData[key].join(', ') : errorData[key]}`)
+                    .join('\n');
+                alert(`Erreur lors de l'enregistrement:\n${errorMessage}`);
+            } else {
+                alert("Erreur lors de l'enregistrement");
+            }
         }
     };
 
@@ -81,12 +98,18 @@ const Trainings = () => {
         const providerName = training.provider || "";
         const searchDescription = training.description || "";
         const search = searchText.toLowerCase();
-        return (
+
+        const matchesSearch = (
             title.toLowerCase().includes(search) ||
             trainerName.toLowerCase().includes(search) ||
             providerName.toLowerCase().includes(search) ||
             searchDescription.toLowerCase().includes(search)
         );
+
+        const matchesStatus = statusFilter !== "all" ? training.status === statusFilter : true;
+        const matchesType = typeFilter !== "all" ? training.training_type === parseInt(typeFilter) : true;
+
+        return matchesSearch && matchesStatus && matchesType;
     });
 
     const columns = [
@@ -105,7 +128,14 @@ const Trainings = () => {
             title: "Mode",
             dataIndex: "mode",
             render: (mode: string) => {
-                const map: any = { "In-person": "Présentiel", "Remote": "Distanciel", "Hybrid": "Hybride" };
+                const map: any = {
+                    "In-person": "Présentiel",
+                    "Remote": "Distanciel",
+                    "Hybrid": "Hybride",
+                    "presentiel": "Présentiel",
+                    "distanciel": "Distanciel",
+                    "hybride": "Hybride"
+                };
                 return map[mode] || mode;
             }
         },
@@ -132,64 +162,63 @@ const Trainings = () => {
         {
             title: "Participants",
             dataIndex: "employees",
-            render: (employees: any[]) => (
-                <div className="avatar-group">
-                    {employees.slice(0, 4).map((empId: number, index: number) => {
-                        const emp = allEmployees.find(e => e.id === empId);
-                        if (!emp) return null;
-                        return (
-                            <div className="avatar avatar-sm avatar-rounded" key={index}>
+            render: (_: any, record: any) => {
+                const participants = record.employees_details ||
+                    (record.employees || []).map((id: number) => allEmployees.find(e => e.id === id)).filter(Boolean);
+
+                return (
+                    <div className="avatar-group">
+                        {participants.slice(0, 4).map((emp: any, index: number) => (
+                            <div className="avatar avatar-sm avatar-rounded" key={index} title={emp.full_name || `${emp.first_name} ${emp.last_name}`}>
                                 {emp.photo ? (
-                                    <img src={emp.photo} className="rounded-circle" alt="img" width={30} height={30} />
+                                    <ImageWithBasePath src={emp.photo} className="rounded-circle" alt="img" width={30} height={30} />
                                 ) : (
                                     <span className="avatar-title rounded-circle bg-primary fs-10">
                                         {(emp.first_name?.[0] || "") + (emp.last_name?.[0] || "")}
                                     </span>
                                 )}
                             </div>
-                        );
-                    })}
-                    {employees.length > 4 && (
-                        <div className="avatar avatar-sm avatar-rounded">
-                            <span className="avatar-title rounded-circle bg-primary fs-10">
-                                +{employees.length - 4}
-                            </span>
-                        </div>
-                    )}
-                </div>
-            ),
+                        ))}
+                        {participants.length > 4 && (
+                            <div className="avatar avatar-sm avatar-rounded">
+                                <span className="avatar-title rounded-circle bg-primary fs-10">
+                                    +{participants.length - 4}
+                                </span>
+                            </div>
+                        )}
+                    </div>
+                );
+            },
         },
         {
             title: "Coût",
-            render: (_: any, record: any) => <span>{record.cost} {record.currency}</span>,
+            render: (_: any, record: any) => <span>{record.cost} {record.currency || "XOF"}</span>,
         },
         {
             title: "Statut",
             dataIndex: "status",
             render: (status: string) => {
-                let badgeClass = "badge-secondary";
-                let statusLabel = status;
+                const statusMap: any = {
+                    "planned": { label: "Planifiée", class: "badge-info" },
+                    "ongoing": { label: "En cours", class: "badge-warning" },
+                    "done": { label: "Terminée", class: "badge-success" },
+                    "cancelled": { label: "Annulée", class: "badge-danger" },
+                    // keep old ones just in case
+                    "planifiee": { label: "Planifiée", class: "badge-info" },
+                    "en_cours": { label: "En cours", class: "badge-warning" },
+                    "terminee": { label: "Terminée", class: "badge-success" },
+                    "annulee": { label: "Annulée", class: "badge-danger" },
+                };
 
-                switch (status) {
-                    case "Scheduled":
-                        badgeClass = "badge-info";
-                        statusLabel = "Planifié";
-                        break;
-                    case "Completed":
-                        badgeClass = "badge-success";
-                        statusLabel = "Terminé";
-                        break;
-                    case "Pending":
-                        badgeClass = "badge-warning";
-                        statusLabel = "En attente";
-                        break;
-                    case "Cancelled":
-                        badgeClass = "badge-danger";
-                        statusLabel = "Annulé";
-                        break;
-                }
+                const legacyMap: any = {
+                    "Scheduled": { label: "Planifié", class: "badge-info" },
+                    "Completed": { label: "Terminé", class: "badge-success" },
+                    "Pending": { label: "En attente", class: "badge-warning" },
+                    "Cancelled": { label: "Annulé", class: "badge-danger" },
+                };
 
-                return <span className={`badge ${badgeClass}`}>{statusLabel}</span>;
+                const config = statusMap[status] || legacyMap[status] || { label: status, class: "badge-secondary" };
+                return <span className={`badge ${config.class}`}>{config.label}</span>;
             }
         },
         {
@@ -253,7 +282,36 @@ const Trainings = () => {
                             <div className="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
                                 <h5 className="card-title">Liste des Formations</h5>
                                 <div className="d-flex my-xl-auto right-content align-items-center flex-wrap row-gap-3">
-                                    <div className="me-3">
+                                    <div className="me-3 d-flex gap-2">
+                                        <div className="input-icon position-relative">
+                                            <select
+                                                className="form-select"
+                                                value={statusFilter}
+                                                onChange={(e) => setStatusFilter(e.target.value)}
+                                                style={{ minWidth: "150px" }}
+                                            >
+                                                <option value="all">Tous status</option>
+                                                <option value="planifiee">Planifiée</option>
+                                                <option value="en_cours">En cours</option>
+                                                <option value="terminee">Terminée</option>
+                                                <option value="annulee">Annulée</option>
+                                            </select>
+                                        </div>
+                                        <div className="input-icon position-relative">
+                                            <select
+                                                className="form-select"
+                                                value={typeFilter}
+                                                onChange={(e) => setTypeFilter(e.target.value)}
+                                                style={{ minWidth: "200px" }}
+                                            >
+                                                <option value="all">Tous types</option>
+                                                {allTrainingTypes.map((t) => (
+                                                    <option key={t.id} value={t.id}>
+                                                        {t.name}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </div>
                                         <SearchInput value={searchText} onChange={handleSearch} />
                                     </div>
                                 </div>
@@ -271,6 +329,7 @@ const Trainings = () => {
                 trainingToDelete={trainingToDelete}
                 allEmployees={allEmployees}
                 allTrainingTypes={allTrainingTypes}
+                allProviders={allProviders}
                 onSave={handleSave}
                 onDelete={handleDelete}
             />

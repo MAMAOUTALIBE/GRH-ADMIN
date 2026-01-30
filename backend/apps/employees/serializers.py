@@ -274,6 +274,7 @@ class EmployeeSerializer(serializers.ModelSerializer):
     date_naissance = serializers.DateField(source="birth_date", allow_null=True, required=False)
     date_embauche = serializers.DateField(source="hire_date", allow_null=True, required=False)
     statut = serializers.CharField(source="status")
+    situation_matrimoniale = serializers.CharField(source="marital_status", required=False)
     fonction = serializers.PrimaryKeyRelatedField(
         source="function", queryset=Function.objects.all(), allow_null=True, required=False
     )
@@ -328,9 +329,16 @@ class EmployeeSerializer(serializers.ModelSerializer):
             "date_embauche",
             "contract_end_date",
             "statut",
+            "marital_status", 
+            "situation_matrimoniale",
+            "children_count",
+            "social_security_number",
+            "national_id",
             "email",
             "phone",
             "address",
+            "emergency_contact_name",
+            "emergency_contact_phone",
             "photo",
             "site",
             "direction",
@@ -347,6 +355,9 @@ class EmployeeSerializer(serializers.ModelSerializer):
             "salary_currency",
             "salary_amount",
             "salary_frequency",
+            "bank_name",
+            "bank_iban",
+            "bank_bic",
             "working_days",
             "is_visible",
             # Nested Data

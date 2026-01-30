@@ -76,7 +76,7 @@ export const createEmployee = async (payload: FormData) => {
 
 export const updateEmployee = async (id: string | number, payload: FormData) => {
   const response = await fetch(`${buildUrl("employees")}${id}/`, {
-    method: "PUT",
+    method: "PATCH",
     body: payload,
   });
   return handleResponse(response);

@@ -3,6 +3,8 @@ import type { PaginatedResponse } from "./pagination";
 import { normalizePaginatedResponse } from "./pagination";
 
 const BASE_URL = "/api/v1/training/trainings/";
+const TRAINING_STATUSES_URL = "/api/v1/training/statuses/";
+const TRAINING_MODES_URL = "/api/v1/training/modes/";
 
 export type TrainingStatus = "planned" | "ongoing" | "done" | "cancelled";
 
@@ -57,6 +59,17 @@ export const TRAINING_STATUS_OPTIONS = [
   { value: "cancelled", label: "Annulée" },
 ];
 
+export interface ChoiceOption {
+  value: string;
+  label: string;
+}
+
+export const listTrainingStatuses = () =>
+  axios.get<ChoiceOption[]>(TRAINING_STATUSES_URL).then((res) => res.data);
+
+export const listTrainingModes = () =>
+  axios.get<ChoiceOption[]>(TRAINING_MODES_URL).then((res) => res.data);
+
 export const listFormations = (params: Record<string, unknown> = {}) =>
   axios
     .get<TrainingListResponse | Training[]>(BASE_URL, { params })
@@ -93,6 +106,8 @@ export const trainingsApi = {
   deleteTraining,
   deleteFormation,
   TRAINING_STATUS_OPTIONS,
+  listTrainingStatuses,
+  listTrainingModes,
 };
 
 export const formationsApi = {

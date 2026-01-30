@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Footer from "../../../../../core/common/footer/footer"
 import { SecurityReportData } from "../../../../../core/json/securityReportData";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { all_routes } from "../../../../routes/all_routes";
 import ImageWithBasePath from "../../../../../core/imageWithBasePath";
 import ReportCommonFilter from "../report-common-filter/reportCommonFilter";

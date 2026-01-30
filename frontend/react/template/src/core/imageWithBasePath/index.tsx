@@ -8,12 +8,25 @@ interface Image {
   alt?: string;
   height?: number;
   width?: number;
-  id?:string;
+  id?: string;
+  style?: React.CSSProperties;
 }
 
 const ImageWithBasePath = (props: Image) => {
   // Combine the base path and the provided src to create the full image source URL
-  const fullSrc = `${img_path}${props.src}`;
+  let fullSrc = props.src;
+
+  // Check if the source is already an absolute URL, data URI, or starts with a slash
+  const isAbsoluteOrRoot =
+    props.src.startsWith('http') ||
+    props.src.startsWith('data:') ||
+    props.src.startsWith('//') ||
+    props.src.startsWith('/');
+
+  if (!isAbsoluteOrRoot) {
+    fullSrc = `${img_path}${props.src}`;
+  }
+
   return (
     <img
       className={props.className}
@@ -22,6 +35,7 @@ const ImageWithBasePath = (props: Image) => {
       alt={props.alt}
       width={props.width}
       id={props.id}
+      style={props.style}
     />
   );
 };

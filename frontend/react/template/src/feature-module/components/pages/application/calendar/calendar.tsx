@@ -1,22 +1,56 @@
 import { DatePicker } from "antd";
-import { useRef, useState, useEffect } from "react";
-import { Link } from "react-router";
+import dayjs, { Dayjs } from "dayjs";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
+import { Link } from "react-router-dom";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
-import { Dayjs } from "dayjs";
+import type { EventResizeDoneArg } from "@fullcalendar/interaction";
+import type {
+  DatesSetArg,
+  EventApi,
+  EventClickArg,
+  EventDropArg,
+} from "@fullcalendar/core";
 import { all_routes } from "../../../../routes/all_routes";
-import { calendarService, getCalendarEvents } from "../../../../../core/services/calendar.service";
+import { calendarService } from "../../../../../core/services/calendar.service";
 import CommonSelect from "../../../../../core/common/common-select/commonSelect";
 import type { Option as SelectOption } from "../../../../../core/common/common-select/commonSelect";
 import Footer from "../../../../../core/common/footer/footer";
+import {
+  listEvents,
+  createEvent,
+  updateEvent,
+  deleteEvent,
+} from "../../../../services/api/calendar";
 
-// Interface définissant la structure d'une catégorie récupérée depuis le backend
 interface CategoryData {
   id: number;
   name: string;
   color: string;
+}
+
+interface CalendarRange {
+  start: string;
+  end: string;
+}
+
+interface CalendarEventRaw {
+  id: number | string;
+  title: string;
+  description?: string;
+  location?: string;
+  start: string;
+  end?: string | null;
+  all_day: boolean;
+  category?: CategoryData;
+  status?: string;
+  owner?: number;
+  owner_name?: string;
+  attendees?: number[];
+  color?: string;
 }
 
 const Category_Color = [
@@ -34,114 +68,274 @@ const Category_Color = [
   { value: "secondary", label: "Secondary" },
 ];
 
-const Calendars = () => {
-  const calendarRef = useRef(null);
-  const [events, setEvents] = useState<any[]>([]);
-  const [eventName, setEventName] = useState("");
-  const [eventDate, setEventDate] = useState<Dayjs | null>(null);
-  const [, setShowEventDetailsModal] = useState(false);
-  const [, setEventDetails] = useState<string>("");
-  const [formError, setFormError] = useState("");
+const getModalInstance = (modalId: string) => {
+  const element = document.getElementById(modalId);
+  if (!element) {
+    return null;
+  }
+  const bootstrap = (window as any).bootstrap;
+  if (!bootstrap) {
+    return null;
+  }
+  return bootstrap.Modal.getOrCreateInstance(element);
+};
 
-  // Gestion dynamique des catégories
+const showModal = (modalId: string) => {
+  getModalInstance(modalId)?.show();
+};
+
+const hideModal = (modalId: string) => {
+  const element = document.getElementById(modalId);
+  if (!element) {
+    return;
+  }
+  const bootstrap = (window as any).bootstrap;
+  const instance = bootstrap?.Modal.getInstance(element);
+  instance?.hide();
+};
+
+const formatDateLine = (start?: string, end?: string | null) => {
+  if (!start) {
+    return "—";
+  }
+  const startDate = dayjs(start);
+  if (!end) {
+    return startDate.format("DD MMM, YYYY");
+  }
+  const endDate = dayjs(end);
+  if (startDate.isSame(endDate, "day")) {
+    return startDate.format("DD MMM, YYYY");
+  }
+  return `${startDate.format("DD MMM, YYYY")} – ${endDate.format("DD MMM, YYYY")}`;
+};
+
+const formatTimeLine = (start?: string, end?: string | null) => {
+  if (!start) {
+    return "—";
+  }
+  const startTime = dayjs(start);
+  if (!end) {
+    return startTime.format("HH:mm");
+  }
+  const endTime = dayjs(end);
+  return `${startTime.format("HH:mm")} – ${endTime.format("HH:mm")}`;
+};
+
+const Calendars = () => {
+  const calendarRef = useRef<FullCalendar | null>(null);
+  const [events, setEvents] = useState<any[]>([]);
+  const [eventsLoading, setEventsLoading] = useState(false);
+  const [eventsError, setEventsError] = useState<string | null>(null);
+  const [currentRange, setCurrentRange] = useState<CalendarRange | null>(null);
+
+  const [categories, setCategories] = useState<CategoryData[]>([]);
   const [categoryOptions, setCategoryOptions] = useState<SelectOption[]>([]);
-  const [categoriesMap, setCategoriesMap] = useState<Record<number, CategoryData>>({});
+  const [categoriesLoading, setCategoriesLoading] = useState(true);
+  const [categoriesError, setCategoriesError] = useState<string | null>(null);
   const [selectedEventCategory, setSelectedEventCategory] = useState<SelectOption | null>(null);
 
-  useEffect(() => {
-    // 1. Charger les événements
-    getCalendarEvents().then(setEvents);
+  const [eventName, setEventName] = useState("");
+  const [eventDate, setEventDate] = useState<Dayjs | null>(null);
+  const [formError, setFormError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [editingEventId, setEditingEventId] = useState<number | string | null>(null);
 
-    // 2. Charger les catégories depuis le backend
-    calendarService.getCategories().then((cats: CategoryData[]) => {
-      const options = cats.map((c) => ({
-        value: c.id, // L'ID est un nombre
-        label: c.name,
-      }));
+  const [selectedEvent, setSelectedEvent] = useState<EventApi | null>(null);
+
+  const resetEventForm = () => {
+    setEventName("");
+    setEventDate(null);
+    setFormError("");
+    setEditingEventId(null);
+    if (categoryOptions.length > 0) {
+      setSelectedEventCategory(categoryOptions[0]);
+    } else {
+      setSelectedEventCategory(null);
+    }
+  };
+
+  const fetchCategories = useCallback(async () => {
+    setCategoriesLoading(true);
+    setCategoriesError(null);
+    try {
+      const cats = await calendarService.getCategories();
+      setCategories(cats);
+      const options = cats.map((cat: CategoryData) => ({ value: cat.id, label: cat.name }));
       setCategoryOptions(options);
-
-      const map: Record<number, CategoryData> = {};
-      cats.forEach((c) => {
-        map[c.id] = c;
-      });
-      setCategoriesMap(map);
-
-      // Présélectionner la première catégorie si disponible
       if (options.length > 0) {
-        setSelectedEventCategory(options[0]);
+        setSelectedEventCategory((prev) => prev ?? options[0]);
       }
-    });
+    } catch (err) {
+      console.error(err);
+      setCategoriesError("Impossible de charger les catégories.");
+    } finally {
+      setCategoriesLoading(false);
+    }
   }, []);
 
-  const handleAddEvent = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const fetchEvents = useCallback(async (range: CalendarRange) => {
+    setEventsLoading(true);
+    setEventsError(null);
+    try {
+      const payload = await listEvents(range);
+      setEvents(payload);
+    } catch (err) {
+      console.error(err);
+      setEventsError("Impossible de charger les événements.");
+    } finally {
+      setEventsLoading(false);
+    }
+  }, []);
+
+  const refreshEvents = useCallback(() => {
+    if (currentRange) {
+      fetchEvents(currentRange);
+    }
+  }, [currentRange, fetchEvents]);
+
+  useEffect(() => {
+    fetchCategories();
+  }, [fetchCategories]);
+
+  useEffect(() => {
+    if (currentRange) {
+      fetchEvents(currentRange);
+    }
+  }, [currentRange, fetchEvents]);
+
+  const handleDatesSet = useCallback((rangeInfo: DatesSetArg) => {
+    setCurrentRange({ start: rangeInfo.startStr, end: rangeInfo.endStr });
+  }, []);
+
+  const handleRetry = () => {
+    if (currentRange) {
+      fetchEvents(currentRange);
+    }
+  };
+
+  const handleEventFormSubmit = async (formEvent: FormEvent<HTMLFormElement>) => {
+    formEvent.preventDefault();
     if (!eventName.trim() || !eventDate || !selectedEventCategory) {
       setFormError("Veuillez remplir tous les champs obligatoires.");
       return;
     }
 
     setFormError("");
+    setIsSubmitting(true);
 
-    const formattedDate = eventDate.startOf("day").toISOString();
-
-    // Récupérer les infos de la catégorie sélectionnée (ID, couleur)
-    const categoryId = selectedEventCategory.value as number;
-    const currentCategory = categoriesMap[categoryId];
-
-    // Couleur par défaut si la catégorie n'est pas trouvée (ne devrait pas arriver)
-    const categoryColor = currentCategory?.color ?? "#3e007c";
-    const eventTitle = eventName.trim();
-
-    const newEvent = {
-      id: `local-${Date.now()}`,
-      title: eventTitle,
-      start: formattedDate,
-      end: formattedDate,
+    const payload = {
+      title: eventName.trim(),
+      start: eventDate.startOf("day").toISOString(),
+      end: eventDate.endOf("day").toISOString(),
       allDay: true,
-      backgroundColor: categoryColor,
-      borderColor: categoryColor,
+      category_id: Number(selectedEventCategory.value),
+      status: "confirmed",
     };
 
-    setEvents((prev) => [...prev, newEvent]);
+    try {
+      if (editingEventId) {
+        await updateEvent(editingEventId, payload);
+      } else {
+        await createEvent(payload);
+      }
+      hideModal("add_event");
+      resetEventForm();
+      refreshEvents();
+    } catch (err) {
+      console.error(err);
+      setFormError("Impossible d'enregistrer l'événement. Vérifiez votre connexion.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
-    const oldEventName = eventName;
-    const oldEventDate = eventDate;
-    const oldCategory = selectedEventCategory;
+  const handleNewEventClick = () => {
+    resetEventForm();
+    showModal("add_event");
+  };
 
-    // Reset du formulaire
-    setEventName("");
-    setEventDate(null);
-    if (categoryOptions.length > 0) {
+  const closeEventDetail = () => {
+    setSelectedEvent(null);
+    hideModal("event_modal");
+  };
+
+  const handleEventClick = useCallback((info: EventClickArg) => {
+    setSelectedEvent(info.event);
+    showModal("event_modal");
+  }, []);
+
+  const handleEditFromDetail = () => {
+    if (!selectedEvent) {
+      return;
+    }
+    const raw = selectedEvent.extendedProps.raw as CalendarEventRaw | undefined;
+    if (!raw) {
+      return;
+    }
+    resetEventForm();
+    setEditingEventId(raw.id);
+    setEventName(raw.title || "");
+    setEventDate(raw.start ? dayjs(raw.start) : dayjs());
+    const matchedOption = categoryOptions.find((opt) => Number(opt.value) === raw.category?.id);
+    if (matchedOption) {
+      setSelectedEventCategory(matchedOption);
+    } else if (categoryOptions.length > 0) {
       setSelectedEventCategory(categoryOptions[0]);
     }
+    hideModal("event_modal");
+    showModal("add_event");
+  };
 
+  const handleDeleteEvent = async () => {
+    if (!selectedEvent) {
+      return;
+    }
     try {
-      await calendarService.createEvent({
-        title: eventTitle,
-        start: formattedDate,
-        end: formattedDate,
-        category_id: categoryId, // Envoi de l'ID correct au backend
-      });
-    } catch (error) {
-      console.error("Unable to create event", error);
-      setFormError("Impossible de créer l'événement. Vérifiez votre connexion.");
+      await deleteEvent(selectedEvent.id);
+      closeEventDetail();
+      refreshEvents();
+    } catch (err) {
+      console.error(err);
+      setEventsError("Impossible de supprimer l'événement.");
     }
   };
 
-  const handleEventClick = (info: any) => {
-    setEventDetails(info.event.title);
-    setShowEventDetailsModal(true);
-  };
+  const handleEventDrop = useCallback(async (info: EventDropArg) => {
+    try {
+      await updateEvent(info.event.id, {
+        start: info.event.start?.toISOString() ?? info.event.startStr,
+        end: info.event.end?.toISOString() ?? undefined,
+        allDay: Boolean(info.event.allDay),
+      });
+      refreshEvents();
+    } catch (err) {
+      console.error(err);
+      info.revert();
+      setEventsError("Impossible de déplacer l'événement.");
+    }
+  }, [refreshEvents]);
+
+  const handleEventResize = useCallback(async (info: EventResizeDoneArg) => {
+    try {
+      await updateEvent(info.event.id, {
+        start: info.event.start?.toISOString() ?? info.event.startStr,
+        end: info.event.end?.toISOString() ?? undefined,
+        allDay: Boolean(info.event.allDay),
+      });
+      refreshEvents();
+    } catch (err) {
+      console.error(err);
+      info.revert();
+      setEventsError("Impossible de redimensionner l'événement.");
+    }
+  }, [refreshEvents]);
+
+  const selectedEventRaw = selectedEvent?.extendedProps.raw as CalendarEventRaw | undefined;
 
   return (
     <>
-      {/* ========================
-			Start Page Content
-		========================= */}
       <div className="page-wrapper">
-        {/* Start Content */}
         <div className="content content-two">
-          {/* Page Header */}
           <div className="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-4">
             <div className="flex-grow-1">
               <h5 className="fw-bold">Calendrier</h5>
@@ -160,57 +354,49 @@ const Calendars = () => {
               </nav>
             </div>
             <div className="d-flex align-items-center flex-wrap row-gap-2">
-              <Link
-                to="#"
-                data-bs-toggle="modal"
-                data-bs-target="#add_event"
+              <button
+                type="button"
                 className="btn btn-primary"
+                onClick={handleNewEventClick}
               >
                 <i className="ti ti-circle-plus me-1" />
                 Nouveau
-              </Link>
+              </button>
             </div>
           </div>
-          {/* End Page Header */}
           <div className="row">
             <div className="col-lg-3">
               <div className="card">
                 <div className="card-body">
                   <h6 className="mb-3 fw-bold">Drag &amp; Drop Event</h6>
-                  <div className="border rounded px-3 py-2 mb-3">
-                    <p className="text-dark d-inline-flex align-items-center mb-0">
-                      <i className="ti ti-point-filled text-success me-1" />
-                      Holiday
-                    </p>
-                  </div>
-                  <div className="border rounded px-3 py-2 mb-3">
-                    <p className="text-dark d-inline-flex align-items-center mb-0">
-                      <i className="ti ti-point-filled text-secondary me-1" />
-                      Interview
-                    </p>
-                  </div>
-                  <div className="border rounded px-3 py-2 mb-3">
-                    <p className="text-dark d-inline-flex align-items-center mb-0">
-                      <i className="ti ti-point-filled text-danger me-1" />
-                      Meeting
-                    </p>
-                  </div>
-                  <div className="border rounded px-3 py-2 mb-3">
-                    <p className="text-dark d-inline-flex align-items-center mb-0">
-                      <i className="ti ti-point-filled text-info me-1" />
-                      Training
-                    </p>
-                  </div>
+                  {categoriesLoading ? (
+                    <div className="text-muted" style={{ minHeight: 120 }}>
+                      Chargement des catégories...
+                    </div>
+                  ) : categoriesError ? (
+                    <div className="text-danger small">{categoriesError}</div>
+                  ) : categories.length === 0 ? (
+                    <div className="text-muted small">Aucune catégorie enregistrée.</div>
+                  ) : (
+                    categories.map((category) => (
+                      <div className="border rounded px-3 py-2 mb-3" key={category.id}>
+                        <p className="text-dark d-inline-flex align-items-center mb-0">
+                          <i
+                            className="ti ti-point-filled me-1"
+                            style={{ color: category.color }}
+                          />
+                          {category.name}
+                        </p>
+                      </div>
+                    ))
+                  )}
                   <div className="form-check mb-3">
                     <input
                       type="checkbox"
                       className="form-check-input"
                       id="customCheck1"
                     />
-                    <label
-                      className="form-check-label fw-medium fs-14"
-                      htmlFor="customCheck1"
-                    >
+                    <label className="form-check-label fw-medium fs-14" htmlFor="customCheck1">
                       Remove after drop
                     </label>
                   </div>
@@ -228,23 +414,44 @@ const Calendars = () => {
             </div>
             <div className="col-lg-9">
               <div className="card mb-0">
-                <div className="card-body">
+                <div className="card-body position-relative">
+                  {eventsLoading && (
+                    <div
+                      className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+                      style={{ background: "rgba(255,255,255,0.8)", zIndex: 10 }}
+                    >
+                      <div className="spinner-border text-primary me-2" role="status">
+                        <span className="visually-hidden">Loading...</span>
+                      </div>
+                      Chargement des événements...
+                    </div>
+                  )}
+                  {eventsError && (
+                    <div className="alert alert-danger d-flex align-items-center justify-content-between">
+                      <span>{eventsError}</span>
+                      <button className="btn btn-sm btn-light" onClick={handleRetry}>
+                        Réessayer
+                      </button>
+                    </div>
+                  )}
+                  {!eventsLoading && !eventsError && events.length === 0 && (
+                    <div className="text-center text-muted mb-3">
+                      Aucun événement sur cette période.
+                    </div>
+                  )}
                   <div id="calendar">
                     <FullCalendar
-                      plugins={[
-                        dayGridPlugin,
-                        timeGridPlugin,
-                        interactionPlugin,
-                      ]}
+                      ref={calendarRef}
+                      plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
                       initialView="dayGridMonth"
-                      headerToolbar={{
-                        start: "today,prev,next",
-                        center: "title",
-                        end: "dayGridMonth,dayGridWeek,dayGridDay",
-                      }}
+                      headerToolbar={{ start: "today,prev,next", center: "title", end: "dayGridMonth,dayGridWeek,dayGridDay" }}
                       events={events}
                       eventClick={handleEventClick}
-                      ref={calendarRef}
+                      datesSet={handleDatesSet}
+                      editable
+                      selectable
+                      eventDrop={handleEventDrop}
+                      eventResize={handleEventResize}
                     />
                   </div>
                 </div>
@@ -252,32 +459,29 @@ const Calendars = () => {
             </div>
           </div>
         </div>
-        {/* End Content */}
         <Footer />
       </div>
-      {/* ========================
-			End Page Content
-		========================= */}
 
       <>
-        {/* Add New Event Start */}
         <div className="modal fade" id="add_event">
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content">
               <div className="modal-header">
-                <h6 className="mb-0">Add New Event</h6>
+                <h6 className="mb-0">
+                  {editingEventId ? "Modifier l'événement" : "Ajouter un événement"}
+                </h6>
                 <button
                   type="button"
                   className="btn-close custom-btn-close"
                   data-bs-dismiss="modal"
                   aria-label="Close"
+                  onClick={resetEventForm}
                 >
                   <i className="ti ti-x" />
                 </button>
               </div>
-              <form onSubmit={handleAddEvent}>
+              <form onSubmit={handleEventFormSubmit}>
                 <div className="modal-body">
-                  {/* start row */}
                   <div className="row">
                     <div className="col-12">
                       <div className="mb-3">
@@ -321,36 +525,32 @@ const Calendars = () => {
                           options={categoryOptions}
                           className="select"
                           value={selectedEventCategory}
-                          onChange={(value: SelectOption | null) =>
-                            setSelectedEventCategory(value)
-                          }
+                          onChange={(value: SelectOption | null) => setSelectedEventCategory(value)}
                           placeholder="Sélectionner un type"
+                          isDisabled={categoryOptions.length === 0}
                         />
                       </div>
                     </div>
                   </div>
-                  {formError && (
-                    <div className="text-danger mb-3">{formError}</div>
-                  )}
-                  {/* end row */}
+                  {formError && <div className="text-danger mb-3">{formError}</div>}
                 </div>
                 <div className="modal-footer">
                   <button
                     type="button"
                     className="btn btn-md btn-light me-2"
                     data-bs-dismiss="modal"
+                    onClick={resetEventForm}
                   >
                     Cancel
                   </button>
-                  <button type="submit" className="btn btn-md btn-primary">
-                    Add Event
+                  <button type="submit" className="btn btn-md btn-primary" disabled={isSubmitting}>
+                    {editingEventId ? "Mettre à jour" : "Add Event"}
                   </button>
                 </div>
               </form>
             </div>
           </div>
         </div>
-        {/* Add New Event End */}
         <div className="modal fade" id="add_category">
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content">
@@ -367,7 +567,6 @@ const Calendars = () => {
               </div>
               <form>
                 <div className="modal-body">
-                  {/* start row */}
                   <div className="row">
                     <div className="col-12">
                       <div className="mb-3">
@@ -390,7 +589,6 @@ const Calendars = () => {
                       </div>
                     </div>
                   </div>
-                  {/* end row */}
                 </div>
                 <div className="modal-footer">
                   <button
@@ -408,46 +606,64 @@ const Calendars = () => {
             </div>
           </div>
         </div>
-        {/* Start Event */}
         <div className="modal fade" id="event_modal">
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content">
               <div className="modal-header bg-dark modal-bg">
                 <div className="modal-title text-white">
-                  <span id="eventTitle" />
+                  <span id="eventTitle">{selectedEventRaw?.title || "Détails de l'événement"}</span>
                 </div>
                 <button
                   type="button"
                   className="btn-close custom-btn-close"
                   data-bs-dismiss="modal"
                   aria-label="Close"
+                  onClick={closeEventDetail}
                 >
                   <i className="ti ti-x" />
                 </button>
               </div>
               <div className="modal-body">
-                <p className="d-flex align-items-center fw-medium text-black mb-3">
+                <p className="d-flex align-items-center fw-medium text-white mb-3">
                   <i className="ti ti-calendar-check text-default me-2" />
-                  26 Jul,2024 to 31 Jul,2024
+                  {formatDateLine(selectedEventRaw?.start, selectedEventRaw?.end)}
                 </p>
-                <p className="d-flex align-items-center fw-medium text-black mb-3">
+                <p className="d-flex align-items-center fw-medium text-white mb-3">
                   <i className="ti ti-calendar-check text-default me-2" />
-                  11:00 AM to 12:15 PM
+                  {formatTimeLine(selectedEventRaw?.start, selectedEventRaw?.end)}
                 </p>
-                <p className="d-flex align-items-center fw-medium text-black mb-3">
+                <p className="d-flex align-items-center fw-medium text-white mb-3">
                   <i className="ti ti-map-pin-bolt text-default me-2" />
-                  Las Vegas, US
+                  {selectedEventRaw?.location || "—"}
                 </p>
-                <p className="d-flex align-items-center fw-medium text-black mb-0">
-                  <i className="ti ti-calendar-check text-default me-2" />A
-                  recurring or repeating event is simply any event that you will
-                  occur more than once on your calendar.
+                <p className="d-flex align-items-center fw-medium text-white mb-1">
+                  <i className="ti ti-user text-default me-2" />
+                  {selectedEventRaw?.owner_name || "Non renseigné"}
                 </p>
+                <p className="d-flex align-items-center fw-medium text-white mb-0">
+                  <i className="ti ti-calendar-check text-default me-2" />
+                  {selectedEventRaw?.description || "—"}
+                </p>
+              </div>
+              <div className="modal-footer">
+                <button
+                  type="button"
+                  className="btn btn-light"
+                  onClick={handleEditFromDetail}
+                >
+                  Modifier
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  onClick={handleDeleteEvent}
+                >
+                  Supprimer
+                </button>
               </div>
             </div>
           </div>
         </div>
-        {/* End Event */}
       </>
     </>
   );

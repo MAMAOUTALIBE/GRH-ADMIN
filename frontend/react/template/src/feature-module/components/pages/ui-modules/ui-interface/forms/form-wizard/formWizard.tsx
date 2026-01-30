@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 const FormWizard = () => {
   const [currentStep, setCurrentStep] = useState(1);

@@ -17,7 +17,7 @@ This repository now holds a single-page React experience in `frontend/` and a ne
 
 ## React ↔ Django Integration Points
 1. **API base path:** `config/urls.py` mounts all services under `/api/v1/`; React can consume these from `frontend/react/template/src/environment.tsx` by adjusting `base_path` (currently `/`).
-2. **Data endpoints:** Placeholder views such as `/api/v1/employees/`, `/api/v1/leaves/`, `/api/v1/absences/`, and `/api/v1/trainings/` return JSON lists that Redux/feature components can fetch and display.
+2. **Data endpoints:** Placeholder views such as `/api/v1/employees/`, `/api/v1/leaves/`, `/api/v1/absences/`, and `/api/v1/training/` return JSON lists that Redux/feature components can fetch and display.
 3. **Health check:** `/api/v1/health/` lets the frontend verify the backend is ready before driving auth/session flows.
 4. **Future work:** Build a service layer inside `frontend/react/template/src/core/` that pins the API base URL from `environment.tsx` and uses `fetch`/`axios` to interact with the Django endpoints.
 

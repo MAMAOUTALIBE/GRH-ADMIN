@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { RotateCcw } from "react-feather";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import StarRatings from "react-star-ratings";
 
 const UiRating = () => {

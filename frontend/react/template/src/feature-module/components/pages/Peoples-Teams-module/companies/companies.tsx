@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { Breadcrumb } from "../../../../../core/common/breadcrumb/breadcrumb";
 import Footer from "../../../../../core/common/footer/footer";
 import { useState } from "react";

@@ -1,5 +1,5 @@
 /* eslint-disable */
-
+// @ts-nocheck
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { resetTheme, updateTheme } from "../../redux/themeSlice";
@@ -12,7 +12,11 @@ const ThemeSettings = () => {
   useEffect(() => {
     const htmlElement: any = document.documentElement;
     Object.entries(themeSettings).forEach(([key, value]) => {
-      htmlElement.setAttribute(key, value);
+      if (key.startsWith("--")) {
+        htmlElement.style.setProperty(key, value);
+      } else {
+        htmlElement.setAttribute(key, value);
+      }
     });
   }, [themeSettings]);
 
@@ -25,6 +29,295 @@ const ThemeSettings = () => {
 
   const handleResetTheme = () => {
     dispatch(resetTheme());
+  };
+
+  const columnLabels = [
+    "Nom",
+    "Intitulé du poste",
+    "Type d’emploi",
+    "Responsable hiérarchique",
+    "Bureau",
+    "Équipe",
+    "Salaire",
+    "Statut",
+    "Action",
+  ];
+  const headerColorOptions = [
+    { id: "employeeHeaderRed", label: "Rouge", bg: "#dc2626", text: "#fff" },
+    { id: "employeeHeaderIndigo", label: "Indigo", bg: "#1f2ccb", text: "#fff" },
+    { id: "employeeHeaderTeal", label: "Teal", bg: "#46b3a0", text: "#fff" },
+    { id: "employeeHeaderGold", label: "Doré", bg: "#f2b84b", text: "#1a1200" },
+  ];
+  const currentHeaderBg =
+    themeSettings["--employee-table-header-bg"] || "#dc2626";
+  const handleHeaderColorChange = (bg: string, text: string) => {
+    handleUpdateTheme("--employee-table-header-bg", bg);
+    handleUpdateTheme("--employee-table-header-text", text);
+  };
+
+  const cardSurfaceOptions = [
+    { id: "cardSurfaceWhite", label: "White", bg: "var(--bs-white)", border: "var(--bs-border-color)" },
+    { id: "cardSurfaceBody", label: "Body", bg: "var(--bs-body-bg)", border: "var(--bs-border-color)" },
+    { id: "cardSurfaceTertiary", label: "Tertiary", bg: "var(--bs-tertiary-bg)", border: "var(--bs-border-color)" },
+  ];
+  const currentCardBg = themeSettings["--card-bg"] || "var(--bs-white)";
+  const handleCardSurfaceChange = (bg: string, border: string) => {
+    handleUpdateTheme("--card-bg", bg);
+    handleUpdateTheme("--card-border", border);
+  };
+
+  const panelOptions = [
+    { id: "panelPrimary", label: "Primaire", headerBg: "var(--bs-primary)", headerText: "var(--bs-white)" },
+    { id: "panelSuccess", label: "Succès", headerBg: "var(--bs-success)", headerText: "var(--bs-white)" },
+    { id: "panelDark", label: "Sombre", headerBg: "var(--bs-dark)", headerText: "var(--bs-white)" },
+  ];
+  const currentPanelHeaderBg = themeSettings["--panel-header-bg"] || "var(--bs-primary)";
+  const handlePanelChange = (headerBg: string, headerText: string, panelBg: string, border: string) => {
+    handleUpdateTheme("--panel-header-bg", headerBg);
+    handleUpdateTheme("--panel-header-text", headerText);
+    handleUpdateTheme("--panel-bg", panelBg);
+    handleUpdateTheme("--panel-border", border);
+  };
+
+  const headerCardSurfaceOptions = [
+    { id: "employeeHeaderSurfaceBody", label: "Surface principale", value: "var(--bs-body-bg)" },
+    { id: "employeeHeaderSurfaceWhite", label: "Surface blanche", value: "var(--bs-white)" },
+    { id: "employeeHeaderSurfaceLight", label: "Surface douce", value: "var(--bs-light)" },
+  ];
+
+  const headerCardBarOptions = [
+    { id: "employeeHeaderBarPrimary", label: "Barre primaire", bg: "var(--bs-primary)", text: "var(--bs-white)" },
+    { id: "employeeHeaderBarDark", label: "Barre sombre", bg: "var(--bs-dark)", text: "var(--bs-white)" },
+    { id: "employeeHeaderBarTeal", label: "Barre custom", bg: "var(--bs-teal)", text: "var(--bs-white)" },
+  ];
+
+  const headerCardAccentOptions = [
+    { id: "employeeHeaderAccentTeal", label: "Accent teal", value: "var(--bs-teal)" },
+    { id: "employeeHeaderAccentSuccess", label: "Accent succès", value: "var(--bs-success)" },
+    { id: "employeeHeaderAccentPrimary", label: "Accent primaire", value: "var(--bs-primary)" },
+    { id: "employeeHeaderAccentWarning", label: "Accent warning", value: "var(--bs-warning)" },
+    { id: "employeeHeaderAccentDanger", label: "Accent danger", value: "var(--bs-danger)" },
+  ];
+
+  /* ---------------- EMPLOYEE DETAILS CARDS OPTIONS ---------------- */
+
+  const currentDetailsMode = themeSettings["--details-card-mode"] || "uniform";
+  const currentDetailsAccent = themeSettings["--details-card-accent"] || "var(--bs-primary)";
+  const currentAccentInfo = themeSettings["--details-accent-info"] || "var(--bs-info)";
+  const currentAccentPosition = themeSettings["--details-accent-position"] || "var(--bs-primary)";
+  const currentAccentManager = themeSettings["--details-accent-manager"] || "var(--bs-warning)";
+  const currentAccentReport = themeSettings["--details-accent-report"] || "var(--bs-danger)";
+  const currentAccentSummary = themeSettings["--details-accent-summary"] || "var(--bs-success)";
+
+  const paletteOptions = [
+    { id: "primary", val: "var(--bs-primary)", label: "Primary" },
+    { id: "success", val: "var(--bs-success)", label: "Success" },
+    { id: "info", val: "var(--bs-info)", label: "Info" },
+    { id: "warning", val: "var(--bs-warning)", label: "Warning" },
+    { id: "danger", val: "var(--bs-danger)", label: "Danger" },
+    { id: "dark", val: "var(--bs-dark)", label: "Dark" },
+    { id: "teal", val: "var(--bs-teal)", label: "Teal" },
+    { id: "purple", val: "var(--bs-indigo)", label: "Indigo" },
+  ];
+
+  const handleDetailsModeChange = (mode: string) => {
+    handleUpdateTheme("--details-card-mode", mode);
+  };
+  const handleDetailsAccentChange = (value: string) => {
+    handleUpdateTheme("--details-card-accent", value);
+  };
+  const handleSectionAccentChange = (varName: string, value: string) => {
+    handleUpdateTheme(varName, value);
+  };
+
+  const headerCardTabVariants = [
+    {
+      id: "employeeHeaderTabsPrimary",
+      label: "Primary pills",
+      bg: "var(--bs-light)",
+      text: "var(--bs-dark)",
+      activeBg: "var(--bs-primary)",
+      activeText: "var(--bs-white)",
+    },
+    {
+      id: "employeeHeaderTabsSubtle",
+      label: "Subtle pills",
+      bg: "var(--bs-body-bg)",
+      text: "var(--bs-dark)",
+      activeBg: "var(--bs-success)",
+      activeText: "var(--bs-white)",
+    },
+  ];
+
+  const detailAccentOptions = [
+    { id: "detailAccentPrimary", label: "Accent primaire", value: "var(--bs-primary)" },
+    { id: "detailAccentSuccess", label: "Accent succès", value: "var(--bs-success)" },
+    { id: "detailAccentWarning", label: "Accent warning", value: "var(--bs-warning)" },
+    { id: "detailAccentInfo", label: "Accent info", value: "var(--bs-info)" },
+    { id: "detailAccentDanger", label: "Accent danger", value: "var(--bs-danger)" },
+  ];
+
+  const detailTabsVariants = [
+    {
+      id: "detailTabsPrimary",
+      label: "Primary pills",
+      bg: "var(--bs-tertiary-bg)",
+      text: "var(--bs-dark)",
+      activeBg: "var(--bs-primary)",
+      activeText: "var(--bs-white)",
+    },
+    {
+      id: "detailTabsSubtle",
+      label: "Subtle pills",
+      bg: "var(--bs-light)",
+      text: "var(--bs-dark)",
+      activeBg: "var(--bs-success)",
+      activeText: "var(--bs-white)",
+    },
+  ];
+
+  const detailSurfaceOptions = [
+    {
+      id: "detailSurfaceGlobal",
+      label: "Surface globale",
+      bg: "var(--card-bg)",
+      border: "var(--card-border)",
+    },
+    {
+      id: "detailSurfaceWhite",
+      label: "Surface blanche",
+      bg: "var(--bs-white)",
+      border: "var(--bs-border-color)",
+    },
+    {
+      id: "detailSurfaceLight",
+      label: "Surface douce",
+      bg: "var(--bs-light)",
+      border: "var(--bs-border-color)",
+    },
+  ];
+
+  const currentSurface = themeSettings["--employee-header-card-bg"] || "var(--bs-white)";
+  const currentBarBg = themeSettings["--employee-header-bar-bg"] || "var(--bs-primary)";
+  const currentAccent = themeSettings["--employee-header-accent"] || "var(--bs-success)";
+  const currentTabVariant = headerCardTabVariants.find(
+    (variant) =>
+      variant.bg === themeSettings["--employee-header-tabs-bg"] &&
+      variant.activeBg === themeSettings["--employee-header-tabs-active-bg"]
+  );
+
+  const currentDetailAccent = themeSettings["--details-accent"] || "var(--bs-primary)";
+  const currentDetailTabVariant = detailTabsVariants.find(
+    (variant) =>
+      variant.bg === themeSettings["--details-tabs-bg"] &&
+      variant.activeBg === themeSettings["--details-tabs-active-bg"]
+  );
+  const currentDetailSurface = detailSurfaceOptions.find(
+    (option) =>
+      option.bg === themeSettings["--details-card-bg"] &&
+      option.border === themeSettings["--details-card-border"]
+  );
+
+  const handleHeaderCardSurfaceChange = (value: string) =>
+    handleUpdateTheme("--employee-header-card-bg", value);
+
+  // V2 Header Logic
+  const currentHeaderStyleMode = themeSettings["--employee-header-style-mode"] || "both";
+  const isChipSubtle = (themeSettings["--employee-header-chip-bg"] || "").includes("var(--bs-tertiary-bg)");
+
+  const handleHeaderStyleChange = (mode: string) => {
+    handleUpdateTheme("--employee-header-style-mode", mode);
+  };
+
+  const handleHeaderChipStyleChange = (style: string) => {
+    if (style === "subtle") {
+      handleUpdateTheme("--employee-header-chip-bg", "var(--bs-tertiary-bg)");
+      handleUpdateTheme("--employee-header-chip-text", "var(--bs-body-color)");
+      handleUpdateTheme("--employee-header-chip-border", "var(--bs-border-color-translucent)");
+    } else {
+      // Tinted
+      handleUpdateTheme("--employee-header-chip-bg", "color-mix(in srgb, var(--employee-header-accent) 10%, var(--bs-card-bg))");
+      handleUpdateTheme("--employee-header-chip-text", "var(--employee-header-accent)");
+      handleUpdateTheme("--employee-header-chip-border", "color-mix(in srgb, var(--employee-header-accent) 25%, transparent)");
+    }
+  };
+
+  // Re-link accent change to also update chips if involved
+  const handleHeaderCardAccentChange = (value: string) => {
+    handleUpdateTheme("--employee-header-accent", value);
+    // If chips are tinted, we should re-apply the tint with new color? 
+    // Actually if we use var(--employee-header-accent) inside the color-mix string in CSS, it updates automatically.
+    // But if we passed literal string to handleUpdateTheme, we rely on the variable reference.
+    // The previous logic for tinted used "color-mix(..., var(--employee-header-accent)...)" string literal, 
+    // so it will dynamically react to accent change. Good.
+  };
+
+  const handleHeaderCardBarChange = (bg: string, text: string) => {
+    handleUpdateTheme("--employee-header-bar-bg", bg);
+    handleUpdateTheme("--employee-header-bar-text", text);
+  };
+
+
+
+  const handleHeaderCardTabsChange = (variant: typeof headerCardTabVariants[0]) => {
+    handleUpdateTheme("--employee-header-tabs-bg", variant.bg);
+    handleUpdateTheme("--employee-header-tabs-text", variant.text);
+    handleUpdateTheme("--employee-header-tabs-active-bg", variant.activeBg);
+    handleUpdateTheme("--employee-header-tabs-active-text", variant.activeText);
+  };
+
+  const handleDetailAccentChange = (value: string) =>
+    handleUpdateTheme("--details-accent", value);
+
+  const handleDetailTabsChange = (variant: typeof detailTabsVariants[0]) => {
+    handleUpdateTheme("--details-tabs-bg", variant.bg);
+    handleUpdateTheme("--details-tabs-text", variant.text);
+    handleUpdateTheme("--details-tabs-active-bg", variant.activeBg);
+    handleUpdateTheme("--details-tabs-active-text", variant.activeText);
+  };
+
+  const handleDetailSurfaceChange = (bg: string, border: string) => {
+    handleUpdateTheme("--details-card-bg", bg);
+    handleUpdateTheme("--details-card-border", border);
+  };
+
+  /* ---------------- NEW EMPLOYEE TABS LOGIC ---------------- */
+  const tabAccentOptions = [
+    { id: "tabAccentPrimary", label: "Primary", value: "var(--bs-primary)" },
+    { id: "tabAccentSuccess", label: "Success", value: "var(--bs-success)" },
+    { id: "tabAccentInfo", label: "Info", value: "var(--bs-info)" },
+    { id: "tabAccentWarning", label: "Warning", value: "var(--bs-warning)" },
+    { id: "tabAccentDanger", label: "Danger", value: "var(--bs-danger)" },
+    { id: "tabAccentDark", label: "Dark", value: "var(--bs-dark)" },
+  ];
+
+  const currentTabAccent = themeSettings["--details-tab-accent"] || "var(--bs-primary)";
+  const currentTabStyle = themeSettings["--details-tab-style"] || "tinted";
+  const currentTabRadius = themeSettings["--details-tab-radius"] || "16px";
+
+  const handleTabAccentChange = (val: string) => {
+    handleUpdateTheme("--details-tab-accent", val);
+    // If tinted, update bg
+    const style = themeSettings["--details-tab-style"] || "tinted";
+    if (style === "tinted" && val.startsWith("var(--bs-") && val.endsWith(")")) {
+      handleUpdateTheme("--details-tab-active-bg", val.replace(")", "-bg-subtle)"));
+    }
+  };
+
+  const handleTabStyleChange = (style: string) => {
+    handleUpdateTheme("--details-tab-style", style);
+    if (style === "subtle") {
+      handleUpdateTheme("--details-tab-active-bg", "var(--bs-white)");
+    } else {
+      const accent = themeSettings["--details-tab-accent"] || "var(--bs-primary)";
+      if (accent.startsWith("var(--bs-") && accent.endsWith(")")) {
+        handleUpdateTheme("--details-tab-active-bg", accent.replace(")", "-bg-subtle)"));
+      }
+    }
+  };
+
+  const handleTabRadiusChange = (radius: string) => {
+    handleUpdateTheme("--details-tab-radius", radius);
   };
   return (
     <>
@@ -73,7 +366,7 @@ const ThemeSettings = () => {
                   <div className="row g-3">
                     <div className="col-6">
                       <div className="form-check card-radio"
-                      onClick={() => handleUpdateTheme("data-bs-theme", "light")}
+                        onClick={() => handleUpdateTheme("data-bs-theme", "light")}
                       >
                         <input
                           className="form-check-input"
@@ -96,14 +389,14 @@ const ThemeSettings = () => {
                     </div>
                     <div className="col-6">
                       <div className="form-check card-radio"
-                       onClick={() => handleUpdateTheme("data-bs-theme", "dark")}>
+                        onClick={() => handleUpdateTheme("data-bs-theme", "dark")}>
                         <input
                           className="form-check-input"
                           type="radio"
                           name="data-bs-theme"
                           id="layout-color-dark"
                           defaultValue="dark"
-                           checked={
+                          checked={
                             themeSettings["data-bs-theme"] === "dark"
                           }
                         />
@@ -141,16 +434,16 @@ const ThemeSettings = () => {
                   <div className="theme-content">
                     <div className="row g-3">
                       <div className="col-4">
-                        <div className="theme-layout"  onClick={() => handleUpdateTheme("data-layout", "default")}>
+                        <div className="theme-layout" onClick={() => handleUpdateTheme("data-layout", "default")}>
                           <input
                             type="radio"
                             name="data-layout"
                             id="defaultLayout"
                             defaultValue="default"
                             defaultChecked
-                             checked={
-                            themeSettings["data-layout"] === "default"
-                          }
+                            checked={
+                              themeSettings["data-layout"] === "default"
+                            }
                           />
                           <label htmlFor="defaultLayout" >
                             <span className="d-block mb-2 layout-img">
@@ -168,15 +461,15 @@ const ThemeSettings = () => {
                       </div>
                       <div className="col-4">
                         <div className="theme-layout" onClick={() => handleUpdateTheme("data-layout", "mini")}
-                       >
+                        >
                           <input
                             type="radio"
                             name="data-layout"
                             id="miniLayout"
                             defaultValue="mini"
                             checked={
-                            themeSettings["data-layout"] === "mini"
-                          }
+                              themeSettings["data-layout"] === "mini"
+                            }
                           />
                           <label htmlFor="miniLayout">
                             <span className="d-block mb-2 layout-img">
@@ -199,9 +492,9 @@ const ThemeSettings = () => {
                             name="data-layout"
                             id="hoverviewLayout"
                             defaultValue="hoverview"
-                             checked={
-                            themeSettings["data-layout"] === "hoverview"
-                          }
+                            checked={
+                              themeSettings["data-layout"] === "hoverview"
+                            }
                           />
                           <label htmlFor="hoverviewLayout">
                             <span className="d-block mb-2 layout-img">
@@ -224,9 +517,9 @@ const ThemeSettings = () => {
                             name="data-layout"
                             id="hiddenLayout"
                             defaultValue="hidden"
-                             checked={
-                            themeSettings["data-layout"] === "hidden"
-                          }
+                            checked={
+                              themeSettings["data-layout"] === "hidden"
+                            }
                           />
                           <label htmlFor="hiddenLayout">
                             <span className="d-block mb-2 layout-img">
@@ -250,8 +543,8 @@ const ThemeSettings = () => {
                             id="full-widthLayout"
                             defaultValue="full-width"
                             checked={
-                            themeSettings["data-layout"] === "full-width"
-                          }
+                              themeSettings["data-layout"] === "full-width"
+                            }
                           />
                           <label htmlFor="full-widthLayout">
                             <span className="d-block mb-2 layout-img">
@@ -318,7 +611,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="sidebar2Sidebar"
                           defaultValue="sidebar2"
-                           checked={
+                          checked={
                             themeSettings["data-sidebar"] === "sidebar2"
                           }
                         />
@@ -375,7 +668,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="sidebar5Sidebar"
                           defaultValue="sidebar5"
-                           checked={
+                          checked={
                             themeSettings["data-sidebar"] === "sidebar5"
                           }
                         />
@@ -394,7 +687,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="sidebar6Sidebar"
                           defaultValue="sidebar6"
-                           checked={
+                          checked={
                             themeSettings["data-sidebar"] === "sidebar6"
                           }
                         />
@@ -413,7 +706,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="sidebar7Sidebar"
                           defaultValue="sidebar7"
-                           checked={
+                          checked={
                             themeSettings["data-sidebar"] === "sidebar7"
                           }
                         />
@@ -432,7 +725,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="sidebar8Sidebar"
                           defaultValue="sidebar8"
-                           checked={
+                          checked={
                             themeSettings["data-sidebar"] === "sidebar8"
                           }
                         />
@@ -454,7 +747,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="gradientsidebar1Sidebar"
                           defaultValue="gradientsidebar1"
-                            checked={
+                          checked={
                             themeSettings["data-sidebar"] === "gradientsidebar1"
                           }
                         />
@@ -505,13 +798,13 @@ const ThemeSettings = () => {
                           </span>
                         </label>
                       </div>
-                      <div className="theme-colorselect m-1 me-2"  onClick={() => handleUpdateTheme("data-sidebar", "gradientsidebar4")}>
+                      <div className="theme-colorselect m-1 me-2" onClick={() => handleUpdateTheme("data-sidebar", "gradientsidebar4")}>
                         <input
                           type="radio"
                           name="data-sidebar"
                           id="gradientsidebar4Sidebar"
                           defaultValue="gradientsidebar4"
-                            checked={
+                          checked={
                             themeSettings["data-sidebar"] === "gradientsidebar4"
                           }
                         />
@@ -530,7 +823,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="gradientsidebar5Sidebar"
                           defaultValue="gradientsidebar5"
-                             checked={
+                          checked={
                             themeSettings["data-sidebar"] === "gradientsidebar5"
                           }
                         />
@@ -549,7 +842,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="gradientsidebar6Sidebar"
                           defaultValue="gradientsidebar6"
-                           checked={
+                          checked={
                             themeSettings["data-sidebar"] === "gradientsidebar6"
                           }
                         />
@@ -568,7 +861,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="gradientsidebar7Sidebar"
                           defaultValue="gradientsidebar7"
-                           checked={
+                          checked={
                             themeSettings["data-sidebar"] === "gradientsidebar7"
                           }
                         />
@@ -587,7 +880,7 @@ const ThemeSettings = () => {
                           name="data-sidebar"
                           id="gradientsidebar8Sidebar"
                           defaultValue="gradientsidebar8"
-                           checked={
+                          checked={
                             themeSettings["data-sidebar"] === "gradientsidebar8"
                           }
                         />
@@ -625,7 +918,7 @@ const ThemeSettings = () => {
                   <div className="theme-content">
                     <h6 className="fs-14 fw-medium mb-2">Solid Colors</h6>
                     <div className="d-flex align-items-center flex-wrap topbar-background mb-1">
-                      <div className="theme-colorselect mb-3 me-3"  onClick={() => handleUpdateTheme("data-topbar", "white")}>
+                      <div className="theme-colorselect mb-3 me-3" onClick={() => handleUpdateTheme("data-topbar", "white")}>
                         <input
                           type="radio"
                           name="data-topbar"
@@ -664,7 +957,7 @@ const ThemeSettings = () => {
                           name="data-topbar"
                           id="topbar2Topbar"
                           defaultValue="topbar2"
-                           checked={
+                          checked={
                             themeSettings["data-topbar"] === "topbar2"
                           }
                         />
@@ -680,7 +973,7 @@ const ThemeSettings = () => {
                           name="data-topbar"
                           id="topbar3Topbar"
                           defaultValue="topbar3"
-                           checked={
+                          checked={
                             themeSettings["data-topbar"] === "topbar3"
                           }
                         />
@@ -696,7 +989,7 @@ const ThemeSettings = () => {
                           name="data-topbar"
                           id="topbar4Topbar"
                           defaultValue="topbar4"
-                           checked={
+                          checked={
                             themeSettings["data-topbar"] === "topbar4"
                           }
                         />
@@ -712,7 +1005,7 @@ const ThemeSettings = () => {
                           name="data-topbar"
                           id="topbar5Topbar"
                           defaultValue="topbar5"
-                           checked={
+                          checked={
                             themeSettings["data-topbar"] === "topbar5"
                           }
                         />
@@ -728,7 +1021,7 @@ const ThemeSettings = () => {
                           name="data-topbar"
                           id="topbar6Topbar"
                           defaultValue="topbar6"
-                           checked={
+                          checked={
                             themeSettings["data-topbar"] === "topbar6"
                           }
                         />
@@ -763,7 +1056,7 @@ const ThemeSettings = () => {
                           name="data-topbar"
                           id="gradienttopbar1Topbar"
                           defaultValue="gradienttopbar1"
-                           checked={
+                          checked={
                             themeSettings["data-topbar"] === "gradienttopbar1"
                           }
                         />
@@ -801,7 +1094,7 @@ const ThemeSettings = () => {
                           name="data-topbar"
                           id="gradienttopbar3Topbar"
                           defaultValue="gradienttopbar3"
-                           checked={
+                          checked={
                             themeSettings["data-topbar"] === "gradienttopbar3"
                           }
                         />
@@ -839,7 +1132,7 @@ const ThemeSettings = () => {
                           name="data-topbar"
                           id="gradienttopbar5Topbar"
                           defaultValue="gradienttopbar5"
-                           checked={
+                          checked={
                             themeSettings["data-topbar"] === "gradienttopbar5"
                           }
                         />
@@ -896,7 +1189,7 @@ const ThemeSettings = () => {
                           name="data-topbar"
                           id="gradienttopbar8Topbar"
                           defaultValue="gradienttopbar8"
-                           checked={
+                          checked={
                             themeSettings["data-topbar"] === "gradienttopbar8"
                           }
                         />
@@ -940,7 +1233,7 @@ const ThemeSettings = () => {
                           id="primaryColor"
                           defaultValue="primary"
                           defaultChecked
-                           checked={
+                          checked={
                             themeSettings["data-color"] === "primary"
                           }
                         />
@@ -952,7 +1245,7 @@ const ThemeSettings = () => {
                           name="data-color"
                           id="secondaryColor"
                           defaultValue="secondary"
-                           checked={
+                          checked={
                             themeSettings["data-color"] === "secondary"
                           }
                         />
@@ -967,7 +1260,7 @@ const ThemeSettings = () => {
                           name="data-color"
                           id="orangeColor"
                           defaultValue="orange"
-                           checked={
+                          checked={
                             themeSettings["data-color"] === "orange"
                           }
                         />
@@ -979,7 +1272,7 @@ const ThemeSettings = () => {
                           name="data-color"
                           id="tealColor"
                           defaultValue="teal"
-                           checked={
+                          checked={
                             themeSettings["data-color"] === "teal"
                           }
                         />
@@ -1000,7 +1293,7 @@ const ThemeSettings = () => {
                           name="data-color"
                           id="indigoColor"
                           defaultValue="indigo"
-                           checked={
+                          checked={
                             themeSettings["data-color"] === "indigo"
                           }
                         />
@@ -1012,7 +1305,7 @@ const ThemeSettings = () => {
                           name="data-color"
                           id="infoColor"
                           defaultValue="info"
-                           checked={
+                          checked={
                             themeSettings["data-color"] === "info"
                           }
                         />
@@ -1024,20 +1317,20 @@ const ThemeSettings = () => {
               </div>
             </div>
           </div>
-        </div>
-        <div className="d-flex align-items-center gap-2 px-3 py-2 offcanvas-header border-top">
-          <button
-            type="button"
-            className="btn w-50 btn-light"
-            id="reset-layout"
-            onClick={handleResetTheme}
-          >
-            <i className="ti ti-restore me-1" />
-            Reset
-          </button>
-          <button type="button" className="btn w-50 btn-primary">
-            Buy Product
-          </button>
+          <div className="d-flex align-items-center gap-2 px-3 py-2 offcanvas-header border-top">
+            <button
+              type="button"
+              className="btn w-50 btn-light"
+              id="reset-layout"
+              onClick={handleResetTheme}
+            >
+              <i className="ti ti-restore me-1" />
+              Reset
+            </button>
+            <button type="button" className="btn w-50 btn-primary">
+              Buy Product
+            </button>
+          </div>
         </div>
       </div>
     </>

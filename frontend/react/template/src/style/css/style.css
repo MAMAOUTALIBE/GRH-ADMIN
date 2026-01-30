@@ -11,6 +11,7 @@ Author URL: https://themeforest.net/user/dreamstechnologies
 ============================*/
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 :root {
+  --left-accent-width: 10px; /* NEW: Global control for left accent border width */
   --pr-sidenav-width: 252px;
   --pr-sidenav-width-md: 160px;
   --pr-sidenav-width-sm: 70px;
@@ -26054,3 +26055,23 @@ img {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+/* ==========================================================================
+   GLOBAL LEFT ACCENT BORDER ENHANCEMENTS
+   ========================================================================== */
+
+/* Table Rows - Ant Design & Bootstrap variants */
+.ant-table-tbody > tr.row-accent > td:first-child,
+.table tbody tr.row-accent > td:first-child,
+tr.row-accent > td:first-child {
+  border-left-width: var(--left-accent-width) !important;
+  /* Adjust padding to prevent text collision given the thicker border */
+  padding-left: calc(14px + (var(--left-accent-width) - 6px)) !important; 
+}
+
+/* Generic Left Accent Classes (if used in other components) */
+.border-left-accent,
+.card-border-left-accent {
+  border-left-width: var(--left-accent-width) !important;
+}
+

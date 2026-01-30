@@ -8,7 +8,7 @@ const Footer = () => {
         <p className="text-dark mb-0">
           2025 ©
           <Link to="#" className="link-primary">
-            Dleo HR
+            PRIMATURE
           </Link>
           , All Rights Reserved
         </p>
@@ -20,7 +20,7 @@ const Footer = () => {
             className="link-primary"
           >
             {" "}
-            Dreams Technologies
+            PRIMATURE
           </Link>
         </p>
       </div>

@@ -1,10 +1,11 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import Footer from "../../../../../core/common/footer/footer";
 // import { EmployeesListData } from "../../../../../core/json/employeesListData";
 import { all_routes } from "../../../../routes/all_routes";
-import ImageWithBasePath from "../../../../../core/imageWithBasePath";
+// import ImageWithBasePath from "../../../../../core/imageWithBasePath";
+import EmployeeAvatar from "../../../../../core/common/employee-avatar";
 import { useMemo, useState, useEffect } from "react";
-import SearchInput from "../../../../../core/common/dataTable/dataTableSearch";
+import EmployeesHeaderCard from "./EmployeesHeaderCard";
 import Datatable from "../../../../../core/common/dataTable";
 import {
   listEmployees,
@@ -110,6 +111,22 @@ const Employees = () => {
     });
   }, [displayedEmployees]);
 
+  const accentClasses = [
+    "row-accent-primary",
+    "row-accent-success",
+    "row-accent-warning",
+    "row-accent-danger",
+    "row-accent-info",
+  ];
+
+  const getRowClassName = (_record: any, index?: number) => {
+    const normalizedIndex = typeof index === "number" ? index : 0;
+    const accentClass = accentClasses[
+      normalizedIndex % accentClasses.length
+    ];
+    return `row-accent ${accentClass}`;
+  };
+
   // const cleanStatusText = (statut: string) =>
   //   STATUS_LABELS[statut] ?? statut ?? "—";
 
@@ -161,9 +178,14 @@ const Employees = () => {
         <div className="d-flex align-items-center">
           <Link
             to={`${all_routes.employeeDetails}?id=${render.key}`}
-            className="avatar avatar-sm avatar-rounded"
           >
-            <ImageWithBasePath src={render.Photo} alt="Employee" />
+            <EmployeeAvatar
+              photoUrl={render.raw.photo}
+              name={render.Name}
+              width={34}
+              height={34}
+              className="avatar-sm avatar-rounded"
+            />
           </Link>
           <div className="ms-2">
             <h6 className="fs-14 mb-0">
@@ -273,55 +295,13 @@ const Employees = () => {
       <div className="page-wrapper">
         {/* Start Content */}
         <div className="content">
-          {/* Page Header */}
-          <div className="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3">
-            <div className="flex-grow-1">
-              <h5 className="fw-bold">{t("employees.title")}</h5>
-              <nav aria-label="breadcrumb">
-                <ol className="breadcrumb breadcrumb-divide p-0 mb-0">
-                  <li className="breadcrumb-item d-flex align-items-center">
-                    <Link to={all_routes.dashboard}>
-                      <i className="ti ti-home me-1" />
-                      {t("common.home")}
-                    </Link>
-                  </li>
-                  <li className="breadcrumb-item active" aria-current="page">
-                    {t("common.employees")}
-                  </li>
-                </ol>
-              </nav>
-            </div>
-            <div>
-              <a href="http://127.0.0.1:8000/admin/employees/employee/add/" target="_blank" className="btn btn-primary" rel="noreferrer">
-                <i className="ti ti-circle-plus me-1" />
-                {t("employees.newEmployee")}
-              </a>
-            </div>
-          </div>
-          {/* End Page Header */}
-          <div className="d-flex align-items-center mb-3">
-            <Link
-              to={all_routes.employees}
-              className="btn btn-sm btn-dark fs-14 me-2"
-            >
-              {t("employees.toolbar.tabs.list")}
-            </Link>
-            <Link
-              to={all_routes.employeesTeam}
-              className="btn btn-sm btn-light border fs-14 me-2"
-            >
-              {t("employees.toolbar.tabs.team")}
-            </Link>
-            <Link
-              to={all_routes.employeesOffice}
-              className="btn btn-sm btn-light border fs-14"
-            >
-              {t("employees.toolbar.tabs.offices")}
-            </Link>
-          </div>
+          <EmployeesHeaderCard
+            searchText={searchText}
+            onSearch={handleSearch}
+            employeeCount={displayedEmployees.length}
+          />
           <div className="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-3">
             <div className="d-flex flex-wrap gap-2 align-items-center">
-              <SearchInput value={searchText} onChange={handleSearch} />
               <select
                 className="form-select form-select-sm"
                 value={statusFilter}
@@ -565,6 +545,7 @@ const Employees = () => {
               dataSource={data}
               Selection={false}
               searchText={searchText}
+              rowClassName={getRowClassName}
             />
           </div>
         </div>

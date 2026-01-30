@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "../../../../../../style/icon/remix/fonts/remixicon.css"
 
 const IconRemix = () => {

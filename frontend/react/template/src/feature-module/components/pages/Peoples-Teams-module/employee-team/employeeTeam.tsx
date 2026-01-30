@@ -1,8 +1,9 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { all_routes } from "../../../../routes/all_routes";
 import { useEffect, useState } from "react";
 import Datatable from "../../../../../core/common/dataTable";
-import ImageWithBasePath from "../../../../../core/imageWithBasePath";
+// import ImageWithBasePath from "../../../../../core/imageWithBasePath";
+import EmployeeAvatar from "../../../../../core/common/employee-avatar";
 import Modal from "./modal/modal";
 // import { useTranslation } from "react-i18next";
 import {
@@ -106,20 +107,16 @@ const EmployeeTeam = () => {
       dataIndex: "members",
       render: (members: any[], record: any) => (
         <div className="avatar-list-stacked">
-          {members && members.slice(0, 4).map((member: any) => {
-            const photoUrl = member.photo ? member.photo.replace(/^\/+/, "") : null;
-            return (
-              <span key={member.id} className="avatar avatar-sm avatar-rounded" title={member.full_name}>
-                {photoUrl ? (
-                  <ImageWithBasePath src={photoUrl} className="rounded-circle" alt="img" width={30} height={30} />
-                ) : (
-                  <span className="avatar-title rounded-circle bg-primary fs-10">
-                    {(member.first_name?.[0] || "") + (member.last_name?.[0] || "")}
-                  </span>
-                )}
-              </span>
-            )
-          })}
+          {members && members.slice(0, 4).map((member: any) => (
+            <EmployeeAvatar
+              key={member.id}
+              photoUrl={member.photo}
+              name={member.full_name}
+              width={30}
+              height={30}
+              className="avatar-sm avatar-rounded"
+            />
+          ))}
           {(record.members_count || 0) > 4 && (
             <Link
               className="avatar avatar-sm bg-dark fs-14 text-white avatar-rounded"

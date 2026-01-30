@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { all_routes } from "../../../../routes/all_routes";
 import { accountRolesdata } from "../../../../../core/json/accountRolesdata";
 import CommonSelect from "../../../../../core/common/common-select/commonSelect";
@@ -247,7 +247,7 @@ const ManageList = () => {
           <p className="text-dark mb-0">
             2025 ©{" "}
             <Link to="#" className="link-primary">
-              Dleo HR
+              PRIMATURE
             </Link>
             , All Rights Reserved
           </p>
@@ -258,7 +258,7 @@ const ManageList = () => {
               target="_blank"
               className="link-primary"
             >
-              Dreams Technologies
+              PRIMATURE
             </Link>
           </p>
         </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import SearchInput from "../../../../../../core/common/dataTable/dataTableSearch";
 import Datatable from "../../../../../../core/common/dataTable";
 import { DataTablesData } from "../../../../../../core/json/dataTablesData";

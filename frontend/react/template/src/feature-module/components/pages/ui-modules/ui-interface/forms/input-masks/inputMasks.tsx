@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { IMaskInput } from "react-imask";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 const FormMask = () => {
   const [formData, setFormData] = useState({
     phone: "",

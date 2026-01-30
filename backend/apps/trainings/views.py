@@ -173,6 +173,20 @@ class TrainingCertificateViewSet(TrainingBaseViewSet):
         return queryset
 
 
+@api_view(["GET"])
+@permission_classes([permissions.AllowAny])
+def training_statuses(request):
+    data = [{"value": value, "label": label} for value, label in Training.STATUS_CHOICES]
+    return Response(data, status=status.HTTP_200_OK)
+
+
+@api_view(["GET"])
+@permission_classes([permissions.AllowAny])
+def training_modes(request):
+    data = [{"value": value, "label": label} for value, label in Training.MODE_CHOICES]
+    return Response(data, status=status.HTTP_200_OK)
+
+
 def _resolve_period_bounds(period: str):
     today = timezone.localdate()
     if period == "year":

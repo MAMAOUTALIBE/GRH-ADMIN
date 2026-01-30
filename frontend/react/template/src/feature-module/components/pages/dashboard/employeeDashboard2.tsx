@@ -1,21 +1,120 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { all_routes } from "../../../routes/all_routes";
-import { Category } from "../../../../core/common/selectOption";
-import CommonSelect from "../../../../core/common/common-select/commonSelect";
-import ImageWithBasePath from "../../../../core/imageWithBasePath";
-import TotalEmployeeChart from "../../../../core/common/chart/totalEmployeeChart";
-import TotalSalaryChart from "../../../../core/common/chart/totalSalaryChart";
+import DashboardKpiCard from "./employeeDashboard2/components/DashboardKpiCard";
+import EmployeesDonutChart from "./employeeDashboard2/components/EmployeesDonutChart";
+import SalaryByUnitBarChart from "./employeeDashboard2/components/SalaryByUnitBarChart";
+import TeamLeadsCard from "./employeeDashboard2/components/TeamLeadsCard";
+import RecentActivitiesCard from "./employeeDashboard2/components/RecentActivitiesCard";
+import UpcomingLeavesCard from "./employeeDashboard2/components/UpcomingLeavesCard";
+import type { DashboardPayload } from "./employeeDashboard2/components/types";
+import { fetchDashboardData, type DashboardRole } from "../../../../core/services/dashboard.service";
+
+const numberFormatter = new Intl.NumberFormat("fr-FR");
+const currencyFormatter = new Intl.NumberFormat("fr-FR", {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 0,
+});
+
+const formatCountValue = (value?: number | null) =>
+  typeof value === "number" ? numberFormatter.format(value) : null;
+
+const formatCurrencyValue = (value?: number | null) =>
+  typeof value === "number" ? currencyFormatter.format(value) : null;
 
 const EmployeeDashboard2 = () => {
+  const [role, setRole] = useState<DashboardRole>("admin");
+  const [dashboardData, setDashboardData] = useState<DashboardPayload | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const mountedRef = useRef(true);
+  const navigate = useNavigate();
+
+  const loadDashboard = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const payload = (await fetchDashboardData(role)) as DashboardPayload;
+      if (!mountedRef.current) {
+        return;
+      }
+      setDashboardData(payload ?? null);
+    } catch (fetchError) {
+      if (!mountedRef.current) {
+        return;
+      }
+      setDashboardData(null);
+      const message =
+        fetchError instanceof Error
+          ? fetchError.message
+          : "Impossible de charger les données du tableau de bord.";
+      setError(message);
+    } finally {
+      if (mountedRef.current) {
+        setLoading(false);
+      }
+    }
+  }, [role, mountedRef]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    loadDashboard();
+  }, [loadDashboard]);
+
+  const kpiCards = useMemo(() => {
+    const kpis = dashboardData?.kpis;
+    return [
+      {
+        title: "Employees",
+        value: formatCountValue(kpis?.employeesCount),
+        variant: "bg-teal",
+        icon: <i className="ti ti-users fs-3" />,
+      },
+      {
+        title: "Companies",
+        value: formatCountValue(kpis?.companiesCount),
+        variant: "bg-primary",
+        icon: <i className="ti ti-building fs-3" />,
+      },
+      {
+        title: "Leaves",
+        value: formatCountValue(kpis?.leavesCount),
+        variant: "bg-orange",
+        icon: <i className="ti ti-plant fs-3" />,
+      },
+      {
+        title: "Salary",
+        value: formatCurrencyValue(kpis?.salaryTotal),
+        variant: "bg-success",
+        icon: <i className="ti ti-wallet fs-3" />,
+      },
+    ];
+  }, [dashboardData]);
+
+  const handleRoleChange = (nextRole: DashboardRole) => {
+    if (nextRole === role) {
+      return;
+    }
+    setRole(nextRole);
+  };
+
+  const handleTeamManage = () => navigate(all_routes.manageTeamLead);
+  const handleLeaveManage = () => navigate(all_routes.leaves);
+
   return (
     <>
       {/* ========================
-			Start Page Content
-		========================= */}
+          Start Page Content
+        ========================= */}
       <div className="page-wrapper">
-        {/* Start Content */}
         <div className="content pb-0">
-          {/* Page Header */}
           <div>
             <nav aria-label="breadcrumb">
               <ol className="breadcrumb breadcrumb-divide p-0">
@@ -31,106 +130,50 @@ const EmployeeDashboard2 = () => {
               </ol>
             </nav>
           </div>
-          {/* End Page Header */}
-          <div className="d-flex align-items-center mb-3 pb-1">
-            <Link
-              to={all_routes.dashboard2}
-              className="btn btn-outline-white fs-14 bg-light me-2"
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-1">
+            <div className="btn-group" role="group">
+              <button
+                type="button"
+                className={`btn btn-sm ${role === "admin" ? "btn-dark" : "btn-outline-white bg-light"
+                  }`}
+                onClick={() => handleRoleChange("admin")}
+              >
+                Admin Dashboard
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${role === "employee" ? "btn-dark" : "btn-outline-white bg-light"
+                  }`}
+                onClick={() => handleRoleChange("employee")}
+              >
+                Employee Dashboard
+              </button>
+            </div>
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-secondary"
+              disabled={loading}
+              onClick={loadDashboard}
             >
-              Admin Dashboard
-            </Link>
-            <Link
-              to={all_routes.employeeDashboard2}
-              className="btn btn-dark fs-14 bg"
-            >
-              Employee Dashboard
-            </Link>
+              {loading ? "Chargement..." : "Actualiser"}
+            </button>
           </div>
-          {/* start row */}
+          {error && (
+            <div className="alert alert-danger py-2 px-3 my-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div className="d-flex align-items-center gap-2">
+                <i className="ti ti-alert-circle" />
+                <span className="mb-0">{error}</span>
+              </div>
+              <button type="button" className="btn btn-sm btn-light" onClick={loadDashboard}>
+                Réessayer
+              </button>
+            </div>
+          )}
           <div className="row">
-            <div className="col-lg-3 col-sm-6">
-              <div className="card bg-teal border-0">
-                <div className="card-body d-flex align-items-center justify-content-between">
-                  <div>
-                    <p className="mb-1 text-white">Employees</p>
-                    <h4 className="fw-bold text-white mb-0">700</h4>
-                  </div>
-                  <div className="avatar avtar-lg bg-white">
-                    <ImageWithBasePath
-                      src="assets/img/icons/dashboard-icon-01.svg"
-                      className="w-auto h-auto"
-                      alt="Icon"
-                    />
-                  </div>
-                </div>{" "}
-                {/* end card body */}
-              </div>{" "}
-              {/* end card */}
-            </div>{" "}
-            {/* end col */}
-            <div className="col-lg-3 col-sm-6">
-              <div className="card bg-primary border-0">
-                <div className="card-body d-flex align-items-center justify-content-between">
-                  <div>
-                    <p className="mb-1 text-white">Companies</p>
-                    <h4 className="fw-bold text-white mb-0">30</h4>
-                  </div>
-                  <div className="avatar avtar-lg bg-white">
-                    <ImageWithBasePath
-                      src="assets/img/icons/dashboard-icon-02.svg"
-                      className="w-auto h-auto"
-                      alt="Icon"
-                    />
-                  </div>
-                </div>{" "}
-                {/* end card body */}
-              </div>{" "}
-              {/* end card */}
-            </div>{" "}
-            {/* end col */}
-            <div className="col-lg-3 col-sm-6">
-              <div className="card bg-orange border-0">
-                <div className="card-body d-flex align-items-center justify-content-between">
-                  <div>
-                    <p className="mb-1 text-white">Leaves</p>
-                    <h4 className="fw-bold text-white mb-0">9</h4>
-                  </div>
-                  <div className="avatar avtar-lg bg-white">
-                    <ImageWithBasePath
-                      src="assets/img/icons/dashboard-icon-03.svg"
-                      className="w-auto h-auto"
-                      alt="Icon"
-                    />
-                  </div>
-                </div>{" "}
-                {/* end card body */}
-              </div>{" "}
-              {/* end card */}
-            </div>{" "}
-            {/* end col */}
-            <div className="col-lg-3 col-sm-6">
-              <div className="card bg-success border-0">
-                <div className="card-body d-flex align-items-center justify-content-between">
-                  <div>
-                    <p className="mb-1 text-white">Salary</p>
-                    <h4 className="fw-bold text-white mb-0">$5.8M</h4>
-                  </div>
-                  <div className="avatar avtar-lg bg-white">
-                    <ImageWithBasePath
-                      src="assets/img/icons/dashboard-icon-04.svg"
-                      className="w-auto h-auto"
-                      alt="Icon"
-                    />
-                  </div>
-                </div>{" "}
-                {/* end card body */}
-              </div>{" "}
-              {/* end card */}
-            </div>{" "}
-            {/* end col */}
+            {kpiCards.map((card) => (
+              <DashboardKpiCard key={card.title} {...card} loading={loading} />
+            ))}
           </div>
-          {/* end row */}
-          {/* start row */}
           <div className="row">
             <div className="col-lg-6">
               <div className="card shadow">
@@ -138,620 +181,67 @@ const EmployeeDashboard2 = () => {
                   <h6 className="fw-bold mb-0">Total Employees</h6>
                 </div>
                 <div className="card-body">
-                  <div id="total-employee-chart">
-                    <TotalEmployeeChart />
-                  </div>
-                </div>{" "}
-                {/* end card body */}
-              </div>{" "}
-              {/* end card */}
-            </div>{" "}
-            {/* end col */}
+                  <EmployeesDonutChart data={dashboardData?.employeesByDepartment} loading={loading} />
+                </div>
+              </div>
+            </div>
             <div className="col-lg-6">
               <div className="card shadow">
                 <div className="card-header">
                   <h6 className="fw-bold mb-0">Total Salary By Unit</h6>
                 </div>
                 <div className="card-body">
-                  <div id="salary-chart">
-                    <TotalSalaryChart />
-                  </div>
-                </div>{" "}
-                {/* end card body */}
-              </div>{" "}
-              {/* end card */}
-            </div>{" "}
-            {/* end col */}
+                  <SalaryByUnitBarChart data={dashboardData?.salaryByUnitMonthly} loading={loading} />
+                </div>
+              </div>
+            </div>
           </div>
-          {/* end row */}
-          {/* start row */}
           <div className="row">
             <div className="col-xl-4 d-flex">
-              <div className="card shadow flex-fill">
-                <div className="card-header d-flex align-items-center justify-content-between">
-                  <h6 className="fw-bold mb-0">Upcoming Leaves</h6>
-                  <Link
-                    to={all_routes.leaves}
-                    className="btn btn-sm btn-outline-white"
-                  >
-                    Manage Leave
-                  </Link>
-                </div>
-                <div className="card-body">
-                  <div className="table-responsive">
-                    <table className="table table-nowrap border">
-                      <thead>
-                        <tr>
-                          <th>Date</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>
-                            <div className="d-flex align-items-center">
-                              <span className="avatar avatar-sm rounded-circle bg-success me-2">
-                                <i className="ti ti-calendar fs-16" />
-                              </span>
-                              <p className="mb-0">17 Apr 2025</p>
-                            </div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="d-flex align-items-center">
-                              <span className="avatar avatar-sm rounded-circle bg-success me-2">
-                                <i className="ti ti-calendar fs-16" />
-                              </span>
-                              <p className="mb-0">20 Apr 2025</p>
-                            </div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="d-flex align-items-center">
-                              <span className="avatar avatar-sm rounded-circle bg-success me-2">
-                                <i className="ti ti-calendar fs-16" />
-                              </span>
-                              <p className="mb-0">22 Apr 2025</p>
-                            </div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="d-flex align-items-center">
-                              <span className="avatar avatar-sm rounded-circle bg-success me-2">
-                                <i className="ti ti-calendar fs-16" />
-                              </span>
-                              <p className="mb-0">28 Apr 2025</p>
-                            </div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="d-flex align-items-center">
-                              <span className="avatar avatar-sm rounded-circle bg-success me-2">
-                                <i className="ti ti-calendar fs-16" />
-                              </span>
-                              <p className="mb-0">30 Apr 2025</p>
-                            </div>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>{" "}
-                {/* end card body */}
-              </div>{" "}
-              {/* end card */}
-            </div>{" "}
-            {/* end col */}
+              <TeamLeadsCard
+                items={dashboardData?.teamLeads}
+                loading={loading}
+                onManage={handleTeamManage}
+              />
+            </div>
             <div className="col-xl-4 d-flex">
-              <div className="card shadow flex-fill">
-                <div className="card-header d-flex align-items-center justify-content-between">
-                  <h6 className="fw-bold mb-0">Recent Activities</h6>
-                  <Link
-                    to="#"
-                    className="btn btn-sm btn-icon btn-outline-white border-0"
-                  >
-                    <i className="ti ti-refresh" />
-                  </Link>
-                </div>
-                <div className="card-body">
-                  <div className="d-flex align-items-center justify-content-between mb-3">
-                    <div className="d-flex align-items-center">
-                      <Link
-                        to={all_routes.employeeDetails}
-                        className="avatar avatar-sm avatar-rounded flex-shrink-0"
-                      >
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-01.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                      <div className="ms-2">
-                        <h6 className="fs-14 mb-1">
-                          <Link to={all_routes.employeeDetails}>
-                            John Carter
-                          </Link>
-                        </h6>
-                        <p className="fs-13 mb-0 text-truncate">
-                          Added New Project HRMS Dashboard
-                        </p>
-                      </div>
-                    </div>
-                    <span className="badge badge-soft-primary">
-                      <i className="ti ti-clock-hour-3 me-1" />
-                      06:20 PM
-                    </span>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between mb-3">
-                    <div className="d-flex align-items-center">
-                      <Link
-                        to={all_routes.employeeDetails}
-                        className="avatar avatar-sm avatar-rounded flex-shrink-0"
-                      >
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-02.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                      <div className="ms-2">
-                        <h6 className="fs-14 mb-1">
-                          <Link to={all_routes.employeeDetails}>
-                            Sophia White
-                          </Link>
-                        </h6>
-                        <p className="fs-13 mb-0 text-truncate">
-                          Commented on Uploaded Document
-                        </p>
-                      </div>
-                    </div>
-                    <span className="badge badge-soft-primary">
-                      <i className="ti ti-clock-hour-3 me-1" />
-                      04:00 PM
-                    </span>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between mb-3">
-                    <div className="d-flex align-items-center">
-                      <Link
-                        to={all_routes.employeeDetails}
-                        className="avatar avatar-sm avatar-rounded flex-shrink-0"
-                      >
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-03.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                      <div className="ms-2">
-                        <h6 className="fs-14 mb-1">
-                          <Link to={all_routes.employeeDetails}>
-                            Michael Johnson
-                          </Link>
-                        </h6>
-                        <p className="fs-13 mb-0 text-truncate">
-                          Approved Task Projects
-                        </p>
-                      </div>
-                    </div>
-                    <span className="badge badge-soft-primary">
-                      <i className="ti ti-clock-hour-3 me-1" />
-                      02:30 PM
-                    </span>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between mb-3">
-                    <div className="d-flex align-items-center">
-                      <Link
-                        to={all_routes.employeeDetails}
-                        className="avatar avatar-sm avatar-rounded flex-shrink-0"
-                      >
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-04.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                      <div className="ms-2">
-                        <h6 className="fs-14 mb-1">
-                          <Link to={all_routes.employeeDetails}>
-                            Emily Clark
-                          </Link>
-                        </h6>
-                        <p className="fs-13 mb-0 text-truncate">
-                          Requesting Access to Module Tickets
-                        </p>
-                      </div>
-                    </div>
-                    <span className="badge badge-soft-primary">
-                      <i className="ti ti-clock-hour-3 me-1" />
-                      12:10 PM
-                    </span>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between mb-3">
-                    <div className="d-flex align-items-center">
-                      <Link
-                        to={all_routes.employeeDetails}
-                        className="avatar avatar-sm avatar-rounded flex-shrink-0"
-                      >
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-05.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                      <div className="ms-2">
-                        <h6 className="fs-14 mb-1">
-                          <Link to={all_routes.employeeDetails}>
-                            David Anderson
-                          </Link>
-                        </h6>
-                        <p className="fs-13 mb-0 text-truncate">
-                          Downloaded App Reports
-                        </p>
-                      </div>
-                    </div>
-                    <span className="badge badge-soft-primary">
-                      <i className="ti ti-clock-hour-3 me-1" />
-                      10:40 AM
-                    </span>
-                  </div>
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div className="d-flex align-items-center">
-                      <Link
-                        to={all_routes.employeeDetails}
-                        className="avatar avatar-sm avatar-rounded flex-shrink-0"
-                      >
-                        <ImageWithBasePath
-                          src="assets/img/employees/employee-06.jpg"
-                          alt="img"
-                        />
-                      </Link>
-                      <div className="ms-2">
-                        <h6 className="fs-14 mb-1">
-                          <Link to={all_routes.employeeDetails}>
-                            Olivia Haris
-                          </Link>
-                        </h6>
-                        <p className="fs-13 mb-0 text-truncate">
-                          Completed ticket module in HRMS
-                        </p>
-                      </div>
-                    </div>
-                    <span className="badge badge-soft-primary">
-                      <i className="ti ti-clock-hour-3 me-1" />
-                      09:50 AM
-                    </span>
-                  </div>
-                </div>{" "}
-                {/* end card body */}
-              </div>{" "}
-              {/* end card */}
-            </div>{" "}
-            {/* end col */}
+              <RecentActivitiesCard
+                items={dashboardData?.recentActivities}
+                loading={loading}
+              />
+            </div>
             <div className="col-xl-4 d-flex">
-              <div className="card shadow flex-fill">
-                <div className="card-header d-flex align-items-center justify-content-between">
-                  <h6 className="fw-bold mb-0">Team Leads</h6>
-                  <Link
-                    to={all_routes.manageTeamLead}
-                    className="btn btn-sm btn-outline-white"
-                  >
-                    Manage Team
-                  </Link>
-                </div>
-                <div className="card-body">
-                  <div className="card lead-card border-0 mb-3">
-                    <div className="card-body p-0 d-flex align-items-center">
-                      <div className="rounded border bg-white flex-fill p-2">
-                        <div className="d-flex align-items-center p-1">
-                          <Link
-                            to={all_routes.employeeDetails}
-                            className="avatar avatar-sm avatar-rounded"
-                          >
-                            <ImageWithBasePath
-                              src="assets/img/managers/manager-01.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="ms-2">
-                            <h6 className="fs-14 mb-1">
-                              <Link to={all_routes.employeeDetails}>
-                                Braun Kelton
-                              </Link>
-                            </h6>
-                            <p className="fs-13 mb-0">PHP</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="d-inline-flex action-hover">
-                        <Link
-                          to="#"
-                          className="btn btn-icon btn-sm btn-outline-white border-0"
-                          data-bs-toggle="modal"
-                          data-bs-target="#delete_modal"
-                        >
-                          <i className="ti ti-trash" />
-                        </Link>
-                        <Link
-                          to="#"
-                          className="btn btn-icon btn-sm btn-outline-white border-0"
-                          data-bs-toggle="modal"
-                          data-bs-target="#edit_modal"
-                        >
-                          <i className="ti ti-edit" />
-                        </Link>
-                      </div>
-                    </div>{" "}
-                    {/* end card body */}
-                  </div>{" "}
-                  {/* end card */}
-                  <div className="card lead-card border-0 mb-3">
-                    <div className="card-body p-0 d-flex align-items-center">
-                      <div className="rounded border bg-white flex-fill p-2">
-                        <div className="d-flex align-items-center p-1">
-                          <Link
-                            to={all_routes.employeeDetails}
-                            className="avatar avatar-sm avatar-rounded"
-                          >
-                            <ImageWithBasePath
-                              src="assets/img/managers/manager-02.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="ms-2">
-                            <h6 className="fs-14 mb-1">
-                              <Link to={all_routes.employeeDetails}>
-                                Sarah Michelle
-                              </Link>
-                            </h6>
-                            <p className="fs-13 mb-0">IOS</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="d-inline-flex action-hover">
-                        <Link
-                          to="#"
-                          className="btn btn-icon btn-sm btn-outline-white border-0"
-                          data-bs-toggle="modal"
-                          data-bs-target="#delete_modal"
-                        >
-                          <i className="ti ti-trash" />
-                        </Link>
-                        <Link
-                          to="#"
-                          className="btn btn-icon btn-sm btn-outline-white border-0"
-                          data-bs-toggle="modal"
-                          data-bs-target="#edit_modal"
-                        >
-                          <i className="ti ti-edit" />
-                        </Link>
-                      </div>
-                    </div>{" "}
-                    {/* end card body */}
-                  </div>{" "}
-                  {/* end card */}
-                  <div className="card lead-card border-0 mb-3">
-                    <div className="card-body p-0 d-flex align-items-center">
-                      <div className="rounded border bg-white flex-fill p-2">
-                        <div className="d-flex align-items-center p-1">
-                          <Link
-                            to={all_routes.employeeDetails}
-                            className="avatar avatar-sm avatar-rounded"
-                          >
-                            <ImageWithBasePath
-                              src="assets/img/managers/manager-03.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="ms-2">
-                            <h6 className="fs-14 mb-1">
-                              <Link to={all_routes.employeeDetails}>
-                                Daniel Patrick
-                              </Link>
-                            </h6>
-                            <p className="fs-13 mb-0">HTML</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="d-inline-flex action-hover">
-                        <Link
-                          to="#"
-                          className="btn btn-icon btn-sm btn-outline-white border-0"
-                          data-bs-toggle="modal"
-                          data-bs-target="#delete_modal"
-                        >
-                          <i className="ti ti-trash" />
-                        </Link>
-                        <Link
-                          to="#"
-                          className="btn btn-icon btn-sm btn-outline-white border-0"
-                          data-bs-toggle="modal"
-                          data-bs-target="#edit_modal"
-                        >
-                          <i className="ti ti-edit" />
-                        </Link>
-                      </div>
-                    </div>{" "}
-                    {/* end card body */}
-                  </div>{" "}
-                  {/* end card */}
-                  <div className="card lead-card border-0 mb-0">
-                    <div className="card-body p-0 d-flex align-items-center">
-                      <div className="rounded border bg-white flex-fill p-2">
-                        <div className="d-flex align-items-center p-1">
-                          <Link
-                            to={all_routes.employeeDetails}
-                            className="avatar avatar-sm avatar-rounded"
-                          >
-                            <ImageWithBasePath
-                              src="assets/img/managers/manager-04.jpg"
-                              alt="img"
-                            />
-                          </Link>
-                          <div className="ms-2">
-                            <h6 className="fs-14 mb-1">
-                              <Link to={all_routes.employeeDetails}>
-                                Emily Lauren
-                              </Link>
-                            </h6>
-                            <p className="fs-13 mb-0">UI/UX</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="d-inline-flex action-hover">
-                        <Link
-                          to="#"
-                          className="btn btn-icon btn-sm btn-outline-white border-0"
-                          data-bs-toggle="modal"
-                          data-bs-target="#delete_modal"
-                        >
-                          <i className="ti ti-trash" />
-                        </Link>
-                        <Link
-                          to="#"
-                          className="btn btn-icon btn-sm btn-outline-white border-0"
-                          data-bs-toggle="modal"
-                          data-bs-target="#edit_modal"
-                        >
-                          <i className="ti ti-edit" />
-                        </Link>
-                      </div>
-                    </div>{" "}
-                    {/* end card body */}
-                  </div>{" "}
-                  {/* end card */}
-                </div>{" "}
-                {/* end card body */}
-              </div>{" "}
-              {/* end card */}
-            </div>{" "}
-            {/* end col */}
+              <UpcomingLeavesCard
+                items={dashboardData?.upcomingLeaves}
+                loading={loading}
+                onManage={handleLeaveManage}
+              />
+            </div>
           </div>
-          {/* end row */}
         </div>
-        {/* End Content */}
-        {/* Footer Start */}
         <div className="footer d-flex align-items-center justify-content-between flex-column flex-sm-row row-gap-2 border-top py-2 px-3">
           <p className="text-dark mb-0">
-            2025 ©{" "}
+            2025 ©
             <Link to="#" className="link-primary">
-              Dleo HR
+              PRIMATURE
             </Link>
             , All Rights Reserved
           </p>
           <p className="text-dark mb-0">
-            Design &amp; Developed by{" "}
+            Design &amp; Developed by
             <Link
               to="https://dreamstechnologies.com/"
               target="_blank"
               className="link-primary"
             >
-              Dreams Technologies
+              PRIMATURE
             </Link>
           </p>
         </div>
-        {/* Footer End */}
       </div>
       {/* ========================
-			End Page Content
-		========================= */}
-      <div className="modal fade" id="edit_modal">
-        <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content">
-            <div className="modal-header">
-              <div className="page-title">
-                <h6 className="fw-bold mb-0">Edit Role</h6>
-              </div>
-              <button
-                type="button"
-                className="btn-close custom-btn-close"
-                data-bs-dismiss="modal"
-                aria-label="Close"
-              >
-                <i className="ti ti-x" />
-              </button>
-            </div>
-            <form>
-              <div className="modal-body">
-                <div className="mb-3">
-                  <label className="form-label">
-                    Role Name <span className="text-danger">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    defaultValue="Admin"
-                  />
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">
-                    Category <span className="text-danger">*</span>
-                  </label>
-                  <CommonSelect
-                    options={Category}
-                    className="select"
-                    defaultValue={Category[0]}
-                  />
-                </div>
-                <div>
-                  <label className="form-label">Description</label>
-                  <textarea
-                    className="form-control"
-                    rows={3}
-                    defaultValue={
-                      "Admin handles daily operations, user management, and data maintenance."
-                    }
-                  />
-                </div>
-              </div>
-              <div className="modal-footer">
-                <div className="d-flex align-items-center justify-content-end">
-                  <button
-                    type="button"
-                    className="btn me-2 btn-light"
-                    data-bs-dismiss="modal"
-                  >
-                    Cancel
-                  </button>
-                  <button type="submit" className="btn btn-primary">
-                    Save Changes
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>{" "}
-      {/* end modal */}
-      {/* Start Modal  */}
-      <div className="modal fade" id="delete_modal">
-        <div className="modal-dialog modal-dialog-centered modal-sm">
-          <div className="modal-content">
-            <div className="modal-body text-center">
-              <div className="mb-3">
-                <span className="avatar bg-danger">
-                  <i className="ti ti-trash fs-24" />
-                </span>
-              </div>
-              <h6 className="mb-1">Delete Confirmation</h6>
-              <p className="mb-3">Are you sure want to delete role?</p>
-              <div className="d-flex justify-content-center">
-                <Link
-                  to="#"
-                  className="btn btn-outline-white w-100 me-2"
-                  data-bs-dismiss="modal"
-                >
-                  Cancel
-                </Link>
-                <Link
-                  to={all_routes.employeeDashboard2}
-                  className="btn btn-danger w-100"
-                >
-                  Yes, Delete
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      {/* End Modal  */}
+          End Page Content
+        ========================= */}
     </>
   );
 };
